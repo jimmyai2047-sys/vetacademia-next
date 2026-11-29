@@ -12,14 +12,24 @@ export interface PyqPaper {
   url: string;
 }
 
+// Bump together with VERSION in scripts/upload-pyq-viewer.mjs.
+const VIEWER_VERSION = "v1";
+
+/** URL of the CDN-hosted PDF.js viewer for a paper. */
+function viewerSrcFor(pdfUrl: string): string {
+  const origin = new URL(pdfUrl).origin;
+  return `${origin}/pyq-viewer/${VIEWER_VERSION}/index.html?src=${encodeURIComponent(pdfUrl)}`;
+}
+
 /**
  * "Previous Year Papers" tab on a subject page.
  *
- * View-only by design: the list renders <button>s (never <a download>), the
- * PDF opens inside an iframe with Chrome's viewer toolbar hidden
- * (#toolbar=0) so there is no download/print affordance, and the site-wide
- * Step B/C protections (copy/cut/context-menu blocked, user-select: none)
- * cover everything around the viewer.
+ * View-only by design: the list renders <button>s (never <a download>), and
+ * the paper opens inside an iframe pointing at the CDN-hosted PDF.js viewer
+ * (scripts/pyq-viewer/), which draws pages as canvas — no toolbar, no
+ * download/print affordance, no selectable text — while the site-wide Step
+ * B/C protections (copy/cut/context-menu blocked, user-select: none) cover
+ * everything around the viewer.
  */
 export default function PyqSection({ papers }: { papers: PyqPaper[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -118,11 +128,15 @@ export default function PyqSection({ papers }: { papers: PyqPaper[] }) {
                 Close
               </button>
             </div>
-            {/* Chrome's PDF viewer hides its toolbar (download/print buttons)
-                when #toolbar=0 is set on the iframe URL. */}
+            {/* Android Chrome cannot render PDFs inside <iframe>s (its PDF
+                viewer only works in top-level tabs), so the raw PDF iframe
+                showed a blank white box on phones. The PDF.js viewer hosted
+                on the same CDN host renders pages as canvas on every
+                browser — no toolbar, no download/print buttons, no selectable
+                text layer. */}
             <div className="relative h-[75vh] min-h-[420px]">
               <iframe
-                src={`${open.url}#toolbar=0`}
+                src={viewerSrcFor(open.url)}
                 title={open.title}
                 className="absolute inset-0 h-full w-full border-0"
               />

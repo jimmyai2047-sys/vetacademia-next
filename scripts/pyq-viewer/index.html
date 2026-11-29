@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<title>Question Paper</title>
+<style>
+  /* View-only: nothing to select, nothing to long-press-save, no toolbar.
+     The paper renders as plain <canvas> pages, so there is no selectable
+     text layer and no download/print affordance anywhere. */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #3f3f46;
+    min-height: 100%;
+  }
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #e4e4e7;
+    overflow-x: hidden;
+  }
+  #pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 28px;
+  }
+  .page {
+    position: relative;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+    overflow: hidden;
+  }
+  .page canvas { display: block; width: 100%; height: 100%; }
+  #status {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+    background: #3f3f46;
+    z-index: 5;
+  }
+  .spin {
+    width: 34px;
+    height: 34px;
+    border: 3px solid #71717a;
+    border-top-color: #e4e4e7;
+    border-radius: 50%;
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #err { display: none; color: #fca5a5; max-width: 30rem; }
+</style>
+</head>
+<body>
+  <div id="pages"></div>
+  <div id="status">
+    <div class="spin" id="spin"></div>
+    <div id="msg">Loading question paper&hellip;</div>
+    <div id="err"></div>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
