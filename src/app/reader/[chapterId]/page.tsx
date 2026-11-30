@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { prepareChapterHtml } from "@/lib/chapter-images";
 import { getAccess } from "@/lib/access";
 import { getSignedUrl } from "@/lib/blob";
 import { signBlobViewerUrl } from "@/lib/blob-token";
 import { programmeNameToSlug } from "@/lib/programme";
-import { matchChapterMockTests } from "@/lib/chapter-mock-tests";
+import { matchChapterMockTests, chapterNoFromMockTitle } from "@/lib/chapter-mock-tests";
 import { getCurriculumSidebar } from "@/lib/curriculum-sidebar";
 import ReaderPage from "./reader-page";
 
@@ -24,7 +26,7 @@ export default async function ChapterReaderRoute({
     where: { id: chapterId },
     include: {
       subject: {
-        select: { name: true, year: true, programme: { select: { id: true, name: true } } },
+        select: { name: true, code: true, year: true, programme: { select: { id: true, name: true } } },
       },
       chapterContents: true,
       sections: { orderBy: { order: "asc" } },
@@ -32,6 +34,13 @@ export default async function ChapterReaderRoute({
   });
 
   if (!chapter) notFound();
+
+  // Per-user watermark label for the protected reader (guests get a generic
+  // one — the enhanced protection runs for every reader, logged in or not).
+  const wmUser = (await getServerSession(authOptions))?.user;
+  const watermarkLabel = wmUser
+    ? `${wmUser.name?.trim() || "Learner"}${wmUser.id ? ` · VA-${wmUser.id.slice(-6)}` : ""}`
+    : "Guest Reader · VetAcademia";
 
   const access = await getAccess();
   // Editorial workflow: DRAFT/REVIEW chapters are invisible to learners;
@@ -77,12 +86,16 @@ export default async function ChapterReaderRoute({
   });
 
   // One mock test per chapter, shown at the end of that chapter in the reader.
+  // Prefix = the chapter's course code (VMC-style subjects) or, when the
+  // chapter has none (AHDP books), the subject code (e.g. "AHDP-AHE-101",
+  // whose tests are titled "AHDP-AHE-101 Ch-07: … - Mock Test").
+  const mockPrefix = chapter.courseCode ?? chapter.subject.code;
   const courseMockTests =
-    hasAccess && chapter.courseCode
+    hasAccess && mockPrefix
       ? await prisma.mockTest.findMany({
           where: {
             subjectId: chapter.subjectId,
-            title: { startsWith: chapter.courseCode },
+            title: { startsWith: mockPrefix },
           },
           select: { id: true, title: true, duration: true, totalMarks: true },
           orderBy: { title: "asc" },
@@ -92,6 +105,15 @@ export default async function ChapterReaderRoute({
     courseMockTests,
     chapter.sections.map((s) => s.title)
   );
+
+  // This chapter's own test — matched by the chapter number in its tags
+  // ("ch-07" for theory chapters of the AHDP extension book).
+  const chTag = (chapter.tags ?? []).map((t: string) => t.match(/^ch-(\d+)$/i)).find(Boolean);
+  const chapterMockTest = chTag
+    ? courseMockTests.find(
+        (t) => chapterNoFromMockTitle(t.title) === Number(chTag[1])
+      ) ?? null
+    : null;
 
   const preparedSections = await Promise.all(
     chapter.sections.map(async (s) => ({
@@ -162,6 +184,8 @@ export default async function ChapterReaderRoute({
       resources={resources}
       activeSectionIndex={null}
       chapterMockTests={chapterMockTests}
+      chapterMockTest={chapterMockTest}
+      watermarkLabel={watermarkLabel}
       curriculum={curriculum}
     />
   );

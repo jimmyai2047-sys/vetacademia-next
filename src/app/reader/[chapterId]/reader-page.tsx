@@ -27,6 +27,7 @@ import {
   ListChecks,
 } from "lucide-react";
 import BookmarkButton from "@/components/bookmark-button";
+import ContentProtection from "@/components/content-protection";
 import type { ChapterMockTest } from "@/lib/chapter-mock-tests";
 
 interface Section {
@@ -60,6 +61,10 @@ interface Props {
   activeSectionIndex: number | null;
   /** One entry per section — the chapter's mock test, or null when none exists. */
   chapterMockTests?: (ChapterMockTest | null)[];
+  /** The chapter's own mock test (AHDP books: one test per chapter, not per lecture). */
+  chapterMockTest?: ChapterMockTest | null;
+  /** Per-user watermark label ("Name · VA-abc123") while the reader is open. */
+  watermarkLabel?: string | null;
   /** Hierarchical curriculum tree (programme → subjects → chapters). */
   curriculum?: CurriculumSidebarData;
 }
@@ -78,6 +83,8 @@ export default function ReaderPage({
   resources,
   activeSectionIndex,
   chapterMockTests = [],
+  chapterMockTest = null,
+  watermarkLabel = null,
   curriculum,
 }: Props) {
   const [readerOpen, setReaderOpen] = useState(false);
@@ -102,12 +109,40 @@ export default function ReaderPage({
       ? sanitizeHtml(sections[activeSectionIndex!].html)
       : "";
 
-  const activeMockTest =
-    isSingleLecture ? chapterMockTests[activeSectionIndex!] ?? null : null;
+  // In lecture mode the per-section mock shows on its lecture; when the reader
+  // has no per-section mapping (AHDP: one test per chapter) the chapter's own
+  // test shows at the end of the LAST lecture instead.
+  const onLastLecture = isSingleLecture && activeSectionIndex === sections.length - 1;
+  const activeMockTest = isSingleLecture
+    ? chapterMockTests[activeSectionIndex!] ?? (onLastLecture ? chapterMockTest : null)
+    : null;
   const isLSA = true; // All programmes (BVSc/MVSc/PhD) + Exams — copy block + watermark on every chapter
+
+  const renderMockCard = (test: ChapterMockTest) => (
+    <div className="mt-10 rounded-2xl border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-[#d4a843]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0">
+          <ClipboardList className="h-5 w-5" />
+        </span>
+        <div>
+          <p className="font-semibold leading-tight">Chapter Mock Test</p>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {test.totalMarks ?? 20} MCQs · {test.duration ?? 20} min · check your understanding
+          </p>
+        </div>
+      </div>
+      <Link
+        href={`/mock-tests/${test.id}`}
+        className="px-6 py-3 rounded-xl bg-primary text-white font-bold text-sm text-center hover:bg-primary/90 transition-all active:scale-95 shadow-md shrink-0"
+      >
+        Start Mock Test →
+      </Link>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[#edf6fd] dark:bg-[#0f172a] flex">
+      <ContentProtection label={watermarkLabel} />
       {curriculum && (
         <CurriculumSidebar
           data={curriculum}
@@ -231,6 +266,9 @@ export default function ReaderPage({
               })}
             </div>
 
+            {/* End of chapter — the chapter's own mock test (AHDP books) */}
+            {chapterMockTest && renderMockCard(chapterMockTest)}
+
             {/* Resources */}
             {resources.length > 0 && (
               <div className="mt-8 border-t pt-8">
@@ -261,28 +299,7 @@ export default function ReaderPage({
             />
 
             {/* End of chapter — mock test for this chapter */}
-            {activeMockTest && (
-              <div className="mt-10 rounded-2xl border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-[#d4a843]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0">
-                    <ClipboardList className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-semibold leading-tight">Chapter Mock Test</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {activeMockTest.totalMarks ?? 20} MCQs &middot;{" "}
-                      {activeMockTest.duration ?? 20} min &middot; check your understanding
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  href={`/mock-tests/${activeMockTest.id}`}
-                  className="px-6 py-3 rounded-xl bg-primary text-white font-bold text-sm text-center hover:bg-primary/90 transition-all active:scale-95 shadow-md shrink-0"
-                >
-                  Start Mock Test &rarr;
-                </Link>
-              </div>
-            )}
+            {activeMockTest && renderMockCard(activeMockTest)}
 
             {/* Prev / Next navigation */}
             <div className="mt-12 flex flex-col sm:flex-row gap-4">
@@ -355,6 +372,7 @@ export default function ReaderPage({
             />
           </div>
         )}
+        {chapterMockTest && renderMockCard(chapterMockTest)}
       </div>
 
       {/* Kindle Reader (legacy content only) */}

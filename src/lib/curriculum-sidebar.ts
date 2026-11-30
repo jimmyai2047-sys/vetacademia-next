@@ -61,7 +61,7 @@ export async function getCurriculumSidebar(opts: {
         // Learner-facing navigation: unpublished drafts never appear.
         where: { status: "PUBLISHED" },
         orderBy: [{ unitNumber: "asc" }, { title: "asc" }],
-        select: { id: true, title: true, type: true, unitNumber: true, courseCode: true },
+        select: { id: true, title: true, type: true, unitNumber: true, courseCode: true, tags: true },
       },
     },
   });
@@ -81,8 +81,12 @@ export async function getCurriculumSidebar(opts: {
     );
   }
 
+  // "sem-1"/"sem-2" tags (AHDP books split across two semesters) label their
+  // units in the sidebar; subjects without semester tags keep the plain label.
+  const SEM_LABELS: Record<string, string> = { "sem-1": "Semester I", "sem-2": "Semester II" };
+
   const groupUnits = (
-    chapters: { id: string; title: string; type: string | null; unitNumber: number; courseCode: string | null }[]
+    chapters: { id: string; title: string; type: string | null; unitNumber: number; courseCode: string | null; tags: string[] }[]
   ): { units: CurriculumSidebarUnit[]; total: number } => {
     const theory = chapters.filter((c) => c.type !== "PRACTICAL");
     const practical = chapters.filter((c) => c.type === "PRACTICAL");
@@ -98,8 +102,11 @@ export async function getCurriculumSidebar(opts: {
         byUnit.get(ch.unitNumber)!.push(ch);
       }
       for (const [unitNumber, unitChapters] of [...byUnit.entries()].sort((a, b) => a[0] - b[0])) {
+        const semTag = unitChapters
+          .flatMap((c) => c.tags)
+          .find((t) => t in SEM_LABELS);
         units.push({
-          unit: `Unit ${unitNumber}`,
+          unit: semTag ? `Unit ${unitNumber} · ${SEM_LABELS[semTag]}` : `Unit ${unitNumber}`,
           type,
           chapters: unitChapters.map((ch) => ({
             id: ch.id,

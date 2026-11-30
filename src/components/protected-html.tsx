@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import DOMPurify, { type Config } from "dompurify";
 import { postProcessContent } from "@/lib/dom-utils";
 import ChapterImageZoom from "@/components/chapter-image-zoom";
+import ContentProtection from "@/components/content-protection";
 
 const SANITIZE_OPTS: Config = {
   USE_PROFILES: { html: true },
@@ -34,6 +35,9 @@ export default function ProtectedHtml({ html }: { html: string }) {
 
   return (
     <div ref={wrapRef}>
+      {/* No label → keeps the generic watermark; when nested in the reader the
+          reader's own instance supplies the per-user label. */}
+      <ContentProtection />
       <div
         ref={ref}
         className="chapter-content"

@@ -833,3 +833,45 @@ html.va-admin body * {
     max-height: 420px !important;
   }
 }
+
+/* ── Enhanced content protection (ContentProtection component) ───────────── */
+/* Tiled watermark over the viewport while a reader is mounted. The component
+   sets --va-wm-bg from the signed-in user's name + id; the fallback keeps a
+   generic watermark when no label was supplied. pointer-events: none keeps
+   every link/button under it clickable. */
+body.va-shield::after {
+  content: "";
+  position: fixed;
+  inset: -40vh -40vw;
+  z-index: 30;
+  pointer-events: none;
+  background-image: var(--va-wm-bg, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='300'><text x='10' y='170' font-family='Arial,sans-serif' font-size='17' fill='rgba(100,116,139,0.16)' transform='rotate(-24 10 170)'>VetAcademia - Protected Content</text></svg>"));
+  background-repeat: repeat;
+}
+
+/* Blur the protected text while the tab is hidden or the window is unfocused. */
+.chapter-content {
+  transition: filter 0.15s ease;
+}
+body.va-shield-blur .chapter-content {
+  filter: blur(18px);
+}
+
+/* Printing protected content is not allowed: the text is hidden and a notice
+   prints instead (Ctrl+P itself is blocked in the component's key handler). */
+@media print {
+  body.va-shield .chapter-content {
+    display: none !important;
+  }
+  body.va-shield::before {
+    content: "VetAcademia: printing protected chapter content is disabled. Please read it on the website.";
+    display: block;
+    position: fixed;
+    top: 45vh;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    color: #111;
+  }
+}

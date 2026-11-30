@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { prepareChapterHtml } from "@/lib/chapter-images";
 import { getAccess } from "@/lib/access";
 import { getSignedUrl } from "@/lib/blob";
 import { programmeNameToSlug } from "@/lib/programme";
-import { matchChapterMockTests } from "@/lib/chapter-mock-tests";
+import { matchChapterMockTests, chapterNoFromMockTitle } from "@/lib/chapter-mock-tests";
 import { getCurriculumSidebar } from "@/lib/curriculum-sidebar";
 import ReaderPage from "../reader-page";
 
@@ -28,6 +30,7 @@ export default async function LectureRoute({
       subject: {
         select: {
           name: true,
+          code: true,
           year: true,
           programme: { select: { id: true, name: true } },
         },
@@ -40,6 +43,12 @@ export default async function LectureRoute({
   if (!chapter) notFound();
   if (chapter.sections.length === 0) notFound();
   if (index >= chapter.sections.length) notFound();
+
+  // Per-user watermark label for the protected reader (guests get a generic one).
+  const wmUser = (await getServerSession(authOptions))?.user;
+  const watermarkLabel = wmUser
+    ? `${wmUser.name?.trim() || "Learner"}${wmUser.id ? ` · VA-${wmUser.id.slice(-6)}` : ""}`
+    : "Guest Reader · VetAcademia";
 
   const access = await getAccess();
   // Editorial workflow: unpublished chapters are not served to learners.
@@ -86,12 +95,15 @@ export default async function LectureRoute({
   });
 
   // One mock test per chapter, shown at the end of that chapter in the reader.
+  // Prefix = course code (VMC-style) or, when absent (AHDP books), the subject
+  // code — see /reader/[chapterId]/page.tsx for the same logic.
+  const mockPrefix = chapter.courseCode ?? chapter.subject.code;
   const courseMockTests =
-    hasAccess && chapter.courseCode
+    hasAccess && mockPrefix
       ? await prisma.mockTest.findMany({
           where: {
             subjectId: chapter.subjectId,
-            title: { startsWith: chapter.courseCode },
+            title: { startsWith: mockPrefix },
           },
           select: { id: true, title: true, duration: true, totalMarks: true },
           orderBy: { title: "asc" },
@@ -101,6 +113,15 @@ export default async function LectureRoute({
     courseMockTests,
     chapter.sections.map((s) => s.title)
   );
+
+  // This chapter's own test — matched by the chapter number in its tags
+  // ("ch-07" for theory chapters of the AHDP extension book).
+  const chTag = (chapter.tags ?? []).map((t: string) => t.match(/^ch-(\d+)$/i)).find(Boolean);
+  const chapterMockTest = chTag
+    ? courseMockTests.find(
+        (t) => chapterNoFromMockTitle(t.title) === Number(chTag[1])
+      ) ?? null
+    : null;
 
   const preparedSections = await Promise.all(
     chapter.sections.map(async (s) => ({
@@ -157,6 +178,8 @@ export default async function LectureRoute({
       resources={resources}
       activeSectionIndex={index}
       chapterMockTests={chapterMockTests}
+      chapterMockTest={chapterMockTest}
+      watermarkLabel={watermarkLabel}
       curriculum={curriculum}
     />
   );

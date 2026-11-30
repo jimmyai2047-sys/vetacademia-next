@@ -55,6 +55,7 @@ export default async function SubjectPage({
               courseCode: true,
               creditHours: true,
               isDemo: true,
+              tags: true,
               chapterContents: { orderBy: { createdAt: "desc" } },
             },
           },
@@ -128,6 +129,12 @@ export default async function SubjectPage({
 
   const hasCourses = subject.chapters.some((ch) => ch.courseCode);
 
+  // Semester-aware grouping: chapters tagged sem-1 / sem-2 (the AHDP extension
+  // book) render under "Semester I / II" headings inside Theory and Practical;
+  // any subject without semester tags behaves exactly as before (one flat list).
+  const SEM_LABELS: Record<string, string> = { "sem-1": "Semester I", "sem-2": "Semester II" };
+  const semOf = (chapter: { tags: string[] }) => chapter.tags.find((t) => t in SEM_LABELS) ?? null;
+
   const groupByUnit = (chapters: typeof subject.chapters) =>
     chapters.reduce(
       (acc, chapter) => {
@@ -139,11 +146,25 @@ export default async function SubjectPage({
       {} as Record<string, typeof subject.chapters>
     );
 
+  /** [{ label: "Semester I", units: {...} }, …] — one unlabelled bucket when no tags. */
+  const groupBySemester = (chapters: typeof subject.chapters) => {
+    const sems = new Set(chapters.map(semOf).filter(Boolean));
+    if (sems.size === 0) return [{ label: null as string | null, units: groupByUnit(chapters) }];
+    const buckets: { label: string | null; units: Record<string, typeof subject.chapters> }[] = [];
+    for (const key of Object.keys(SEM_LABELS).sort()) {
+      const list = chapters.filter((c) => semOf(c) === key);
+      if (list.length) buckets.push({ label: SEM_LABELS[key], units: groupByUnit(list) });
+    }
+    const rest = chapters.filter((c) => !semOf(c));
+    if (rest.length) buckets.push({ label: null, units: groupByUnit(rest) });
+    return buckets;
+  };
+
   const theoryChapters = subject.chapters.filter((c) => c.type !== "PRACTICAL");
   const practicalChapters = subject.chapters.filter((c) => c.type === "PRACTICAL");
 
-  const theoryGrouped = groupByUnit(theoryChapters);
-  const practicalGrouped = groupByUnit(practicalChapters);
+  const theoryGrouped = groupBySemester(theoryChapters);
+  const practicalGrouped = groupBySemester(practicalChapters);
 
   const signedContents = new Map<string, (typeof subject.chapters)[number]["chapterContents"]>();
   await Promise.all(
@@ -347,9 +368,17 @@ export default async function SubjectPage({
                   <h2 className="text-xl font-bold">Theory</h2>
                   <Badge variant="secondary">{theoryChapters.length}</Badge>
                 </div>
-                {Object.keys(theoryGrouped).length > 0 ? (
-                  Object.entries(theoryGrouped).map(([unit, chapters]) => (
-                    <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
+                {theoryGrouped.length > 0 ? (
+                  theoryGrouped.map((bucket) => (
+                    <div key={bucket.label ?? "all-units"}>
+                      {bucket.label && (
+                        <div className="flex items-center gap-3 mb-3">
+                          <span className="text-sm font-extrabold text-blue-700 whitespace-nowrap">{bucket.label}</span>
+                          <div className="h-px flex-1 bg-gradient-to-r from-blue-500/40 to-transparent" />
+                        </div>
+                      )}
+                      {Object.entries(bucket.units).map(([unit, chapters]) => (
+                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
                       <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent px-4 py-2.5 border-b border-primary/10">
                         <h3 className="text-base font-bold flex items-center gap-2.5">
                           <Badge variant="outline" className="text-xs font-bold px-2.5 py-0.5">{unit}</Badge>
@@ -384,6 +413,8 @@ export default async function SubjectPage({
                         ))}
                       </Accordion>
                     </div>
+                      ))}
+                    </div>
                   ))
                 ) : (
                   <div className="text-center py-8 text-muted-foreground border rounded-lg">
@@ -402,8 +433,16 @@ export default async function SubjectPage({
                     <h2 className="text-xl font-bold">Practical</h2>
                     <Badge variant="secondary">{practicalChapters.length}</Badge>
                   </div>
-                  {Object.keys(practicalGrouped).length > 0 ? (
-                    Object.entries(practicalGrouped).map(([unit, chapters]) => (
+                  {practicalGrouped.length > 0 ? (
+                    practicalGrouped.map((bucket) => (
+                    <div key={bucket.label ?? "all-units"}>
+                      {bucket.label && (
+                        <div className="flex items-center gap-3 mb-3">
+                          <span className="text-sm font-extrabold text-emerald-700 whitespace-nowrap">{bucket.label}</span>
+                          <div className="h-px flex-1 bg-gradient-to-r from-emerald-500/40 to-transparent" />
+                        </div>
+                      )}
+                      {Object.entries(bucket.units).map(([unit, chapters]) => (
                       <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
                         <div className="bg-gradient-to-r from-emerald-500/10 via-primary/5 to-transparent px-6 py-3 border-b border-primary/10">
                           <h3 className="text-base font-semibold flex items-center gap-2">
@@ -437,7 +476,9 @@ export default async function SubjectPage({
                           ))}
                         </Accordion>
                       </div>
-                    ))
+                      ))}
+                    </div>
+                  ))
                   ) : (
                     <div className="text-center py-8 text-muted-foreground border rounded-lg">
                       Practical units coming soon
