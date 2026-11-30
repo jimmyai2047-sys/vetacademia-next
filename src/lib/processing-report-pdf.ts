@@ -663,7 +663,7 @@ export function sampleProcessingInput(): ProcessingReportInput {
       pan: 'BQJPC9284N',
       mobile: '+91-6350051377',
       altMobile: '+91-9509293088',
-      email: 'sbaindha@gmail.com',
+      email: 'demo@example.com',
       home: { villagePost: 'Reengan', houseFlat: '', street: '', landmark: '', tehsil: 'Ladnun', district: 'Deedwana-Kuchaman', state: 'Rajasthan', country: 'India', pin: '341303' },
       project: { villagePost: 'Rodu', houseFlat: '', street: '', landmark: '', tehsil: 'Ladnun', district: 'Deedwana-Kuchaman', state: 'Rajasthan', country: 'India', pin: '341304' },
       latLong: '27.618875181882455, 74.56957543788641',
