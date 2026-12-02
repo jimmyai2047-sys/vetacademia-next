@@ -372,7 +372,11 @@ export default function ReaderPage({
             />
           </div>
         )}
-        {chapterMockTest && renderMockCard(chapterMockTest)}
+        {/* Chapter mock for LEGACY chapters only (no sections → neither the
+            overview card above nor the last-lecture card renders). Sectioned
+            chapters already show it once at line 270 (overview) or 302
+            (end of the last lecture) — rendering it here too duplicated it. */}
+        {!hasSections && chapterMockTest && renderMockCard(chapterMockTest)}
       </div>
 
       {/* Kindle Reader (legacy content only) */}
