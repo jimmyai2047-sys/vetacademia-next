@@ -46,7 +46,9 @@ export default async function SubjectPage({
           programme: { select: { id: true, name: true, fullName: true } },
           chapters: {
             where: { status: "PUBLISHED" },
-            orderBy: { unitNumber: "asc" },
+            // tie-break: several chapters can share a unit (e.g. the 18 chapters
+            // of BVSC-VPH-101 Unit 1) — title keeps their order deterministic.
+            orderBy: [{ unitNumber: "asc" }, { title: "asc" }],
             select: {
               id: true,
               title: true,

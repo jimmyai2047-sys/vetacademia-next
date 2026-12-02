@@ -90,7 +90,7 @@ export default async function ExamSubjectPage({
               programme: true,
               chapters: {
                 where: { status: "PUBLISHED" },
-                orderBy: { unitNumber: "asc" },
+                orderBy: [{ unitNumber: "asc" }, { title: "asc" }],
                 select: { id: true, title: true, unitNumber: true },
               },
               mockTests: {

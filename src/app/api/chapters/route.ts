@@ -41,7 +41,9 @@ export async function GET(req: Request) {
           subjectId: true,
           status: true,
         },
-        orderBy: { unitNumber: "asc" },
+        // tie-break by title: chapters sharing a unit (BVSC-VPH-101) must keep
+        // their book order, matching the syllabus page and the sidebar.
+        orderBy: [{ unitNumber: "asc" }, { title: "asc" }],
       }),
     ]);
 
