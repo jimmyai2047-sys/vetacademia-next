@@ -15,7 +15,9 @@ const AUTH_LIMITS: Record<string, { limit: number; windowMs: number }> = {
 
 // Exact paths of statically prerendered pages (see classifier note in
 // src/app/layout.tsx). They get a nonce-free CSP — keep in sync when a page
-// flips between static and dynamic.
+// flips between static and dynamic. A missed path is not harmless: the strict
+// nonce CSP then blocks the page's build-time inline scripts, React never
+// hydrates and the page sticks on "Loading…" with its content hidden.
 const STATIC_CSP_PATHS = new Set([
   "/",
   "/about",
@@ -24,21 +26,29 @@ const STATIC_CSP_PATHS = new Set([
   "/catalog",
   "/consultations/book",
   "/contact",
+  "/demo",
   "/diplomas",
+  "/drug-guide",
   "/examinations",
+  "/examinations/icar-jrf/syllabus",
   "/examinations/lsa",
   "/examinations/paravet-jobs",
   "/examinations/veterinary-officer",
   "/experts/apply",
   "/faqs",
+  "/flashcards",
   "/help",
   "/m",
   "/m/checkout",
   "/maintenance",
+  "/papers",
   "/privacy",
   "/refund-policy",
   "/saved",
+  "/syllabus",
   "/terms",
+  "/testimonials",
+  "/vets",
 ]);
 
 export async function proxy(req: NextRequest) {
