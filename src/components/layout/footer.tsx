@@ -11,8 +11,9 @@ const footerLinks = {
     { name: "Ph.D", href: "/syllabus/phd" },
   ],
   resources: [
+    { name: "Examinations", href: "/examinations" },
     { name: "The Catalog", href: "/catalog" },
-    { name: "My Prep", href: "/prepare" },
+    { name: "Preparation Hub", href: "/prepare" },
     { name: "Mock Tests", href: "/mock-tests" },
     { name: "Study Materials", href: "/study-materials" },
     { name: "Previous Year Papers", href: "/papers" },

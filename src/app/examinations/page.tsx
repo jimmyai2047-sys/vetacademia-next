@@ -249,7 +249,7 @@ export default function ExaminationsPage() {
       <Breadcrumb />
       <DecorativePageHeader
         badge="Examinations"
-        title="Exams"
+        title="Examination"
         titleHighlight="Hub"
         description="Comprehensive preparation for all major veterinary competitive examinations — ICAR, PSC, NET, ARS and beyond. Structured, exam-ready and fully mapped."
         variant="primary"
