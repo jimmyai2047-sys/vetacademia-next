@@ -15,6 +15,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "examinations/icar-jrf": "ICAR-JRF",
   "examinations/icar-jrf/syllabus": "Syllabus (Codes 13 & 14)",
   "examinations/icar-srf": "ICAR-SRF",
+  "examinations/icar-srf/syllabus": "Syllabus (AICE JRF/SRF — Ph.D)",
   "examinations/net-icar": "ICAR-NET",
   "examinations/net-csir": "CSIR-NET",
   "examinations/net-ugc": "UGC-NET",

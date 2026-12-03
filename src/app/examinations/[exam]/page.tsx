@@ -115,6 +115,7 @@ import {
 import EnrollCta from "@/components/enroll-cta";
 import { STATE_JOBS } from "@/lib/state-jobs";
 import { ICAR_PG_SYLLABUS_PDF_URL } from "@/lib/icar-pg-syllabus";
+import { ICAR_SRF_SYLLABUS_PDF_URL } from "@/lib/icar-srf-syllabus";
 
 
 
@@ -999,6 +1000,46 @@ export default async function ExamPage({
               </Link>
               <a
                 href={ICAR_PG_SYLLABUS_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="rounded-xl">
+                  <Download className="h-4 w-4 mr-2" />
+                  PDF
+                </Button>
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* AICE JRF/SRF (PhD) official syllabus — HTML page + PDF download */}
+      {exam === "icar-srf" && (
+        <Card className="mb-8 rounded-[1.5rem] border-primary/15 overflow-hidden relative">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-70" />
+          <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex items-start gap-3 flex-1 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <BookOpen className="h-5 w-5 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-semibold">
+                  AICE JRF/SRF (PhD) Syllabus — 18 Subjects
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Veterinary & Animal Science subject codes 17–33 and 67,
+                  unit-wise across 51 pages. Read online or download the PDF.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link href="/examinations/icar-srf/syllabus">
+                <Button variant="outline" className="rounded-xl">
+                  Read Syllabus
+                </Button>
+              </Link>
+              <a
+                href={ICAR_SRF_SYLLABUS_PDF_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >

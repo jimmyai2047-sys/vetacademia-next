@@ -31,6 +31,7 @@ const STATIC_CSP_PATHS = new Set([
   "/drug-guide",
   "/examinations",
   "/examinations/icar-jrf/syllabus",
+  "/examinations/icar-srf/syllabus",
   "/examinations/lsa",
   "/examinations/paravet-jobs",
   "/examinations/veterinary-officer",

@@ -19,6 +19,7 @@ const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "/examinations/icar-jrf", priority: 0.7 },
   { path: "/examinations/icar-jrf/syllabus", priority: 0.7 },
   { path: "/examinations/icar-srf", priority: 0.7 },
+  { path: "/examinations/icar-srf/syllabus", priority: 0.7 },
   { path: "/examinations/icar-entrance", priority: 0.6 },
   { path: "/examinations/net", priority: 0.6 },
   { path: "/examinations/net-icar", priority: 0.6 },
