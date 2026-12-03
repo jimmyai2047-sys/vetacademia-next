@@ -94,6 +94,7 @@ import {
   GraduationCap,
   ShieldCheck,
   ExternalLink,
+  Download,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { decorateLiveClasses } from "@/lib/live-class-status";
@@ -113,6 +114,7 @@ import {
 } from "@/lib/exam-subjects";
 import EnrollCta from "@/components/enroll-cta";
 import { STATE_JOBS } from "@/lib/state-jobs";
+import { ICAR_PG_SYLLABUS_PDF_URL } from "@/lib/icar-pg-syllabus";
 
 
 
@@ -969,6 +971,46 @@ export default async function ExamPage({
           <p className="text-muted-foreground">{meta.description}</p>
         </CardContent>
       </Card>
+
+      {/* ICAR AIEEA (PG) official syllabus — HTML page + PDF download */}
+      {["icar-jrf", "icar-srf", "icar-entrance"].includes(exam) && (
+        <Card className="mb-8 rounded-[1.5rem] border-primary/15 overflow-hidden relative">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-70" />
+          <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex items-start gap-3 flex-1 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <BookOpen className="h-5 w-5 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-semibold">
+                  Official AIEEA (PG) Syllabus — Codes 13 &amp; 14
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Code 13 Veterinary Science + Code 14 Animal Sciences,
+                  unit-wise with sub-subjects. Read online or download the PDF.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link href="/examinations/icar-jrf/syllabus">
+                <Button variant="outline" className="rounded-xl">
+                  Read Syllabus
+                </Button>
+              </Link>
+              <a
+                href={ICAR_PG_SYLLABUS_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="rounded-xl">
+                  <Download className="h-4 w-4 mr-2" />
+                  PDF
+                </Button>
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Main Sections */}
       <div className="grid md:grid-cols-2 gap-6 mb-8">

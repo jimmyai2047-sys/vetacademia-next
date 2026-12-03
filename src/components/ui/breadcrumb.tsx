@@ -13,6 +13,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "examinations/paravet-jobs": "Paravet State Jobs",
   "examinations/psc": "PSC Exams",
   "examinations/icar-jrf": "ICAR-JRF",
+  "examinations/icar-jrf/syllabus": "Syllabus (Codes 13 & 14)",
   "examinations/icar-srf": "ICAR-SRF",
   "examinations/net-icar": "ICAR-NET",
   "examinations/net-csir": "CSIR-NET",
