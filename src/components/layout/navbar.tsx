@@ -235,7 +235,7 @@ export default function Navbar() {
     : isStudent
     ? [
         // Unique destinations only — study tools (Mock Tests, Flashcards,
-        // Demo) already live in the Prepare dropdown above.
+        // Demo) already live in the Examination dropdown above.
         { href: "/syllabus", label: "My Syllabus" },
         { href: "/prepare", label: "My Prep" },
       ]
@@ -532,143 +532,126 @@ export default function Navbar() {
           </div>
           )}
 
-          {/* Prepare */}
+          {/* Examination — the single, dedicated exam menu. Merges the old
+              "Prepare" and "Exams" options so a user traces one exam in one
+              place: step 1 finds the exam (syllabus & eligibility), step 2
+              picks the matching preparation track, then the study tools. */}
           <div
             className="group relative"
-            onMouseEnter={() => setMenu("prepare", true)}
-            onMouseLeave={() => setMenu("prepare", false)}
-            onFocus={() => setMenu("prepare", true)}
+            onMouseEnter={() => setMenu("examination", true)}
+            onMouseLeave={() => setMenu("examination", false)}
+            onFocus={() => setMenu("examination", true)}
             onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("prepare", false);
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("examination", false);
             }}
           >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["prepare"]} title="Prepare — practice, mocks & PYQs">
-              <BookOpen className="h-4 w-4" />
-              Prepare
+            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["examination"]} title="Examination — exam info, syllabus & preparation">
+              <FileCheck className="h-4 w-4" />
+              Examination
             </Button>
-            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[460px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["prepare"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-emerald-600 via-[#d4a843] to-blue-600" />
-              <div className="relative bg-gradient-to-br from-emerald-50 via-white to-blue-50/20 p-4 border-b border-primary/5">
-                <div className="flex items-center justify-between">
+            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[660px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["examination"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-[#d4a843] to-emerald-600" />
+              {/* Header */}
+              <div className="relative bg-gradient-to-br from-blue-50 via-white to-emerald-50/30 p-4 border-b border-primary/5">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-md">
-                      <Beaker className="h-4 w-4" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md">
+                      <FileCheck className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-emerald-700">Prepare • Exam Tracks <Crown className="h-3 w-3 text-[#d4a843]" /></p>
-                      <p className="text-xs text-muted-foreground">VO • LSA • ARS/NET • ICAR — choose your track</p>
+                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-blue-700">Examination <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                      <p className="text-xs text-muted-foreground">Exam info, syllabus &amp; preparation — every track in one place</p>
                     </div>
                   </div>
                   <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500 text-white px-2.5 py-1 text-[10px] font-bold shadow-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 4 Tracks
+                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 410+ PYQs
                   </span>
                 </div>
               </div>
-              <div className="relative p-3">
-                <div className="grid grid-cols-2 gap-2">
+              {/* Body — step 1 (find the exam) | step 2 (prepare) + tools */}
+              <div className="relative grid grid-cols-[1.15fr_1fr] max-h-[460px] overflow-y-auto">
+                <div className="p-2.5 border-r border-primary/5 min-w-0">
+                  <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-blue-700/80 flex items-center gap-1.5">
+                    <span className="h-1 w-4 shrink-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600" />
+                    1 · Know the Exam — syllabus &amp; eligibility
+                  </p>
+                  {examCategories.map((c) => (
+                    <Link
+                      key={c.name}
+                      href={c.href}
+                      onClick={closeAllMenus}
+                      className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-blue-50/60 hover:to-emerald-50/40 transition-all"
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                        <c.icon className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-primary transition-colors">{c.name}</span>
+                        <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
+                      </span>
+                      <ArrowRight className="h-3 w-3 shrink-0 text-primary opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
+                    </Link>
+                  ))}
+                </div>
+                <div className="p-2.5 space-y-1 min-w-0">
+                  <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-emerald-700/80 flex items-center gap-1.5">
+                    <span className="h-1 w-4 shrink-0 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600" />
+                    2 · Prepare — track-wise practice
+                  </p>
                   {prepCategories.map((c) => (
                     <Link
                       key={c.name}
                       href={c.href}
                       onClick={closeAllMenus}
-                      className="group/item flex items-center gap-2.5 rounded-xl border border-primary/5 bg-gradient-to-br from-white to-muted/20 p-3 hover:border-primary/15 hover:from-primary/[0.06] hover:to-blue-50/30 hover:shadow-sm transition-all"
+                      className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-emerald-50/60 hover:to-teal-50/40 transition-all"
                     >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white transition-all">
-                        <c.icon className="h-4 w-4" />
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-emerald-700 group-hover/item:bg-gradient-to-br group-hover/item:from-emerald-600 group-hover/item:to-teal-600 group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                        <c.icon className="h-3.5 w-3.5" />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-bold leading-tight group-hover/item:text-primary transition-colors">{c.name}</div>
-                        <div className="text-[11px] text-muted-foreground">{c.desc}</div>
-                      </div>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-emerald-700 transition-colors">{c.name}</span>
+                        <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
+                      </span>
+                      <ArrowRight className="h-3 w-3 shrink-0 text-emerald-600 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
                     </Link>
                   ))}
-                </div>
-                <div className="mt-3 flex items-center gap-2">
-                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-muted-foreground/60">Study Tools</span>
-                  <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {[
-                    { href: "/mock-tests", label: "Mock Tests", icon: FileText, color: "from-blue-500 to-indigo-500" },
-                    { href: "/flashcards", label: "Flashcards", icon: BookMarked, color: "from-emerald-500 to-teal-500" },
-                    { href: "/papers", label: "PYQ Papers", icon: FileCheck, color: "from-amber-500 to-orange-500" },
-                    { href: "/study-materials", label: "Materials", icon: BookOpenCheck, color: "from-purple-500 to-violet-500" },
-                    { href: "/live-classes", label: "Live Classes", icon: Radio, color: "from-rose-500 to-pink-500" },
-                    { href: "/demo", label: "Free Demo", icon: Play, color: "from-primary to-[#0284c7]" },
-                  ].map((t) => (
-                    <Link key={t.href} href={t.href} onClick={closeAllMenus} className="group/tool flex flex-col items-center gap-1.5 rounded-xl border border-primary/5 bg-white p-3 hover:border-primary/15 hover:shadow-sm hover:bg-gradient-to-br hover:from-primary/[0.04] hover:to-transparent transition-all text-center">
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br ${t.color} text-white shadow-sm group-hover/tool:scale-105 transition-transform`}>
-                        <t.icon className="h-4 w-4" />
-                      </span>
-                      <span className="text-[11px] font-bold leading-tight">{t.label}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Exams */}
-          <div
-            className="group relative"
-            onMouseEnter={() => setMenu("exams", true)}
-            onMouseLeave={() => setMenu("exams", false)}
-            onFocus={() => setMenu("exams", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("exams", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["exams"]} title="Exams — info, syllabus & eligibility">
-              <FileCheck className="h-4 w-4" />
-              Exams
-            </Button>
-            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[440px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["exams"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-[#d4a843] to-emerald-600" />
-              <div className="relative bg-gradient-to-br from-blue-50 via-white to-emerald-50/30 p-4 border-b border-primary/5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md">
-                    <Award className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-blue-700">Competitive Exams <Gem className="h-3 w-3 text-[#d4a843]" /></p>
-                    <p className="text-xs text-muted-foreground">VO • LSA • JRF • SRF • ICAR/CSIR/UGC-NET • ARS • 410+ Papers</p>
+                  <div className="flex items-center gap-2 pt-1.5 pb-0.5">
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
+                    <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-muted-foreground/60">Study Tools</span>
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { href: "/mock-tests", label: "Mock Tests", icon: FileText, color: "from-blue-500 to-indigo-500" },
+                      { href: "/flashcards", label: "Flashcards", icon: BookMarked, color: "from-emerald-500 to-teal-500" },
+                      { href: "/papers", label: "PYQ Papers", icon: FileCheck, color: "from-amber-500 to-orange-500" },
+                      { href: "/study-materials", label: "Materials", icon: BookOpenCheck, color: "from-purple-500 to-violet-500" },
+                      { href: "/live-classes", label: "Live Classes", icon: Radio, color: "from-rose-500 to-pink-500" },
+                      { href: "/demo", label: "Free Demo", icon: Play, color: "from-primary to-[#0284c7]" },
+                    ].map((t) => (
+                      <Link key={t.href} href={t.href} onClick={closeAllMenus} className="group/tool flex flex-col items-center gap-1.5 rounded-xl border border-primary/5 bg-white p-2.5 hover:border-primary/15 hover:shadow-sm hover:bg-gradient-to-br hover:from-primary/[0.04] hover:to-transparent transition-all text-center">
+                        <span className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${t.color} text-white shadow-sm group-hover/tool:scale-105 transition-transform`}>
+                          <t.icon className="h-4 w-4" />
+                        </span>
+                        <span className="text-[11px] font-bold leading-tight">{t.label}</span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
-              <div className="relative p-2.5 space-y-1 max-h-[420px] overflow-y-auto">
-                {examCategories.map((c) => (
-                  <Link
-                    key={c.name}
-                    href={c.href}
-                    onClick={closeAllMenus}
-                    className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-emerald-50/30 hover:shadow-sm transition-all"
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
-                      <c.icon className="h-4 w-4" />
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-primary transition-colors">
-                        {c.name}
-                        <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-primary" />
-                      </div>
-                      <div className="text-xs text-muted-foreground">{c.desc}</div>
-                    </div>
-                    <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live
-                    </span>
-                  </Link>
-                ))}
-              </div>
+              {/* Footer — both hubs side by side + the diploma→state-posts bridge */}
               <div className="relative p-2.5 bg-gradient-to-r from-primary/[0.04] via-blue-50/20 to-transparent border-t border-primary/5 space-y-2">
                 <p className="rounded-xl bg-teal-50 border border-teal-200 px-3 py-2 text-[11px] font-medium text-teal-800">
                   Diploma? <Link href="/diplomas" onClick={closeAllMenus} className="font-bold underline">10 state diplomas</Link> → <Link href="/examinations/paravet-jobs" onClick={closeAllMenus} className="font-bold underline">10 state posts</Link> (LSA • VLDA • AVFO • Pharmacist • VFA) — one common core.
                 </p>
-                {/* Study-tools links (Materials, PYQ Papers) intentionally live only
-                    in the Prepare dropdown above — no duplicate entries here. */}
-                <Link href="/examinations" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
-                  <FileCheck className="h-3.5 w-3.5" /> View All Examinations
-                </Link>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link href="/examinations" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                    <FileCheck className="h-3.5 w-3.5" /> All Examinations
+                  </Link>
+                  <Link href="/prepare" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                    <Beaker className="h-3.5 w-3.5" /> Preparation Hub
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -1158,58 +1141,22 @@ export default function Navbar() {
                 )}
 
                 <MobileNavSection
-                  title="Prepare"
-                  icon={BookOpen}
-                  open={!!expanded.prepare}
-                  onToggle={() => toggleSection("prepare")}
-                >
-                  {prepCategories.map((c) => (
-                    <Link
-                      key={c.name}
-                      href={c.href}
-                      className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <c.icon className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                      <span>
-                        <span className="block">{c.name}</span>
-                        <span className="block text-xs text-muted-foreground">
-                          {c.desc}
-                        </span>
-                      </span>
-                    </Link>
-                  ))}
-                  <Link href="/mock-tests" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={() => setIsOpen(false)}>
-                    <FileText className="h-4 w-4 text-primary" /> Mock Tests
-                  </Link>
-                  <Link href="/flashcards" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={() => setIsOpen(false)}>
-                    <BookMarked className="h-4 w-4 text-primary" /> Flashcards
-                  </Link>
-                  <Link href="/papers" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={() => setIsOpen(false)}>
-                    <FileCheck className="h-4 w-4 text-primary" /> Previous Year Papers
-                  </Link>
-                  <Link href="/live-classes" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={() => setIsOpen(false)}>
-                    <Radio className="h-4 w-4 text-primary" /> Live Classes
-                  </Link>
-                  <Link href="/demo" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={() => setIsOpen(false)}>
-                    <Play className="h-4 w-4 text-primary" /> Free Demo
-                  </Link>
-                </MobileNavSection>
-
-                <MobileNavSection
-                  title="Exams"
+                  title="Examination"
                   icon={FileCheck}
                   open={!!expanded.exams}
                   onToggle={() => toggleSection("exams")}
                 >
                   <Link
                     href="/examinations"
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="flex items-center gap-2.5 rounded-lg bg-primary/[0.06] border border-primary/10 px-3 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white"
                     onClick={() => setIsOpen(false)}
                   >
-                    <FileCheck className="h-4 w-4 text-primary" />
+                    <FileCheck className="h-4 w-4" />
                     All Examinations
                   </Link>
+                  <p className="px-3 pt-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70">
+                    1 · Know the Exam — syllabus &amp; eligibility
+                  </p>
                   {examCategories.map((c) => (
                     <Link
                       key={c.name}
@@ -1226,14 +1173,40 @@ export default function Navbar() {
                       </span>
                     </Link>
                   ))}
-                  <Link
-                    href="/study-materials"
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <BookOpenCheck className="h-4 w-4 text-primary" />
-                    Study Materials
-                  </Link>
+                  <p className="px-3 pt-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70">
+                    2 · Prepare — track-wise practice
+                  </p>
+                  {prepCategories.map((c) => (
+                    <Link
+                      key={c.name}
+                      href={c.href}
+                      className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <c.icon className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                      <span>
+                        <span className="block">{c.name}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {c.desc}
+                        </span>
+                      </span>
+                    </Link>
+                  ))}
+                  <p className="px-3 pt-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70">
+                    Study Tools
+                  </p>
+                  {[
+                    { href: "/mock-tests", label: "Mock Tests", icon: FileText },
+                    { href: "/flashcards", label: "Flashcards", icon: BookMarked },
+                    { href: "/papers", label: "Previous Year Papers", icon: FileCheck },
+                    { href: "/study-materials", label: "Study Materials", icon: BookOpenCheck },
+                    { href: "/live-classes", label: "Live Classes", icon: Radio },
+                    { href: "/demo", label: "Free Demo", icon: Play },
+                  ].map((t) => (
+                    <Link key={t.href} href={t.href} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={() => setIsOpen(false)}>
+                      <t.icon className="h-4 w-4 text-primary" /> {t.label}
+                    </Link>
+                  ))}
                 </MobileNavSection>
 
                 <MobileNavSection
