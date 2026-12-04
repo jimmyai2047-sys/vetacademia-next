@@ -65,13 +65,6 @@ export interface HomePageClientProps {
     image: string;
     color: string;
   }[];
-  features: {
-    icon: string;
-    title: string;
-    description: string;
-    href: string;
-    image: string;
-  }[];
   liveStats: {
     programmes: string;
     subjects: string;
@@ -124,6 +117,8 @@ export interface HomePageClientProps {
   }[];
   events: HomeEvent[];
   media: { photoCount: number; videoCount: number };
+  /** Real average of approved testimonials (server-computed, cached). */
+  rating: { avg: string; count: number };
   EXPERT_COUNT_SOURCE_NOTE: string;
 }
 
@@ -140,6 +135,15 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 
+
+// Truncate a testimonial quote on a word boundary so the hero teaser never
+// cuts a word in half ("…ran" instead of "ranked").
+const truncateWords = (text: string, max: number) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 0 ? cut.slice(0, space) : cut).trimEnd()}…`;
+};
 
 // Testimonial avatar tints — eight distinguishable steps inside the
 // sky-blue → steel → gold family so the wall of quotes still reads as one
@@ -292,6 +296,7 @@ export default function HomePageClient({
   books,
   events,
   media,
+  rating,
   EXPERT_COUNT_SOURCE_NOTE,
 }: HomePageClientProps) {
   const [trialOpen, setTrialOpen] = useState(false);
@@ -408,11 +413,11 @@ export default function HomePageClient({
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star key={s} className="h-4 w-4 fill-yellow-400 text-yellow-400" aria-hidden="true" />
                     ))}
-                    <span className="ml-1 text-sm font-semibold">4.8/5</span>
+                    <span className="ml-1 text-sm font-semibold">{rating.avg}/5</span>
                     <span className="text-xs text-muted-foreground">({liveStats.students} learners)</span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {featured[0] ? `“${featured[0].quote.slice(0, 60)}…” — ${featured[0].name}` : "Students love our teaching"}
+                    {featured[0] ? `“${truncateWords(featured[0].quote, 60)}” — ${featured[0].name}` : "Students love our teaching"}
                   </p>
                 </div>
               </div>
@@ -499,6 +504,8 @@ export default function HomePageClient({
                 <Link
                   key={`${f.href}-${i}`}
                   href={f.href}
+                  aria-hidden={i >= flashItems.length || undefined}
+                  tabIndex={i >= flashItems.length ? -1 : undefined}
                   className="flex shrink-0 items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary"
                 >
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4a843]" aria-hidden="true" />
@@ -581,7 +588,7 @@ export default function HomePageClient({
                     className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-primary/[0.03] md:gap-5"
                   >
                     <span className="w-[92px] shrink-0 rounded bg-primary/10 px-2 py-1 text-center text-[11px] font-bold text-primary">
-                      Exam update
+                      Guide
                     </span>
                     <span className="min-w-0 flex-1 text-sm font-semibold leading-snug transition-colors group-hover:text-primary md:text-[15px]">
                       {f.title}
@@ -863,7 +870,7 @@ export default function HomePageClient({
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-24 w-24 rounded-full bg-primary/5 blur-2xl" />
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <Badge className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/20 gap-1.5">
+            <Badge className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/20 gap-1.5">
               <Sparkles className="h-3.5 w-3.5" /> Breakthroughs
             </Badge>
             <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight">
@@ -943,9 +950,7 @@ export default function HomePageClient({
           <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground/60">
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-primary/20" aria-hidden="true" />
             Trusted Government Sources • Links verified{" "}
-            {latestPostDate
-              ? new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" })
-              : "regularly"}
+            regularly
             {" "}• Blog updated {latestPostDate ? latestPostDate.toLocaleDateString("en-IN", { dateStyle: "medium" }) : "weekly"}
             <div className="h-px w-12 bg-gradient-to-r from-primary/20 to-transparent" aria-hidden="true" />
           </div>
@@ -960,7 +965,7 @@ export default function HomePageClient({
         <div className="container relative mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-10 items-center">
             <div>
-              <Badge className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/20 gap-1.5">
+              <Badge className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/20 gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" /> Why VetAcademia?
               </Badge>
               <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight">
@@ -1016,8 +1021,8 @@ export default function HomePageClient({
                       </div>
                       <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                         {[
-                          { v: "98%", l: "Satisfaction" },
-                          { v: "4.8/5", l: "Rating" },
+                          { v: "7-Day", l: "Refund" },
+                          { v: `${rating.avg}/5`, l: "Rating" },
                           { v: "24/7", l: "Support" },
                         ].map((s) => (
                           <div key={s.l} className="rounded-xl bg-muted/50 px-2 py-2">
@@ -1483,7 +1488,7 @@ export default function HomePageClient({
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
             <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-white">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" /> Admissions Open 2026
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" /> Admissions Open
             </div>
             <h2 className="mt-6 text-3xl md:text-5xl font-bold leading-tight tracking-tight text-white">
               Ready to Start Your
@@ -1495,7 +1500,7 @@ export default function HomePageClient({
               <div className="h-px w-12 bg-gradient-to-r from-white/30 to-transparent" />
             </div>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
-              Join <span className="font-bold text-white">thousands</span> of veterinary students already preparing with VetAcademia&apos;s structured, exam-focused courses.
+              Join <span className="font-bold text-white">{liveStats.students}</span> veterinary students already preparing with VetAcademia&apos;s structured, exam-focused courses.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/signup" className="w-full sm:w-auto">
@@ -1513,7 +1518,7 @@ export default function HomePageClient({
               {[
                 { v: liveStats.students, l: "Students" },
                 { v: liveStats.experts, l: "Experts" },
-                { v: "4.8★", l: "Rating" },
+                { v: `${rating.avg}★`, l: "Rating" },
               ].map((s) => (
                 <div key={s.l} className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 text-center">
                   <div className="text-xl font-extrabold text-white">{s.v}</div>

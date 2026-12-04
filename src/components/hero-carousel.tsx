@@ -51,13 +51,12 @@ export default function HeroCarousel() {
         );
       })}
       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/5 to-transparent pointer-events-none" />
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1" role="tablist" aria-label="Hero images">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1" role="group" aria-label="Hero images">
         {slides.map((s, i) => (
           <button
             key={s.src}
             type="button"
-            role="tab"
-            aria-selected={i === idx}
+            aria-current={i === idx}
             aria-label={`Show image ${i + 1} of ${slides.length}: ${s.alt}`}
             onClick={() => setIdx(i)}
             className="flex items-center justify-center p-2 -m-0.5"

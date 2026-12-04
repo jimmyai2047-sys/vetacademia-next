@@ -52,7 +52,7 @@ export default function AdmissionPage() {
     <div className="flex flex-col">
       <div className="container mx-auto px-4 pt-8 md:pt-12 max-w-5xl">
         <DecorativePageHeader
-          badge="Admissions Open 2026 • Free Counseling"
+          badge="Admissions Open • Free Counseling"
           title="Admission &"
           titleHighlight="Enrollment"
           description="Begin your journey in veterinary & animal science education. Tell us about yourself and the programme you're interested in — our admissions team will guide you through the rest."
