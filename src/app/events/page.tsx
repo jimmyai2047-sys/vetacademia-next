@@ -24,6 +24,23 @@ export const metadata = {
   title: "VetAcademia | Events Calendar — Live Sessions & Announcements",
   description:
     "Every upcoming live class, past recording and VetAcademia announcement on one calendar — each entry links straight to the class or the blog post.",
+  alternates: { canonical: "https://www.vetacademia.in/events" },
+  openGraph: {
+    title: "VetAcademia | Events Calendar — Live Sessions & Announcements",
+    description:
+      "Every upcoming live class, past recording and VetAcademia announcement on one calendar.",
+    url: "https://www.vetacademia.in/events",
+    type: "website",
+    siteName: "VetAcademia",
+    images: [
+      {
+        url: "https://www.vetacademia.in/images/hero-vet-v2.webp",
+        width: 1200,
+        height: 800,
+        alt: "Veterinarian caring for cattle — VetAcademia",
+      },
+    ],
+  },
 };
 
 export const dynamic = "force-dynamic";

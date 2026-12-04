@@ -10,6 +10,23 @@ export const metadata = {
   title: "VetAcademia | Media Gallery — Photos & Recorded Sessions",
   description:
     "Photos from across VetAcademia's programmes, features and course covers, plus every recorded live session — watchable straight from the gallery.",
+  alternates: { canonical: "https://www.vetacademia.in/gallery" },
+  openGraph: {
+    title: "VetAcademia | Media Gallery — Photos & Recorded Sessions",
+    description:
+      "Photos from across VetAcademia's programmes plus every recorded live session — watchable straight from the gallery.",
+    url: "https://www.vetacademia.in/gallery",
+    type: "website",
+    siteName: "VetAcademia",
+    images: [
+      {
+        url: "https://www.vetacademia.in/images/hero-vet-v2.webp",
+        width: 1200,
+        height: 800,
+        alt: "Veterinarian caring for cattle — VetAcademia",
+      },
+    ],
+  },
 };
 
 export const dynamic = "force-dynamic";
