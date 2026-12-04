@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { GraduationCap, Mail, Phone, MapPin } from "lucide-react";
 import SocialLinks from "@/components/social-icons";
+import { useSiteLanguage } from "@/components/site-language-context";
+import { FOOTER_LINK_HI, type SiteDict } from "@/dictionaries/site-ui";
 
 // Dense, institutional link columns in the ICAR footer's style: short labels,
 // tight stacks, no ornament. Grouped the way a student actually navigates.
@@ -52,14 +56,20 @@ const footerLinks = {
   ],
 };
 
-const columns: { title: string; links: { name: string; href: string }[] }[] = [
-  { title: "Programmes", links: footerLinks.programmes },
-  { title: "Study & Examinations", links: footerLinks.study },
-  { title: "Community & Support", links: footerLinks.community },
-  { title: "Useful Links", links: footerLinks.useful },
+const columns: { titleKey: keyof SiteDict; links: { name: string; href: string }[] }[] = [
+  { titleKey: "colProgrammes", links: footerLinks.programmes },
+  { titleKey: "colStudy", links: footerLinks.study },
+  { titleKey: "colCommunity", links: footerLinks.community },
+  { titleKey: "colUseful", links: footerLinks.useful },
 ];
 
 export default function Footer() {
+  const { lang, dict } = useSiteLanguage();
+  // Hindi link labels come from the href map; anything missing (the
+  // syllabus programme names, which are proper nouns) stays English.
+  const label = (link: { name: string; href: string }) =>
+    lang === "hi" ? FOOTER_LINK_HI[link.href] ?? link.name : link.name;
+
   return (
     <footer className="relative border-t-2 border-[#d4a843] bg-[#082f49] text-white">
       {/* Main footer: brand block + dense link columns */}
@@ -84,15 +94,13 @@ export default function Footer() {
                   VetAcademia
                 </span>
                 <span className="mt-0.5 block text-[12.5px] leading-snug text-white/60">
-                  Veterinary Education &amp; Exam Preparation
+                  {dict.footerTagline}
                 </span>
               </span>
             </Link>
 
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-white/60">
-              Diploma (AHDP + 9 tracks), B.V.Sc &amp; A.H., M.V.Sc and Ph.D.
-              study material, mock tests and live classes — built for
-              veterinary students across India.
+              {dict.footerDesc}
             </p>
 
             <ul className="mt-4 space-y-2 text-[13px] text-white/70">
@@ -110,13 +118,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-[#d4a843]" />
-                <span>India &bull; Mon&ndash;Sat, 10 AM&ndash;6 PM IST</span>
+                <span>{dict.footerHours}</span>
               </li>
             </ul>
 
             <div className="mt-5">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#d4a843]">
-                Connect with us
+                {dict.footerConnect}
               </p>
               <SocialLinks className="mt-2.5" />
             </div>
@@ -124,9 +132,9 @@ export default function Footer() {
 
           {/* Link columns */}
           {columns.map((col) => (
-            <div key={col.title}>
+            <div key={col.titleKey}>
               <h3 className="border-b border-white/15 pb-2 text-[13px] font-bold uppercase tracking-wide text-[#d4a843]">
-                {col.title}
+                {dict[col.titleKey]}
               </h3>
               <ul className="mt-3 space-y-1.5">
                 {col.links.map((link) => (
@@ -135,7 +143,7 @@ export default function Footer() {
                       href={link.href}
                       className="text-[13px] leading-snug text-white/60 transition-colors hover:text-white hover:underline"
                     >
-                      {link.name}
+                      {label(link)}
                     </Link>
                   </li>
                 ))}
@@ -149,27 +157,23 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-[#061f33]">
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-col gap-3 text-[12.5px] text-white/55 md:flex-row md:items-center md:justify-between">
-            <p>
-              &copy; 2018 VetAcademia &mdash; founded 2018, serving students
-              since 2020.
-            </p>
+            <p>{dict.copyright}</p>
             <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="transition-colors hover:text-white hover:underline">
-                    {link.name}
+                    {label(link)}
                   </Link>
                 </li>
               ))}
             </ul>
             <p className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              All systems operational &bull; Made in India
+              {dict.allSystems}
             </p>
           </div>
           <p className="mt-3 text-center text-[11px] leading-relaxed text-white/35">
-            Photos: Unsplash &amp; Wikimedia Commons contributors &bull;
-            Institutional logos belong to their respective organisations
+            {dict.photoCredit}
           </p>
         </div>
       </div>

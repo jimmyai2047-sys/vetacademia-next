@@ -9,6 +9,8 @@ import {
   TelegramIcon,
 } from "@/components/social-icons";
 import { SOCIAL_LINKS } from "@/lib/social";
+import { useSiteLanguage } from "@/components/site-language-context";
+import { SITE_LANGS } from "@/dictionaries/site-languages";
 
 // Text-size steps, mirroring ICAR's −A / A / +A accessibility control.
 // Applied to <html> so every rem-based Tailwind size scales with it.
@@ -29,6 +31,7 @@ const socials = [
  */
 export default function UtilityBar() {
   const pathname = usePathname();
+  const { lang, dict, setLang } = useSiteLanguage();
   // The current scale never drives rendering — it only feeds the next step —
   // so a ref keeps it out of the render path (and out of setState-in-effect).
   const scaleRef = useRef(100);
@@ -72,7 +75,7 @@ export default function UtilityBar() {
     <div
       className="bg-[#d4a843] text-white"
       role="region"
-      aria-label="Site utilities"
+      aria-label={dict.siteUtilities}
     >
       <div className="container mx-auto flex h-9 items-center justify-between gap-4 px-3 text-[13px] sm:px-4">
         {/* Left: skip link + text-size controls */}
@@ -81,14 +84,14 @@ export default function UtilityBar() {
             href="#main-content"
             className="font-medium underline-offset-2 hover:underline"
           >
-            Skip to Main Content
+            {dict.skipToContent}
           </a>
           <span className="hidden items-center gap-2 lg:flex">
-            <span className="font-medium text-white/90">Accessibility</span>
+            <span className="font-medium text-white/90">{dict.accessibility}</span>
             <button
               type="button"
               onClick={() => stepScale(-1)}
-              aria-label="Decrease text size"
+              aria-label={dict.textSmaller}
               className={btn}
             >
               A&minus;
@@ -96,7 +99,7 @@ export default function UtilityBar() {
             <button
               type="button"
               onClick={() => applyScale(100)}
-              aria-label="Reset text size"
+              aria-label={dict.textReset}
               className={btn}
             >
               A
@@ -104,7 +107,7 @@ export default function UtilityBar() {
             <button
               type="button"
               onClick={() => stepScale(1)}
-              aria-label="Increase text size"
+              aria-label={dict.textBigger}
               className={btn}
             >
               A+
@@ -112,8 +115,31 @@ export default function UtilityBar() {
           </span>
         </div>
 
-        {/* Right: phone + social channels */}
+        {/* Right: language switch + phone + social channels */}
         <div className="flex items-center gap-3">
+          {/* EN/हिंदी toggle — ICAR's Language control. Chrome strings only. */}
+          <div
+            className="flex items-center gap-1"
+            role="group"
+            aria-label={dict.languageLabel}
+          >
+            {SITE_LANGS.map((s) => (
+              <button
+                key={s.code}
+                type="button"
+                onClick={() => setLang(s.code)}
+                aria-pressed={lang === s.code}
+                className={`flex h-5 min-w-8 items-center justify-center rounded px-1.5 text-[11px] font-bold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-white ${
+                  lang === s.code
+                    ? "bg-white text-[#8a6d1b]"
+                    : "bg-white/20 text-white hover:bg-white/40"
+                }`}
+              >
+                {s.short}
+              </button>
+            ))}
+          </div>
+          <span className="h-4 w-px bg-white/40" aria-hidden="true" />
           <a
             href="tel:+918949929291"
             className="hidden items-center gap-1.5 font-medium hover:underline sm:flex"
@@ -129,7 +155,7 @@ export default function UtilityBar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`VetAcademia on ${name}`}
-                title={`Follow us on ${name}`}
+                title={`${dict.followOn} ${name}`}
                 className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/35"
               >
                 <Icon className="h-3.5 w-3.5" />
