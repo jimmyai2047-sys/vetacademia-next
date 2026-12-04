@@ -42,7 +42,7 @@ const programmes = [
     icon: "GraduationCap",
     href: "/syllabus/bvsc",
     image: "/images/bvsc.webp",
-    color: "bg-blue-600",
+    color: "bg-[#0c4a6e]",
   },
   {
     name: "M.V.Sc",
@@ -52,7 +52,7 @@ const programmes = [
     icon: "FlaskConical",
     href: "/syllabus/mvsc",
     image: "/images/mvsc.webp",
-    color: "bg-purple-600",
+    color: "bg-[#0e7490]",
   },
   {
     name: "Ph.D",
@@ -62,7 +62,7 @@ const programmes = [
     icon: "Stethoscope",
     href: "/syllabus/phd",
     image: "/images/phd.webp",
-    color: "bg-orange-600",
+    color: "bg-[#b8862b]",
   },
 ];
 

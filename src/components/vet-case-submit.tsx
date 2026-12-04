@@ -74,7 +74,7 @@ export default function VetCaseSubmit() {
 
   return (
     <Card className="rounded-[1.25rem] border-primary/10 shadow-sm overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-blue-600 to-indigo-600" />
+      <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <Send className="h-4 w-4 text-blue-600" /> Submit Case for Expert Review

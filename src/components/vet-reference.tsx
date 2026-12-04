@@ -56,7 +56,7 @@ export default function VetReference() {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/90 via-indigo-600/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0c4a6e]/90 via-[#0369a1]/70 to-transparent" />
         <div className="relative p-8 text-white">
           <div className="flex items-center gap-3 mb-2">
             <Stethoscope className="h-8 w-8" />
@@ -167,8 +167,8 @@ export default function VetReference() {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
-                  <Activity className="h-5 w-5 text-green-600" />
+                <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
+                  <Activity className="h-5 w-5 text-[#0c4a6e]" />
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground">Rumen Motility</div>
@@ -180,8 +180,8 @@ export default function VetReference() {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
-                  <Droplets className="h-5 w-5 text-purple-600" />
+                <div className="w-10 h-10 rounded-lg bg-[#d4a843]/15 flex items-center justify-center">
+                  <Droplets className="h-5 w-5 text-[#8a6d1b]" />
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground">CRT</div>

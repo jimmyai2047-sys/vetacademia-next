@@ -644,7 +644,7 @@ export default function ReportBuilder({ initialSaved }: { initialSaved: SavedRep
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge className="bg-emerald-600">{animalLabel} Project Report</Badge>
+        <Badge className="bg-[#0c4a6e]">{animalLabel} Project Report</Badge>
         <Badge variant="outline">Bank format (NLM-EDP)</Badge>
         <Badge variant="secondary" className="gap-1"><IndianRupee className="h-3 w-3" />{REPORT_PRICE} / report</Badge>
         <Badge variant="outline" className="gap-1"><FileText className="h-3 w-3" />{form.animalType} {form.animalType === "POULTRY" ? form.poultryType : form.animalType === "DAIRY" ? form.dairySpecies : ""}</Badge>
@@ -695,7 +695,7 @@ export default function ReportBuilder({ initialSaved }: { initialSaved: SavedRep
                 >
                   <SelectTrigger className="text-[15px] w-full"><SelectValue placeholder="Select Scheme" /></SelectTrigger>
                   <SelectContent className="w-[min(640px,90vw)] max-w-[90vw]">
-                    <SelectItem value="__OTHER__" className="font-semibold text-emerald-700">Other (Custom Scheme) — if not in list, choose Other and type below</SelectItem>
+                    <SelectItem value="__OTHER__" className="font-semibold text-[#0c4a6e]">Other (Custom Scheme) — if not in list, choose Other and type below</SelectItem>
                     <SelectGroup><SelectLabel>Central Government</SelectLabel>{SCHEME_MASTER.filter((s) => s.level === "Central").map((s) => (<SelectItem key={s.id} value={s.name} className="whitespace-normal">{s.name}</SelectItem>))}</SelectGroup>
                     <SelectGroup><SelectLabel>Rajasthan State</SelectLabel>{SCHEME_MASTER.filter((s) => s.level === "State").map((s) => (<SelectItem key={s.id} value={s.name} className="whitespace-normal">{s.name}</SelectItem>))}</SelectGroup>
                   </SelectContent>
@@ -717,13 +717,13 @@ export default function ReportBuilder({ initialSaved }: { initialSaved: SavedRep
                   <button
                     key={a.value}
                     onClick={() => handleAnimalChange(a.value)}
-                    className={`text-left rounded-xl border-2 p-4 flex gap-3 transition ${form.animalType === a.value ? "border-emerald-600 bg-emerald-50" : "border-border hover:border-emerald-300 bg-white"}`}
+                    className={`text-left rounded-xl border-2 p-4 flex gap-3 transition ${form.animalType === a.value ? "border-[#0c4a6e] bg-[#0c4a6e]/5" : "border-border hover:border-[#0c4a6e]/40 bg-white"}`}
                   >
                     <span className="text-2xl">{a.icon}</span>
                     <div className="flex-1">
                       <p className="font-semibold">{a.label} <span className="text-xs font-normal text-muted-foreground">({a.hindi})</span></p>
                       <p className="text-xs text-muted-foreground mt-0.5">{a.desc}</p>
-                      {form.animalType === a.value && <Badge className="mt-2 bg-emerald-600">Selected</Badge>}
+                      {form.animalType === a.value && <Badge className="mt-2 bg-[#0c4a6e]">Selected</Badge>}
                     </div>
                   </button>
                 ))}
@@ -770,7 +770,7 @@ export default function ReportBuilder({ initialSaved }: { initialSaved: SavedRep
             )}
 
             {/* Number of Animals — same page as Animal Type */}
-            <div className="rounded-xl border-2 border-emerald-100 bg-emerald-50/40 p-3">
+            <div className="rounded-xl border-2 border-[#0c4a6e]/15 bg-[#0c4a6e]/[0.04] p-3">
               <Label className="mb-1.5 block text-[15px] font-medium">{animalCountLabel(form.animalType, form.poultryType, form.processingType)}<ReqMark /></Label>
               <div className="flex items-stretch max-w-xs">
                 <Input

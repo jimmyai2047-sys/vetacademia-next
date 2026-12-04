@@ -10,14 +10,14 @@ export default function VetStickyCta() {
   return (
     <>
       {/* Desktop CTA */}
-      <div className="hidden md:flex items-center justify-between rounded-[1.25rem] border border-emerald-200 bg-gradient-to-r from-emerald-600 to-teal-600 p-4 text-white shadow-lg">
+      <div className="hidden md:flex items-center justify-between rounded-[1.25rem] border border-[#0c4a6e]/20 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] p-4 text-white shadow-lg">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
             <Video className="h-5 w-5" />
           </span>
           <div>
             <div className="font-bold flex items-center gap-2">
-              Book Consultation <Badge className="bg-white text-emerald-700 rounded-full text-xs">₹{EXPERT_CONSULTATION_FEE}</Badge>
+              Book Consultation <Badge className="bg-white text-[#0c4a6e] rounded-full text-xs">₹{EXPERT_CONSULTATION_FEE}</Badge>
             </div>
             <div className="text-xs text-white/80 flex items-center gap-2">
               <ShieldCheck className="h-3 w-3" /> {EXPERT_CONSULTATION_FEE_LABEL} • Verified vets
@@ -25,14 +25,14 @@ export default function VetStickyCta() {
           </div>
         </div>
         <Link href="/experts">
-          <Button variant="secondary" className="rounded-full bg-white text-emerald-700 hover:bg-white/90 gap-2">
+          <Button variant="secondary" className="rounded-full bg-white text-[#0c4a6e] hover:bg-white/90 gap-2">
             <Users className="h-4 w-4" /> Find Experts
           </Button>
         </Link>
       </div>
 
       {/* Mobile sticky CTA */}
-      <div className="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 p-3 shadow-2xl border border-white/10 flex items-center justify-between text-white">
+      <div className="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] p-3 shadow-2xl border border-white/10 flex items-center justify-between text-white">
         <div className="flex items-center gap-2">
           <Video className="h-4 w-4" />
           <div>
@@ -41,7 +41,7 @@ export default function VetStickyCta() {
           </div>
         </div>
         <Link href="/experts">
-          <Button size="sm" variant="secondary" className="rounded-full bg-white text-emerald-700 h-8">
+          <Button size="sm" variant="secondary" className="rounded-full bg-white text-[#0c4a6e] h-8">
             Book
           </Button>
         </Link>

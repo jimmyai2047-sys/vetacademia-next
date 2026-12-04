@@ -93,7 +93,7 @@ export default function AdmissionPage() {
                 <div className="flex items-center gap-2 mb-4">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary"><FileCheck className="h-4 w-4" /></div>
                   <h2 className="font-bold">Admission Enquiry Form</h2>
-                  <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700 border-emerald-200 text-xs ml-1">2 min</Badge>
+                  <Badge variant="secondary" className="rounded-full bg-[#0c4a6e]/10 text-[#0c4a6e] border-[#0c4a6e]/20 text-xs ml-1">2 min</Badge>
                 </div>
                 <div className="h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent mb-6" />
                 <AdmissionForm />

@@ -106,7 +106,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#005f48",
+  // Browser/PWA chrome tint — must match the deep-blue menu strip, not the
+  // retired green.
+  themeColor: "#0c4a6e",
 };
 
 const ORGANIZATION_ID = "https://www.vetacademia.in/#organization";

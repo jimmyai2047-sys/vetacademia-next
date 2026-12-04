@@ -12,10 +12,10 @@ export default function FarmTestimonials({ lang }: { lang: FarmerLang }) {
   return (
     <div className="grid md:grid-cols-2 gap-4">
       {testimonials.map((x) => (
-        <Card key={x.name} className="rounded-[1.25rem] border-primary/5 bg-emerald-50/50 shadow-sm">
+        <Card key={x.name} className="rounded-[1.25rem] border-primary/5 bg-primary/[0.03] shadow-sm">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-white text-xs font-bold">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white text-xs font-bold">
                 {x.initials}
               </div>
               <div>

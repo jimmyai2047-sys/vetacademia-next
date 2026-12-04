@@ -93,11 +93,11 @@ export default function VetGestationCalculator() {
   };
 
   return (
-    <Card className="rounded-[1.25rem] border-violet-200 shadow-sm overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-violet-600 to-fuchsia-500" />
+    <Card className="rounded-[1.25rem] border-[#0c4a6e]/15 shadow-sm overflow-hidden">
+      <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
             <CalendarDays className="h-4 w-4" />
           </span>
           Gestation Due-Date Calculator
@@ -145,10 +145,10 @@ export default function VetGestationCalculator() {
 
         {result ? (
           <div className="space-y-2">
-            <div className="rounded-xl bg-violet-50 border border-violet-200 p-3">
-              <div className="text-xs text-violet-700 font-medium">Expected parturition date</div>
-              <div className="text-xl font-extrabold text-violet-900">{formatDate(result.expected)}</div>
-              <div className="mt-1 text-[11px] text-violet-700">
+            <div className="rounded-xl bg-[#0c4a6e]/[0.05] border border-[#0c4a6e]/20 p-3">
+              <div className="text-xs text-[#0c4a6e] font-medium">Expected parturition date</div>
+              <div className="text-xl font-extrabold text-[#082f49]">{formatDate(result.expected)}</div>
+              <div className="mt-1 text-[11px] text-[#0c4a6e]">
                 Normal window: {formatDate(result.earliest)} → {formatDate(result.latest)}
               </div>
             </div>
@@ -173,7 +173,7 @@ export default function VetGestationCalculator() {
 
             <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 transition-all"
+                className="h-full rounded-full bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] transition-all"
                 style={{ width: `${result.progress}%` }}
               />
             </div>

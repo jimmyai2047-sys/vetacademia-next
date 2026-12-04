@@ -74,7 +74,7 @@ function PptViewer({ url, viewerUrl, title }: { url: string; viewerUrl?: string 
     <div className="w-full">
       <div className="flex items-center justify-between mb-3">
         <h4 className="text-sm font-semibold flex items-center gap-2">
-          <Presentation className="h-4 w-4 text-orange-500" />
+          <Presentation className="h-4 w-4 text-[#b8862b]" />
           {title}
         </h4>
         <div className="flex gap-2">

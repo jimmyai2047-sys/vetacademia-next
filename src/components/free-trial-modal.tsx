@@ -57,13 +57,13 @@ export function FreeTrialModal({ open, onOpenChange, trigger = "general" }: Free
         <div className="space-y-4">
           {/* Trust badges */}
           <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 border-emerald-200 px-3 py-1 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0c4a6e]/10 text-[#0c4a6e] border-[#0c4a6e]/20 px-3 py-1 text-xs font-semibold">
               <ShieldCheck className="h-3 w-3" /> Secure checkout
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 text-blue-700 border-blue-200 px-3 py-1 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0284c7]/10 text-[#0284c7] border-[#0284c7]/20 px-3 py-1 text-xs font-semibold">
               <Clock className="h-3 w-3" /> 14-day access
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 text-purple-700 border-purple-200 px-3 py-1 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 px-3 py-1 text-xs font-semibold">
               <X className="h-3 w-3" /> No credit card
             </span>
           </div>
@@ -93,19 +93,19 @@ export function FreeTrialModal({ open, onOpenChange, trigger = "general" }: Free
             </h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle className="h-4 w-4 text-[#0c4a6e] shrink-0" />
                 Your progress, notes & bookmarks are saved
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle className="h-4 w-4 text-[#0c4a6e] shrink-0" />
                 Upgrade to any plan to continue seamlessly
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle className="h-4 w-4 text-[#0c4a6e] shrink-0" />
                 No auto-charge — you decide when to enroll
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle className="h-4 w-4 text-[#0c4a6e] shrink-0" />
                 Downgrade to free tier with limited access anytime
               </li>
             </ul>

@@ -227,7 +227,7 @@ export default async function LiveClassesPage({
                       <span className="h-8 w-8 rounded-xl bg-blue-500/10 flex items-center justify-center"><Calendar className="h-4 w-4 text-blue-600" /></span>
                     )}
                     {sec.icon === "rec" && (
-                      <span className="h-8 w-8 rounded-xl bg-green-500/10 flex items-center justify-center"><Play className="h-4 w-4 text-green-600" /></span>
+                      <span className="h-8 w-8 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><Play className="h-4 w-4 text-[#0c4a6e]" /></span>
                     )}
                     <h2 className="text-xl md:text-2xl font-bold">
                       {sec.title}

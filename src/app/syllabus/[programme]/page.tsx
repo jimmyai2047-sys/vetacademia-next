@@ -100,10 +100,10 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 const colorMap: Record<string, string> = {
-  ahdp: "text-green-600",
-  bvsc: "text-blue-600",
-  mvsc: "text-purple-600",
-  phd: "text-orange-600",
+  ahdp: "text-[#0c4a6e]",
+  bvsc: "text-[#0284c7]",
+  mvsc: "text-[#0e7490]",
+  phd: "text-[#8a6d1b]",
 };
 
 // Distinct page for diploma tracks whose syllabus isn't authored yet (VLDD,

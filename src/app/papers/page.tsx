@@ -61,11 +61,11 @@ export default async function PapersPage() {
         ) : (
           (() => {
             const getType = (p: typeof papers[number]) => {
-              if (p.exam === "psc" && p.track === "veterinary-officer") return { key: "psc-vo", label: "PSC — Veterinary Officer", color: "bg-blue-600" };
-              if (p.exam === "psc" && p.track === "livestock-assistant") return { key: "psc-lsa", label: "PSC — Livestock Assistant", color: "bg-emerald-600" };
-              if (p.exam === "icar-entrance" && p.track === "icar-jrf") return { key: "icar-jrf", label: "ICAR — JRF (PG)", color: "bg-purple-600" };
-              if (p.exam === "icar-entrance" && p.track === "icar-jrf-srf") return { key: "icar-jrf-srf", label: "ICAR — JRF/SRF", color: "bg-indigo-600" };
-              if (!p.exam && !p.track) return { key: "programme", label: "Programme Papers", color: "bg-amber-600" };
+              if (p.exam === "psc" && p.track === "veterinary-officer") return { key: "psc-vo", label: "PSC — Veterinary Officer", color: "bg-[#0c4a6e]" };
+              if (p.exam === "psc" && p.track === "livestock-assistant") return { key: "psc-lsa", label: "PSC — Livestock Assistant", color: "bg-[#0369a1]" };
+              if (p.exam === "icar-entrance" && p.track === "icar-jrf") return { key: "icar-jrf", label: "ICAR — JRF (PG)", color: "bg-[#b8862b]" };
+              if (p.exam === "icar-entrance" && p.track === "icar-jrf-srf") return { key: "icar-jrf-srf", label: "ICAR — JRF/SRF", color: "bg-[#8a6d1b]" };
+              if (!p.exam && !p.track) return { key: "programme", label: "Programme Papers", color: "bg-[#0e7490]" };
               return { key: p.exam || p.track || "general", label: p.exam ? examKeyLabel(p.exam) : trackLabel(p.track), color: "bg-primary" };
             };
             const byYear = new Map<string, typeof papers>();

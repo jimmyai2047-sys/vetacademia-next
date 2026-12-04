@@ -439,7 +439,7 @@ export default function Navbar() {
                     aria-pressed={navMode === "vet"}
                     className={`flex-1 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
                       navMode === "vet"
-                        ? "bg-white text-red-600 shadow-sm ring-1 ring-red-200"
+                        ? "bg-white text-[#8a6d1b] shadow-sm ring-1 ring-[#d4a843]/50"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -469,7 +469,7 @@ export default function Navbar() {
                   className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
                   onClick={() => setIsOpen(false)}
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600/10 text-emerald-700">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Tractor className="h-4 w-4" />
                   </span>
                   Animal Owner Corner
@@ -482,7 +482,7 @@ export default function Navbar() {
                     className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
                     onClick={() => setIsOpen(false)}
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600/10 text-red-600">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <HeartPulse className="h-4 w-4" />
                     </span>
                     Vets
@@ -565,7 +565,7 @@ export default function Navbar() {
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-600/10 text-red-600">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <l.icon className="h-4 w-4" />
                       </span>
                       <span className="flex-1 min-w-0">
@@ -625,7 +625,7 @@ export default function Navbar() {
                       className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
                       onClick={() => setIsOpen(false)}
                     >
-                      <c.icon className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                      <c.icon className="h-4 w-4 text-[#0c4a6e] mt-0.5 shrink-0" />
                       <span>
                         <span className="block">{c.name}</span>
                         <span className="block text-xs text-muted-foreground">
@@ -1015,14 +1015,14 @@ export default function Navbar() {
                 Vet Corner
               </Button>
               <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[400px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["vetcorner"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-600 via-[#d4a843] to-primary" />
-                <div className="relative bg-gradient-to-br from-red-50 via-white to-primary/5 p-4 border-b border-primary/5">
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-md">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
                       <Stethoscope className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-red-700">Practitioner Corner <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#0c4a6e]">Practitioner Corner <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
                       <p className="text-xs text-muted-foreground">Clinical tools, drugs, experts &amp; cases</p>
                     </div>
                   </div>
@@ -1033,13 +1033,13 @@ export default function Navbar() {
                       key={l.href}
                       href={l.href}
                       onClick={closeAllMenus}
-                      className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-red-50/50 hover:to-primary/5 hover:shadow-sm transition-all"
+                      className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all"
                     >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-red-600 group-hover/item:to-rose-600 group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
                         <l.icon className="h-4 w-4" />
                       </span>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-red-700 transition-colors">
+                        <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">
                           {l.label}
                           <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-primary" />
                         </div>
@@ -1048,7 +1048,7 @@ export default function Navbar() {
                     </Link>
                   ))}
                 </div>
-                <div className="relative p-2.5 bg-gradient-to-r from-red-50/60 to-transparent border-t border-primary/5">
+                <div className="relative p-2.5 bg-gradient-to-r from-primary/[0.05] to-transparent border-t border-primary/5">
                   <p className="text-[11px] text-muted-foreground">
                     Navigation mode only — it does not change your account role or permissions.
                   </p>
@@ -1075,29 +1075,29 @@ export default function Navbar() {
                 Examination
               </Button>
               <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[660px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["examination"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-[#d4a843] to-emerald-600" />
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
                 {/* Header */}
-                <div className="relative bg-gradient-to-br from-blue-50 via-white to-emerald-50/30 p-4 border-b border-primary/5">
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
                         <FileCheck className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-blue-700">Examination <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                        <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#0c4a6e]">Examination <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
                         <p className="text-xs text-muted-foreground">Exam info, syllabus &amp; preparation — every track in one place</p>
                       </div>
                     </div>
-                    <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500 text-white px-2.5 py-1 text-[10px] font-bold shadow-sm">
-                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 410+ PYQs
+                    <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#d4a843] text-[#0c4a6e] px-2.5 py-1 text-[10px] font-bold shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0c4a6e] animate-pulse" /> 410+ PYQs
                     </span>
                   </div>
                 </div>
                 {/* Body — step 1 (find the exam) | step 2 (prepare) + tools */}
                 <div className="relative grid grid-cols-[1.15fr_1fr] max-h-[460px] overflow-y-auto">
                   <div className="p-2.5 border-r border-primary/5 min-w-0">
-                    <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-blue-700/80 flex items-center gap-1.5">
-                      <span className="h-1 w-4 shrink-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600" />
+                    <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-[#0c4a6e] flex items-center gap-1.5">
+                      <span className="h-1 w-4 shrink-0 rounded-full bg-[#d4a843]" />
                       1 · Know the Exam — syllabus &amp; eligibility
                     </p>
                     {examCategories.map((c) => (
@@ -1105,7 +1105,7 @@ export default function Navbar() {
                         key={c.name}
                         href={c.href}
                         onClick={closeAllMenus}
-                        className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-blue-50/60 hover:to-emerald-50/40 transition-all"
+                        className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] transition-all"
                       >
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
                           <c.icon className="h-3.5 w-3.5" />
@@ -1119,8 +1119,8 @@ export default function Navbar() {
                     ))}
                   </div>
                   <div className="p-2.5 space-y-1 min-w-0">
-                    <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-emerald-700/80 flex items-center gap-1.5">
-                      <span className="h-1 w-4 shrink-0 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600" />
+                    <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-[#0c4a6e] flex items-center gap-1.5">
+                      <span className="h-1 w-4 shrink-0 rounded-full bg-[#d4a843]" />
                       2 · Prepare — track-wise practice
                     </p>
                     {prepCategories.map((c) => (
@@ -1128,16 +1128,16 @@ export default function Navbar() {
                         key={c.name}
                         href={c.href}
                         onClick={closeAllMenus}
-                        className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-emerald-50/60 hover:to-teal-50/40 transition-all"
+                        className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] transition-all"
                       >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-emerald-700 group-hover/item:bg-gradient-to-br group-hover/item:from-emerald-600 group-hover/item:to-teal-600 group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-[#0c4a6e] group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
                           <c.icon className="h-3.5 w-3.5" />
                         </span>
                         <span className="flex-1 min-w-0">
-                          <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-emerald-700 transition-colors">{c.name}</span>
+                          <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-[#0c4a6e] transition-colors">{c.name}</span>
                           <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
                         </span>
-                        <ArrowRight className="h-3 w-3 shrink-0 text-emerald-600 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
+                        <ArrowRight className="h-3 w-3 shrink-0 text-[#d4a843] opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
                       </Link>
                     ))}
                     <div className="flex items-center gap-2 pt-1.5 pb-0.5">
@@ -1147,11 +1147,11 @@ export default function Navbar() {
                     </div>
                     <div className="grid grid-cols-3 gap-2">
                       {[
-                        { href: "/mock-tests", label: "Mock Tests", icon: FileText, color: "from-blue-500 to-indigo-500" },
-                        { href: "/flashcards", label: "Flashcards", icon: BookMarked, color: "from-emerald-500 to-teal-500" },
-                        { href: "/papers", label: "PYQ Papers", icon: FileCheck, color: "from-amber-500 to-orange-500" },
-                        { href: "/study-materials", label: "Materials", icon: BookOpenCheck, color: "from-purple-500 to-violet-500" },
-                        { href: "/live-classes", label: "Live Classes", icon: Radio, color: "from-rose-500 to-pink-500" },
+                        { href: "/mock-tests", label: "Mock Tests", icon: FileText, color: "from-[#0c4a6e] to-[#0284c7]" },
+                        { href: "/flashcards", label: "Flashcards", icon: BookMarked, color: "from-[#0284c7] to-[#0ea5e9]" },
+                        { href: "/papers", label: "PYQ Papers", icon: FileCheck, color: "from-[#d4a843] to-[#b8862b]" },
+                        { href: "/study-materials", label: "Materials", icon: BookOpenCheck, color: "from-[#0369a1] to-[#0c4a6e]" },
+                        { href: "/live-classes", label: "Live Classes", icon: Radio, color: "from-[#0e7490] to-[#0284c7]" },
                         { href: "/demo", label: "Free Demo", icon: Play, color: "from-primary to-[#0284c7]" },
                       ].map((t) => (
                         <Link key={t.href} href={t.href} onClick={closeAllMenus} className="group/tool flex flex-col items-center gap-1.5 rounded-xl border border-primary/5 bg-white p-2.5 hover:border-primary/15 hover:shadow-sm hover:bg-gradient-to-br hover:from-primary/[0.04] hover:to-transparent transition-all text-center">
@@ -1166,14 +1166,14 @@ export default function Navbar() {
                 </div>
                 {/* Footer — both hubs side by side + the diploma→state-posts bridge */}
                 <div className="relative p-2.5 bg-gradient-to-r from-primary/[0.04] via-blue-50/20 to-transparent border-t border-primary/5 space-y-2">
-                  <p className="rounded-xl bg-teal-50 border border-teal-200 px-3 py-2 text-[11px] font-medium text-teal-800">
+                  <p className="rounded-xl bg-[#f4f9fd] border border-[#cfe3f2] px-3 py-2 text-[11px] font-medium text-[#0c4a6e]">
                     Diploma? <Link href="/diplomas" onClick={closeAllMenus} className="font-bold underline">10 state diplomas</Link> → <Link href="/examinations/paravet-jobs" onClick={closeAllMenus} className="font-bold underline">10 state posts</Link> (LSA • VLDA • AVFO • Pharmacist • VFA) — one common core.
                   </p>
                   <div className="grid grid-cols-2 gap-2">
-                    <Link href="/examinations" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                    <Link href="/examinations" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0c4a6e] to-[#0369a1] text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
                       <FileCheck className="h-3.5 w-3.5" /> All Examinations
                     </Link>
-                    <Link href="/prepare" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                    <Link href="/prepare" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
                       <Beaker className="h-3.5 w-3.5" /> Preparation Hub
                     </Link>
                   </div>
@@ -1196,32 +1196,32 @@ export default function Navbar() {
                 Resources
               </Button>
               <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[420px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["resources"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-600 via-[#d4a843] to-pink-600" />
-                <div className="relative bg-gradient-to-br from-purple-50 via-white to-pink-50/20 p-4 border-b border-primary/5">
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-pink-600 text-white shadow-md">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
                       <Gem className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-purple-700">Resources • Community & Content <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#0c4a6e]">Resources • Community & Content <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
                       <p className="text-xs text-muted-foreground">Experts • Community • Blog • Books</p>
                     </div>
                   </div>
                 </div>
                 <div className="relative p-3 grid grid-cols-2 gap-3">
                   <div>
-                    <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-gradient-to-r from-purple-600 to-pink-600" /> Community</p>
+                    <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-[#d4a843]" /> Community</p>
                     <div className="space-y-1">
                       {[
                         { href: "/experts", label: "Experts", icon: Users, desc: "1:1 Consult" },
                         { href: "/community", label: "Community", icon: Users, desc: "Join Now" },
                       ].map((l) => (
-                        <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-purple-50/50 hover:to-pink-50/20 hover:shadow-sm transition-all">
-                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/10 text-purple-600 group-hover/item:bg-gradient-to-br group-hover/item:from-purple-600 group-hover/item:to-pink-600 group-hover/item:text-white transition-all">
+                        <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/10 text-[#0c4a6e] group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white transition-all">
                             <l.icon className="h-4 w-4" />
                           </span>
                           <div>
-                            <div className="text-xs font-bold group-hover/item:text-purple-700 transition-colors">{l.label}</div>
+                            <div className="text-xs font-bold group-hover/item:text-[#0c4a6e] transition-colors">{l.label}</div>
                             <div className="text-[11px] text-muted-foreground">{l.desc}</div>
                           </div>
                         </Link>
@@ -1229,7 +1229,7 @@ export default function Navbar() {
                     </div>
                   </div>
                   <div>
-                    <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600" /> Content</p>
+                    <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-[#d4a843]" /> Content</p>
                     <div className="space-y-1">
                       {[
                         { href: "/catalog", label: "The Catalog", icon: Library, desc: "All subjects · drawer by drawer" },
@@ -1237,12 +1237,12 @@ export default function Navbar() {
                         { href: "/books", label: "Books", icon: BookOpen, desc: "Recommended" },
                         { href: "/testimonials", label: "Success Stories", icon: Star, desc: "4.8★ Reviews" },
                       ].map((l) => (
-                        <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-cyan-50/20 hover:shadow-sm transition-all">
-                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/10 text-blue-600 group-hover/item:bg-gradient-to-br group-hover/item:from-blue-600 group-hover/item:to-cyan-600 group-hover/item:text-white transition-all">
+                        <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/10 text-[#0c4a6e] group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white transition-all">
                             <l.icon className="h-4 w-4" />
                           </span>
                           <div>
-                            <div className="text-xs font-bold group-hover/item:text-blue-700 transition-colors">{l.label}</div>
+                            <div className="text-xs font-bold group-hover/item:text-[#0c4a6e] transition-colors">{l.label}</div>
                             <div className="text-[11px] text-muted-foreground">{l.desc}</div>
                           </div>
                         </Link>
@@ -1272,7 +1272,7 @@ export default function Navbar() {
               </Button>
               <div onClick={closeAllMenus} className={`absolute right-0 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["about"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
-                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-amber-50/20 p-4 border-b border-primary/5">
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-[#d4a843]/10 p-4 border-b border-primary/5">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
                       <Info className="h-4 w-4" />
@@ -1284,32 +1284,32 @@ export default function Navbar() {
                   </div>
                 </div>
                 <div className="relative p-2.5 space-y-1">
-                  <Link href="/about" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-amber-50/20 hover:shadow-sm transition-all">
+                  <Link href="/about" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-[#d4a843]/10 hover:shadow-sm transition-all">
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/15 text-blue-600 group-hover/item:bg-blue-600 group-hover/item:text-white transition-all"><Info className="h-4 w-4" /></span>
                     <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-primary transition-colors">About Us</div><div className="text-xs text-muted-foreground">Our story & mission</div></div>
                     <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
                   </Link>
-                  <Link href="/pricing" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-amber-50/50 hover:to-orange-50/30 hover:shadow-sm transition-all">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 border border-amber-500/15 text-amber-600 group-hover/item:bg-gradient-to-br group-hover/item:from-amber-500 group-hover/item:to-orange-500 group-hover/item:text-white transition-all"><IndianRupee className="h-4 w-4" /></span>
-                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-amber-700 transition-colors">Pricing</div><div className="text-xs text-muted-foreground">Affordable plans</div></div>
-                    <span className="rounded-full bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5">Save 20%</span>
+                  <Link href="/pricing" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#d4a843]/15 border border-[#d4a843]/25 text-[#8a6d1b] group-hover/item:bg-gradient-to-br group-hover/item:from-[#d4a843] group-hover/item:to-[#b8862b] group-hover/item:text-white transition-all"><IndianRupee className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">Pricing</div><div className="text-xs text-muted-foreground">Affordable plans</div></div>
+                    <span className="rounded-full bg-[#d4a843] text-[#0c4a6e] text-[10px] font-bold px-2 py-0.5">Save 20%</span>
                   </Link>
-                  <Link href="/contact" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-emerald-50/30 hover:to-teal-50/20 hover:shadow-sm transition-all">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/15 text-emerald-600 group-hover/item:bg-emerald-600 group-hover/item:text-white transition-all"><Phone className="h-4 w-4" /></span>
-                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-emerald-700 transition-colors">Contact Us</div><div className="text-xs text-muted-foreground">We reply in 2h</div></div>
+                  <Link href="/contact" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-[#0c4a6e] group-hover/item:bg-[#0c4a6e] group-hover/item:text-white transition-all"><Phone className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">Contact Us</div><div className="text-xs text-muted-foreground">We reply in 2h</div></div>
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   </Link>
-                  <Link href="/faqs" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-purple-50/30 hover:to-violet-50/20 hover:shadow-sm transition-all">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-500/15 text-purple-600 group-hover/item:bg-purple-600 group-hover/item:text-white transition-all"><FileQuestion className="h-4 w-4" /></span>
-                    <div className="flex-1"><div className="text-sm font-semibold">FAQs</div><div className="text-xs text-muted-foreground">Quick answers</div></div>
+                  <Link href="/faqs" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-[#0284c7] group-hover/item:bg-[#0284c7] group-hover/item:text-white transition-all"><FileQuestion className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">FAQs</div><div className="text-xs text-muted-foreground">Quick answers</div></div>
                   </Link>
-                  <Link href="/help" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-teal-50/30 hover:to-cyan-50/20 hover:shadow-sm transition-all">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-500/15 text-teal-600 group-hover/item:bg-teal-600 group-hover/item:text-white transition-all"><LifeBuoy className="h-4 w-4" /></span>
-                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-teal-700 transition-colors">Help Center</div><div className="text-xs text-muted-foreground">Guides & support</div></div>
+                  <Link href="/help" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-[#0e7490] group-hover/item:bg-[#0e7490] group-hover/item:text-white transition-all"><LifeBuoy className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">Help Center</div><div className="text-xs text-muted-foreground">Guides & support</div></div>
                     <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
                   </Link>
                 </div>
-                <div className="p-2.5 bg-gradient-to-r from-primary/[0.03] to-amber-50/20 border-t border-primary/5">
+                <div className="p-2.5 bg-gradient-to-r from-primary/[0.03] to-[#d4a843]/10 border-t border-primary/5">
                   <Link href="/contact" className="flex items-center justify-center gap-2 rounded-xl bg-white border border-primary/10 px-3 py-2 text-xs font-bold hover:border-primary/20 hover:shadow-sm transition-all">
                     <Phone className="h-3.5 w-3.5 text-primary" /> Need help? Contact us
                   </Link>

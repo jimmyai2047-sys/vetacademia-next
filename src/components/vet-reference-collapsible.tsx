@@ -10,10 +10,10 @@ export default function VetReferenceCollapsible() {
   const [open, setOpen] = useState(true);
   return (
     <div id="reference" className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm scroll-mt-32">
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-primary opacity-60" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-primary opacity-60" />
       <div className="p-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0c4a6e]/10 text-[#0c4a6e]">
             <BookOpen className="h-5 w-5" />
           </span>
           <div>

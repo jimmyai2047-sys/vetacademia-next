@@ -109,7 +109,7 @@ export default function CurriculumSidebar({
         {/* Head — programme/subject context + search */}
         <div className="px-4 py-4 border-b bg-gradient-to-b from-white to-muted/20 sticky top-0 z-10">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-teal-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-[#0284c7] flex items-center justify-center text-white font-extrabold text-sm shadow-md">
               VA
             </div>
             <div className="min-w-0 flex-1">
@@ -195,9 +195,9 @@ export default function CurriculumSidebar({
                     <div key={`${unit.unit}-${unit.type}`} className="mt-1">
                       <div className="ml-6 px-2 py-1.5 flex items-center gap-2">
                         {unit.type === "practical" ? (
-                          <FlaskConical className="h-3.5 w-3.5 text-emerald-600" />
+                          <FlaskConical className="h-3.5 w-3.5 text-[#b8862b]" />
                         ) : (
-                          <BookOpen className="h-3.5 w-3.5 text-blue-600" />
+                          <BookOpen className="h-3.5 w-3.5 text-[#0284c7]" />
                         )}
                         <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                           {unit.unit}
@@ -216,7 +216,7 @@ export default function CurriculumSidebar({
                                 onClick={() => setIsOpen(false)}
                                 className={`w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm border transition-all duration-200 ${
                                   isActive
-                                    ? "bg-gradient-to-r from-primary to-teal-600 text-white border-primary shadow-md translate-x-1"
+                                    ? "bg-gradient-to-r from-primary to-[#0284c7] text-white border-primary shadow-md translate-x-1"
                                     : "bg-white/70 hover:bg-white border-transparent hover:border-border hover:shadow-sm text-muted-foreground hover:text-foreground"
                                 }`}
                               >

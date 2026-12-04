@@ -137,15 +137,18 @@ const ICONS: Record<string, LucideIcon> = {
 
 
 
+// Testimonial avatar tints — eight distinguishable steps inside the
+// sky-blue → steel → gold family so the wall of quotes still reads as one
+// brand rather than a rainbow.
 const avatarColors = [
   "bg-primary",
-  "bg-blue-600",
-  "bg-purple-600",
-  "bg-orange-600",
-  "bg-green-600",
-  "bg-rose-600",
-  "bg-teal-600",
-  "bg-indigo-600",
+  "bg-[#0c4a6e]",
+  "bg-[#0369a1]",
+  "bg-[#0e7490]",
+  "bg-[#0284c7]",
+  "bg-[#075985]",
+  "bg-[#d4a843]",
+  "bg-[#b8862b]",
 ];
 
 // National and international bodies first — state bodies follow. The ticker
@@ -415,8 +418,8 @@ export default function HomePageClient({
 
               {/* Floating card - top - mobile safe */}
               <div className="absolute left-2 top-3 sm:-left-2 sm:top-4 flex items-center gap-2.5 rounded-xl sm:rounded-2xl border bg-white p-2.5 sm:p-3 shadow-xl md:-left-4 md:top-6 max-w-[165px] sm:max-w-none">
-                <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-green-100 shrink-0">
-                  <Users className="h-4 w-4 sm:h-5 sm:w-5 text-green-600" />
+                <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-primary/10 shrink-0">
+                  <Users className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                 </div>
                 <div className="pr-1 min-w-0">
                   <p className="text-xs sm:text-sm font-bold leading-none">Live Classes</p>
@@ -733,8 +736,8 @@ export default function HomePageClient({
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {DIPLOMA_UMBRELLA.description} Start with a live syllabus today —{" "}
-                    <span className="font-semibold text-emerald-700">AHDP</span> or{" "}
-                    <span className="font-semibold text-emerald-700">DVP</span> tracks, with more state boards on the way.
+                    <span className="font-semibold text-[#0c4a6e]">AHDP</span> or{" "}
+                    <span className="font-semibold text-[#0c4a6e]">DVP</span> tracks, with more state boards on the way.
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[#0284c7] px-5 py-3 text-sm font-bold text-white shadow-md">
@@ -1061,8 +1064,8 @@ export default function HomePageClient({
               },
               {
                 icon: BookOpen,
-                tile: "from-emerald-600 to-teal-600",
-                bar: "from-emerald-600 to-teal-600",
+                tile: "from-[#0c4a6e] to-[#0284c7]",
+                bar: "from-[#0c4a6e] to-[#0284c7]",
                 title: "Official Syllabus Mapping",
                 desc: `Courses mapped to VCI, ICAR and state boards — ${liveStats.subjects} subjects you can browse before paying.`,
                 href: "/syllabus",
@@ -1070,8 +1073,8 @@ export default function HomePageClient({
               },
               {
                 icon: Play,
-                tile: "from-violet-600 to-purple-600",
-                bar: "from-violet-600 to-purple-600",
+                tile: "from-[#0369a1] to-[#0ea5e9]",
+                bar: "from-[#0369a1] to-[#0ea5e9]",
                 title: "Try Before You Enroll",
                 desc: "Watch a free demo class and open sample notes, PYQs and flashcards — no account needed.",
                 href: "/demo",
@@ -1079,8 +1082,8 @@ export default function HomePageClient({
               },
               {
                 icon: Star,
-                tile: "from-amber-500 to-[#d4a843]",
-                bar: "from-amber-500 to-[#d4a843]",
+                tile: "from-[#d4a843] to-[#b8862b]",
+                bar: "from-[#d4a843] to-[#b8862b]",
                 title: "Verified Student Results",
                 desc: "Success stories publish only with student consent, naming the exam cleared and the batch.",
                 href: "/testimonials",
@@ -1088,8 +1091,8 @@ export default function HomePageClient({
               },
               {
                 icon: IndianRupee,
-                tile: "from-blue-600 to-indigo-600",
-                bar: "from-blue-600 to-indigo-600",
+                tile: "from-[#0e7490] to-[#0284c7]",
+                bar: "from-[#0e7490] to-[#0284c7]",
                 title: "Clear Plan Comparison",
                 desc: `Programme, year and subject plans side by side with validity — starting ₹${cheapest.price.toLocaleString("en-IN")}.`,
                 href: "/pricing",
@@ -1097,8 +1100,8 @@ export default function HomePageClient({
               },
               {
                 icon: FileText,
-                tile: "from-rose-600 to-red-500",
-                bar: "from-rose-600 to-red-500",
+                tile: "from-[#075985] to-[#0369a1]",
+                bar: "from-[#075985] to-[#0369a1]",
                 title: "Refunds Stated Up Front",
                 desc: "7-day review window for genuine access issues; failed payments auto-refund in 5–7 working days.",
                 href: "/refund-policy",
@@ -1123,27 +1126,27 @@ export default function HomePageClient({
             ))}
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-[1.5rem] border border-amber-200/70 bg-gradient-to-br from-amber-50 via-[#fdf9ef] to-orange-50/70 px-5 py-5 sm:px-6 shadow-sm">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-400 via-[#d4a843] to-amber-500" aria-hidden="true" />
+          <div className="relative mt-8 overflow-hidden rounded-[1.5rem] border border-[#d4a843]/45 bg-gradient-to-br from-[#d4a843]/[0.10] via-[#fdf9ef] to-primary/[0.04] px-5 py-5 sm:px-6 shadow-sm">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#d4a843] via-[#b8862b] to-[#d4a843]" aria-hidden="true" />
             <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#d4a843]/10 blur-2xl" aria-hidden="true" />
             <div className="relative flex flex-col sm:flex-row sm:items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-[#b8912f] text-white shadow-md" aria-hidden="true">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d4a843] to-[#b8862b] text-white shadow-md" aria-hidden="true">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700/80">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6d1b]">
                   Transparency note
                 </p>
-                <p className="mt-1 text-[15px] font-bold text-amber-950">
+                <p className="mt-1 text-[15px] font-bold text-[#0f2942]">
                   An educational platform — not a university or awarding body.
                 </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-amber-900/80">
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-700">
                   VetAcademia prepares students for programmes and examinations conducted by recognised universities,
                   VCI, ICAR and state commissions. Our certificates are course-completion records only — they do not
                   confer any degree, diploma or recognition from those bodies.
                 </p>
               </div>
-              <Link href="/about" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300/70 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-amber-800 hover:bg-white hover:border-amber-400 transition-colors">
+              <Link href="/about" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#d4a843]/60 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-[#8a6d1b] hover:bg-white hover:border-[#d4a843] transition-colors">
                 Our story <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -1294,7 +1297,7 @@ export default function HomePageClient({
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <Badge className="rounded-full bg-emerald-600 text-white border-0 px-2.5 py-0.5 text-[11px] font-bold tracking-widest uppercase">Pricing</Badge>
+                      <Badge className="rounded-full bg-[#0c4a6e] text-white border-0 px-2.5 py-0.5 text-[11px] font-bold tracking-widest uppercase">Pricing</Badge>
                       <span className="text-xs font-medium text-primary/60">One-time payment • No subscription trap</span>
                     </div>
                     <p className="text-[17px] font-bold leading-tight text-foreground">

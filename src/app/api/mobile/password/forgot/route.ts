@@ -34,7 +34,7 @@ export async function POST(req: Request) {
         to: user.email,
         subject: "Reset your VetAcademia password",
         text: `Reset your VetAcademia password with this link (valid 30 minutes): ${resetUrl}\nIf you didn't ask for this, just ignore this email.`,
-        html: `<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#111"><h2 style="margin:0 0 12px">Reset your password</h2><p style="color:#555">Use this link within 30 minutes (or paste the token into the app's reset screen).</p><p><a href="${resetUrl}" style="display:inline-block;background:#005f48;color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:bold">Reset password</a></p><p style="color:#888;font-size:12px">Token: ${token}</p></div>`,
+        html: `<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#111"><h2 style="margin:0 0 12px">Reset your password</h2><p style="color:#555">Use this link within 30 minutes (or paste the token into the app's reset screen).</p><p><a href="${resetUrl}" style="display:inline-block;background:#0c4a6e;color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:bold">Reset password</a></p><p style="color:#888;font-size:12px">Token: ${token}</p></div>`,
       });
     }
     return NextResponse.json(base);

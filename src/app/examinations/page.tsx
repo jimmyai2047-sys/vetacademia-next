@@ -59,9 +59,9 @@ const examinations: Array<{
     description:
       "State-wise government posts for diploma holders — Rajasthan LSA, Haryana VLDA, MP AVFO, Gujarat Pashudhan Nirikshak, UP / Punjab / HP / UK / J&K Pharmacist, Bihar VFA. Common core + state GK.",
     icon: Tractor,
-    color: "bg-teal-600",
-    lightColor: "bg-teal-50",
-    textColor: "text-teal-600",
+    color: "bg-[#0c4a6e]",
+    lightColor: "bg-[#0c4a6e]/10",
+    textColor: "text-[#0c4a6e]",
     badge: "10 States • Diploma",
     papers: 50,
     mockTests: 20,
@@ -75,9 +75,9 @@ const examinations: Array<{
     description:
       "B.V.Sc & A.H. based PSC preparation for Veterinary Officer / Veterinary Surgeon — state & central recruitment with General Knowledge.",
     icon: Stethoscope,
-    color: "bg-blue-600",
-    lightColor: "bg-blue-50",
-    textColor: "text-blue-600",
+    color: "bg-[#0c4a6e]",
+    lightColor: "bg-[#0c4a6e]/10",
+    textColor: "text-[#0c4a6e]",
     badge: "V.O. / V.S. — B.V.Sc",
     papers: 70,
     mockTests: 28,
@@ -91,9 +91,9 @@ const examinations: Array<{
     description:
       "Rajasthan LSA preparation — AHDP core with Rajasthan GK (RSSB). Other states: see Paravet State Jobs hub (VLDA • AVFO • Pharmacist • VFA).",
     icon: Tractor,
-    color: "bg-teal-600",
-    lightColor: "bg-teal-50",
-    textColor: "text-teal-600",
+    color: "bg-[#0c4a6e]",
+    lightColor: "bg-[#0c4a6e]/10",
+    textColor: "text-[#0c4a6e]",
     badge: "L.S.A. — Diploma",
     papers: 50,
     mockTests: 20,
@@ -107,9 +107,9 @@ const examinations: Array<{
     description:
       "UPSSSC Veterinary Pharmacist preparation — 24 DVP (Uttar Pradesh) subjects with theory + practical topics, previous year papers, mock tests and UP GK.",
     icon: Pill,
-    color: "bg-violet-600",
-    lightColor: "bg-violet-50",
-    textColor: "text-violet-600",
+    color: "bg-[#0c4a6e]",
+    lightColor: "bg-[#0c4a6e]/10",
+    textColor: "text-[#0c4a6e]",
     badge: "UPSSSC • DVP",
     papers: 0,
     mockTests: 0,
@@ -124,9 +124,9 @@ const examinations: Array<{
     description:
       "Junior Research Fellowship (JRF) — B.V.Sc & A.H. level ICAR entrance for PG admission with scholarship. Chapter / Unit based preparation.",
     icon: Beaker,
-    color: "bg-emerald-600",
-    lightColor: "bg-emerald-50",
-    textColor: "text-emerald-600",
+    color: "bg-[#d4a843]",
+    lightColor: "bg-[#d4a843]/15",
+    textColor: "text-[#8a6d1b]",
     badge: "ICAR-JRF",
     papers: 45,
     mockTests: 18,
@@ -140,9 +140,9 @@ const examinations: Array<{
     description:
       "Senior Research Fellowship (SRF) — M.V.Sc level ICAR entrance for Ph.D. admission. Discipline / Course based preparation.",
     icon: FlaskConical,
-    color: "bg-green-600",
-    lightColor: "bg-green-50",
-    textColor: "text-green-600",
+    color: "bg-[#d4a843]",
+    lightColor: "bg-[#d4a843]/15",
+    textColor: "text-[#8a6d1b]",
     badge: "ICAR-SRF",
     papers: 40,
     mockTests: 15,
@@ -157,9 +157,9 @@ const examinations: Array<{
     description:
       "ICAR-NET (ASRB) — National Eligibility Test for Lectureship / Assistant Professor in veterinary & agricultural sciences.",
     icon: Award,
-    color: "bg-purple-600",
-    lightColor: "bg-purple-50",
-    textColor: "text-purple-600",
+    color: "bg-[#0284c7]",
+    lightColor: "bg-[#0284c7]/10",
+    textColor: "text-[#0284c7]",
     badge: "ICAR-NET",
     papers: 45,
     mockTests: 20,
@@ -173,9 +173,9 @@ const examinations: Array<{
     description:
       "CSIR-NET — National Eligibility Test for JRF & Lectureship in Life Sciences, conducted by CSIR for research careers.",
     icon: Atom,
-    color: "bg-indigo-600",
-    lightColor: "bg-indigo-50",
-    textColor: "text-indigo-600",
+    color: "bg-[#0284c7]",
+    lightColor: "bg-[#0284c7]/10",
+    textColor: "text-[#0284c7]",
     badge: "CSIR-NET",
     papers: 35,
     mockTests: 15,
@@ -189,9 +189,9 @@ const examinations: Array<{
     description:
       "UGC-NET — National Eligibility Test for Assistant Professor & JRF in higher education, conducted by NTA on behalf of UGC.",
     icon: Library,
-    color: "bg-violet-600",
-    lightColor: "bg-violet-50",
-    textColor: "text-violet-600",
+    color: "bg-[#0284c7]",
+    lightColor: "bg-[#0284c7]/10",
+    textColor: "text-[#0284c7]",
     badge: "UGC-NET",
     papers: 30,
     mockTests: 12,
@@ -206,9 +206,9 @@ const examinations: Array<{
     description:
       "Targeted preparation for ARS (Agricultural Research Scientist) examination conducted by ASRB for research positions.",
     icon: Microscope,
-    color: "bg-orange-500",
-    lightColor: "bg-orange-50",
-    textColor: "text-orange-600",
+    color: "bg-[#0e7490]",
+    lightColor: "bg-[#0e7490]/10",
+    textColor: "text-[#0e7490]",
     badge: "ARS — ASRB",
     papers: 60,
     mockTests: 25,
@@ -223,9 +223,9 @@ const examinations: Array<{
     description:
       "Preparation material for various other veterinary competitive examinations including state-level and institutional entrance tests.",
     icon: MoreHorizontal,
-    color: "bg-rose-500",
-    lightColor: "bg-rose-50",
-    textColor: "text-rose-600",
+    color: "bg-[#075985]",
+    lightColor: "bg-[#075985]/10",
+    textColor: "text-[#075985]",
     badge: "Multiple",
     papers: 50,
     mockTests: 20,
@@ -235,12 +235,14 @@ const examinations: Array<{
 ];
 
 const groupOrder = ["PSC", "ICAR Entrance", "NET", "ARS", "Other"];
+// Group accents — five tones, all inside the sky-blue → steel → gold family,
+// so the plates stay tellable apart without the page leaving the brand palette.
 const groupMeta: Record<string, { label: string; desc: string; color: string }> = {
-  PSC: { label: "PSC", desc: "Rajasthan PSC — VO & LSA", color: "from-blue-600 to-teal-600" },
-  "ICAR Entrance": { label: "ICAR Entrance", desc: "JRF & SRF", color: "from-emerald-600 to-green-600" },
-  NET: { label: "NET", desc: "ICAR • CSIR • UGC", color: "from-purple-600 to-violet-600" },
-  ARS: { label: "ARS", desc: "ASRB Research Scientist", color: "from-orange-500 to-amber-500" },
-  Other: { label: "Other Exams", desc: "State & Institutional Exams", color: "from-rose-500 to-pink-500" },
+  PSC: { label: "PSC", desc: "Rajasthan PSC — VO & LSA", color: "from-[#0c4a6e] to-[#0369a1]" },
+  "ICAR Entrance": { label: "ICAR Entrance", desc: "JRF & SRF", color: "from-[#d4a843] to-[#b8862b]" },
+  NET: { label: "NET", desc: "ICAR • CSIR • UGC", color: "from-[#0284c7] to-[#0ea5e9]" },
+  ARS: { label: "ARS", desc: "ASRB Research Scientist", color: "from-[#0e7490] to-[#155e75]" },
+  Other: { label: "Other Exams", desc: "State & Institutional Exams", color: "from-[#075985] to-[#0284c7]" },
 };
 
 export default function ExaminationsPage() {
@@ -271,34 +273,34 @@ export default function ExaminationsPage() {
         <Card className="va-card-hover rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl overflow-hidden relative">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 hover:opacity-100 transition-opacity" />
           <CardContent className="p-5 text-center">
-            <div className="mx-auto h-9 w-9 rounded-xl bg-blue-500/10 flex items-center justify-center mb-2">
-              <BookOpen className="h-5 w-5 text-blue-600" />
+            <div className="mx-auto h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center mb-2">
+              <BookOpen className="h-5 w-5 text-[#0c4a6e]" />
             </div>
             <div className="text-2xl font-extrabold">410+</div>
             <div className="text-xs text-muted-foreground">Previous Year Papers</div>
-            <div className="mx-auto mt-2 h-0.5 w-6 rounded-full bg-blue-500/20" />
+            <div className="mx-auto mt-2 h-0.5 w-6 rounded-full bg-[#0c4a6e]/20" />
           </CardContent>
         </Card>
         <Card className="va-card-hover rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl overflow-hidden relative">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 hover:opacity-100 transition-opacity" />
           <CardContent className="p-5 text-center">
-            <div className="mx-auto h-9 w-9 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-2">
-              <Award className="h-5 w-5 text-emerald-600" />
+            <div className="mx-auto h-9 w-9 rounded-xl bg-[#0e7490]/10 flex items-center justify-center mb-2">
+              <Award className="h-5 w-5 text-[#0e7490]" />
             </div>
             <div className="text-2xl font-extrabold">160+</div>
             <div className="text-xs text-muted-foreground">Mock Tests</div>
-            <div className="mx-auto mt-2 h-0.5 w-6 rounded-full bg-emerald-500/20" />
+            <div className="mx-auto mt-2 h-0.5 w-6 rounded-full bg-[#0e7490]/20" />
           </CardContent>
         </Card>
         <Card className="va-card-hover rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl overflow-hidden relative">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 hover:opacity-100 transition-opacity" />
           <CardContent className="p-5 text-center">
-            <div className="mx-auto h-9 w-9 rounded-xl bg-amber-500/10 flex items-center justify-center mb-2">
-              <Sparkles className="h-5 w-5 text-amber-600" />
+            <div className="mx-auto h-9 w-9 rounded-xl bg-[#d4a843]/15 flex items-center justify-center mb-2">
+              <Sparkles className="h-5 w-5 text-[#8a6d1b]" />
             </div>
             <div className="text-2xl font-extrabold">10K+</div>
             <div className="text-xs text-muted-foreground">Questions Bank</div>
-            <div className="mx-auto mt-2 h-0.5 w-6 rounded-full bg-amber-500/20" />
+            <div className="mx-auto mt-2 h-0.5 w-6 rounded-full bg-[#d4a843]/30" />
           </CardContent>
         </Card>
       </div>

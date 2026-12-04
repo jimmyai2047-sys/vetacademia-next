@@ -344,12 +344,12 @@ export default async function SubjectPage({
                       )}
                       <div className="flex items-center gap-2 mt-2">
                         {course.creditHours && course.creditHours.includes("+") && parseInt(course.creditHours.split("+")[0], 10) > 0 && (
-                          <Badge variant="outline" className="text-[10px] gap-1 text-blue-600 border-blue-200">
+                          <Badge variant="outline" className="text-[10px] gap-1 text-[#0284c7] border-[#0284c7]/30">
                             <BookOpen className="h-3 w-3" /> Theory
                           </Badge>
                         )}
                         {course.creditHours && course.creditHours.includes("+") && parseInt(course.creditHours.split("+")[1], 10) > 0 && (
-                          <Badge variant="outline" className="text-[10px] gap-1 text-emerald-600 border-emerald-200">
+                          <Badge variant="outline" className="text-[10px] gap-1 text-[#8a6d1b] border-[#d4a843]/40">
                             <FlaskConical className="h-3 w-3" /> Practical
                           </Badge>
                         )}
@@ -364,8 +364,8 @@ export default async function SubjectPage({
                 {/* Theory Section */}
                 <div className="mb-5">
                   <div className="flex items-center gap-2 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                    <BookOpen className="h-4 w-4 text-blue-600" />
+                  <div className="w-8 h-8 rounded-lg bg-[#0284c7]/10 flex items-center justify-center">
+                    <BookOpen className="h-4 w-4 text-[#0284c7]" />
                   </div>
                   <h2 className="text-xl font-bold">Theory</h2>
                   <Badge variant="secondary">{theoryChapters.length}</Badge>
@@ -375,8 +375,8 @@ export default async function SubjectPage({
                     <div key={bucket.label ?? "all-units"}>
                       {bucket.label && (
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-sm font-extrabold text-blue-700 whitespace-nowrap">{bucket.label}</span>
-                          <div className="h-px flex-1 bg-gradient-to-r from-blue-500/40 to-transparent" />
+                          <span className="text-sm font-extrabold text-[#0284c7] whitespace-nowrap">{bucket.label}</span>
+                          <div className="h-px flex-1 bg-gradient-to-r from-[#0284c7]/40 to-transparent" />
                         </div>
                       )}
                       {Object.entries(bucket.units).map(([unit, chapters]) => (
@@ -429,8 +429,8 @@ export default async function SubjectPage({
               {practicalChapters.length > 0 && (
                 <div>
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                      <FlaskConical className="h-4 w-4 text-emerald-600" />
+                    <div className="w-8 h-8 rounded-lg bg-[#d4a843]/15 flex items-center justify-center">
+                      <FlaskConical className="h-4 w-4 text-[#8a6d1b]" />
                     </div>
                     <h2 className="text-xl font-bold">Practical</h2>
                     <Badge variant="secondary">{practicalChapters.length}</Badge>
@@ -440,13 +440,13 @@ export default async function SubjectPage({
                     <div key={bucket.label ?? "all-units"}>
                       {bucket.label && (
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-sm font-extrabold text-emerald-700 whitespace-nowrap">{bucket.label}</span>
-                          <div className="h-px flex-1 bg-gradient-to-r from-emerald-500/40 to-transparent" />
+                          <span className="text-sm font-extrabold text-[#8a6d1b] whitespace-nowrap">{bucket.label}</span>
+                          <div className="h-px flex-1 bg-gradient-to-r from-[#d4a843]/50 to-transparent" />
                         </div>
                       )}
                       {Object.entries(bucket.units).map(([unit, chapters]) => (
                       <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
-                        <div className="bg-gradient-to-r from-emerald-500/10 via-primary/5 to-transparent px-6 py-3 border-b border-primary/10">
+                        <div className="bg-gradient-to-r from-[#d4a843]/10 via-primary/5 to-transparent px-6 py-3 border-b border-primary/10">
                           <h3 className="text-base font-semibold flex items-center gap-2">
                             <Badge variant="outline">{unit}</Badge>
                           </h3>
@@ -500,7 +500,7 @@ export default async function SubjectPage({
           ) : (
             <>
               {subject.chapters.some((c) => c.isDemo) && (
-                <div className="mb-6 rounded-[1.5rem] border border-emerald-600/20 bg-gradient-to-br from-emerald-50/60 via-white to-white p-4 md:p-5 shadow-sm">
+                <div className="mb-6 rounded-[1.5rem] border border-[#0c4a6e]/15 bg-gradient-to-br from-[#0c4a6e]/[0.04] via-white to-white p-4 md:p-5 shadow-sm">
                   <div className="flex items-center gap-2 mb-1">
                     <Badge className="bg-emerald-600 hover:bg-emerald-600 rounded-full">Free Preview</Badge>
                     <h2 className="text-base font-bold">Try a chapter free — no enrollment needed</h2>
@@ -515,9 +515,9 @@ export default async function SubjectPage({
                         <Link
                           key={c.id}
                           href={`/reader/${c.id}`}
-                          className="group flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 hover:border-emerald-600/40 hover:shadow-md transition-all"
+                          className="group flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 hover:border-[#0c4a6e]/40 hover:shadow-md transition-all"
                         >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600/10 text-emerald-700 font-bold text-sm">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e] font-bold text-sm">
                             <BookOpen className="h-4 w-4" />
                           </span>
                           <span className="min-w-0 flex-1">

@@ -37,10 +37,13 @@ function findUrl(b: { t: string; a: string; s: string; url?: string }) {
   return `https://search.worldcat.org/search?q=${q}`;
 }
 
+// Level coding — three tones inside the brand family so the legend stays
+// readable without the grid turning into a rainbow. Green/amber on the cards
+// below is reserved for Open Access status, not for levels.
 const levelConfig: Record<AcademicLevel, { dot: string; badge: string; gradient: string; label: string; icon: typeof GraduationCap }> = {
-  UG: { dot: "bg-emerald-500", badge: "bg-emerald-600", gradient: "from-emerald-600 to-teal-600", label: LEVEL_LABEL.UG, icon: GraduationCap },
-  PG: { dot: "bg-amber-500", badge: "bg-amber-600", gradient: "from-amber-600 to-orange-600", label: LEVEL_LABEL.PG, icon: FlaskConical },
-  PhD: { dot: "bg-purple-600", badge: "bg-purple-600", gradient: "from-purple-600 to-violet-600", label: LEVEL_LABEL.PhD, icon: Award },
+  UG: { dot: "bg-[#0c4a6e]", badge: "bg-[#0c4a6e]", gradient: "from-[#0c4a6e] to-[#0284c7]", label: LEVEL_LABEL.UG, icon: GraduationCap },
+  PG: { dot: "bg-[#d4a843]", badge: "bg-[#b8862b]", gradient: "from-[#d4a843] to-[#b8862b]", label: LEVEL_LABEL.PG, icon: FlaskConical },
+  PhD: { dot: "bg-[#0284c7]", badge: "bg-[#0284c7]", gradient: "from-[#0284c7] to-[#0ea5e9]", label: LEVEL_LABEL.PhD, icon: Award },
 };
 
 const syllabusLink: Record<AcademicLevel, string> = {
@@ -283,13 +286,13 @@ export default function CatalogClient() {
 
               <div className="mt-5 flex flex-wrap justify-center gap-4 text-xs font-mono text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" /> UG
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#0c4a6e]" /> UG
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-600" /> PG
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#b8862b]" /> PG
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-purple-600" /> Ph.D.
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#0284c7]" /> Ph.D.
                 </span>
               </div>
             </div>

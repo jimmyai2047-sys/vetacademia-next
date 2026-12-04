@@ -60,11 +60,11 @@ export default function CommunityQa({
   }
 
   return (
-    <div className="rounded-[1.25rem] border border-purple-100 bg-white p-4 shadow-sm">
+    <div className="rounded-[1.25rem] border border-[#0c4a6e]/15 bg-white p-4 shadow-sm">
       <div className="flex items-center gap-2 mb-3">
-        <MessageCircle className="h-4 w-4 text-purple-600" />
+        <MessageCircle className="h-4 w-4 text-[#0c4a6e]" />
         <span className="text-sm font-bold">Community Q&amp;A</span>
-        <Badge className="ml-auto rounded-full bg-purple-600 text-white text-xs">Live</Badge>
+        <Badge className="ml-auto rounded-full bg-[#0c4a6e] text-white text-xs">Live</Badge>
       </div>
 
       {isAuthed ? (
@@ -74,13 +74,13 @@ export default function CommunityQa({
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask a veterinary question…"
             rows={2}
-            className="w-full rounded-lg border border-input bg-muted/30 p-2 text-sm focus:outline-none focus:ring-1 focus:ring-purple-400"
+            className="w-full rounded-lg border border-input bg-muted/30 p-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#0c4a6e]"
           />
           <input
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Subject (optional)"
-            className="w-full rounded-lg border border-input bg-muted/30 p-2 text-sm focus:outline-none focus:ring-1 focus:ring-purple-400"
+            className="w-full rounded-lg border border-input bg-muted/30 p-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#0c4a6e]"
           />
           {error && <p className="text-xs text-red-500">{error}</p>}
           <Button type="submit" size="sm" disabled={busy} className="gap-1.5">

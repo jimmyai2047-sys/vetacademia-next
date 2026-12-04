@@ -247,19 +247,19 @@ export default async function DemoPage() {
       {demoChapters.length > 0 && (
         <section className="mb-12">
           <div className="flex items-center gap-3 mb-6">
-            <span className="h-9 w-9 rounded-xl bg-emerald-600/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-emerald-700" /></span>
+            <span className="h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e]" /></span>
             <h2 className="text-2xl font-bold">Free Chapters</h2>
-            <Badge className="bg-emerald-600 hover:bg-emerald-600 rounded-full">No login needed</Badge>
-            <span className="h-px flex-1 bg-gradient-to-r from-emerald-600/10 to-transparent ml-2 hidden sm:block" />
+            <Badge className="bg-[#0c4a6e] hover:bg-[#082f49] rounded-full">No login needed</Badge>
+            <span className="h-px flex-1 bg-gradient-to-r from-[#0c4a6e]/10 to-transparent ml-2 hidden sm:block" />
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             {demoChapters.map((c) => (
               <Link
                 key={c.id}
                 href={`/reader/${c.id}`}
-                className="group flex items-center gap-3 rounded-[1.25rem] border border-primary/10 bg-white p-4 shadow-sm hover:shadow-md hover:border-emerald-600/30 transition-all"
+                className="group flex items-center gap-3 rounded-[1.25rem] border border-primary/10 bg-white p-4 shadow-sm hover:shadow-md hover:border-primary/30 transition-all"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-sm">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-sm">
                   <BookOpen className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -284,7 +284,7 @@ export default async function DemoPage() {
         <div className="flex items-center gap-3 mb-6">
           <span className="h-9 w-9 rounded-xl bg-amber-500/10 flex items-center justify-center"><Star className="h-5 w-5 text-amber-600" /></span>
           <h2 className="text-2xl font-bold">By Examination</h2>
-          <span className="h-px flex-1 bg-gradient-to-r from-amber-500/10 to-transparent ml-2 hidden sm:block" />
+          <span className="h-px flex-1 bg-gradient-to-r from-[#d4a843]/15 to-transparent ml-2 hidden sm:block" />
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {EXAMS.map((e) => {
