@@ -159,7 +159,7 @@ export default function VetFluidCalculator() {
 
   return (
     <Card className="rounded-[1.25rem] border-sky-200 shadow-sm overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-sky-600 to-cyan-500" />
+      <div className="h-1 bg-gradient-to-r from-sky-600 to-[#0ea5e9]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-600">

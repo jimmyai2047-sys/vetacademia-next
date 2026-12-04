@@ -99,13 +99,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Stethoscope,
 };
 
-const colorMap: Record<string, string> = {
-  ahdp: "text-[#0c4a6e]",
-  bvsc: "text-[#0284c7]",
-  mvsc: "text-[#0e7490]",
-  phd: "text-[#8a6d1b]",
-};
-
 // Distinct page for diploma tracks whose syllabus isn't authored yet (VLDD,
 // DAH, DVSAHT, …). Previously these URLs re-rendered the AHDP syllabus —
 // duplicate content under many URLs. This renders track-specific content
@@ -265,7 +258,6 @@ export default async function ProgrammePage({
   });
 
   const Icon = iconMap[programme.icon || "BookOpen"] || BookOpen;
-  const colorClass = colorMap[slug] || "text-primary";
   const isDepartmentBased = programme.yearType === "department";
 
   const access = await getAccess();
