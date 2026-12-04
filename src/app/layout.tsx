@@ -4,6 +4,7 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from "@/components/providers";
 import Navbar from "@/components/layout/navbar";
+import UtilityBar from "@/components/layout/utility-bar";
 import FooterSwitch from "@/components/layout/footer-switch";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
 import PwaRegister from "@/components/pwa-register";
@@ -165,6 +166,7 @@ export default function RootLayout({
             >
               Skip to content
             </a>
+            <UtilityBar />
             <Navbar />
             <main id="main-content" className="flex-1">{children}</main>
             <FooterSwitch />

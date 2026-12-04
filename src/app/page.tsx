@@ -173,7 +173,7 @@ const getHomePosts = unstable_cache(
       return await prisma.blogPost.findMany({
         where: { isPublished: true },
         orderBy: { publishedAt: "desc" },
-        take: 3,
+        take: 8,
         select: {
           id: true,
           title: true,
@@ -190,6 +190,35 @@ const getHomePosts = unstable_cache(
   },
   ["home-posts"],
   { revalidate: 120 }
+);
+
+const getHomeBooks = unstable_cache(
+  async () => {
+    try {
+      const rows = await prisma.book.findMany({
+        where: { isRecommended: true },
+        orderBy: [{ order: "asc" }, { title: "asc" }],
+        take: 4,
+        select: {
+          id: true,
+          title: true,
+          author: true,
+          subject: true,
+          level: true,
+          coverImageUrl: true,
+        },
+      });
+      return rows.map((b) => ({
+        ...b,
+        // Legacy Blob hosts become direct media URLs (Phase 8 fix).
+        coverImageUrl: toMediaUrl(b.coverImageUrl) || null,
+      }));
+    } catch {
+      return [];
+    }
+  },
+  ["home-books"],
+  { revalidate: 3600 }
 );
 
 const getCheapestPlan = unstable_cache(
@@ -243,13 +272,15 @@ const getHomeExperts = unstable_cache(
 );
 
 export default async function HomePage() {
-  const [testimonials, posts, liveStats, cheapest, experts] = await Promise.all([
-    getHomeTestimonials(),
-    getHomePosts(),
-    getHomeStats(),
-    getCheapestPlan(),
-    getHomeExperts(),
-  ]);
+  const [testimonials, posts, liveStats, cheapest, experts, books] =
+    await Promise.all([
+      getHomeTestimonials(),
+      getHomePosts(),
+      getHomeStats(),
+      getCheapestPlan(),
+      getHomeExperts(),
+      getHomeBooks(),
+    ]);
 
   const featured = testimonials.length > 0 ? testimonials : FALLBACK_TESTIMONIALS;
 
@@ -305,6 +336,7 @@ export default async function HomePage() {
       sortedTracks={sortedTracks}
       latestPostDate={latestPostDate}
       posts={clientPosts}
+      books={books}
       EXPERT_COUNT_SOURCE_NOTE={EXPERT_COUNT_SOURCE_NOTE}
     />
   );
