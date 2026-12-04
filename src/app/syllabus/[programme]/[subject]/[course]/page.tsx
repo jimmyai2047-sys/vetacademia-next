@@ -284,7 +284,7 @@ export default async function CoursePage({
                           {mock && (
                             <div className="flex items-center justify-between gap-3 border-t border-border/70 bg-muted/30 px-3 py-2">
                               <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                                <ClipboardList className="h-3.5 w-3.5 text-[#0c4a6e]" />
+                                <ClipboardList className="h-3.5 w-3.5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                                 Mock Test &middot; {mock.totalMarks ?? 20} MCQs &middot;{" "}
                                 {mock.duration ?? 20} min
                               </span>
@@ -313,7 +313,7 @@ export default async function CoursePage({
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-70" />
             <CardHeader className="flex flex-row items-center gap-3 space-y-0">
               <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                <ClipboardList className="h-5 w-5 text-[#0c4a6e]" />
+                <ClipboardList className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
               </div>
               <div>
                 <CardTitle className="text-lg">Chapter Mock Tests</CardTitle>

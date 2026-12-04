@@ -365,7 +365,7 @@ export default async function SubjectPage({
                 <div className="mb-5">
                   <div className="flex items-center gap-2 mb-3">
                   <div className="w-8 h-8 rounded-lg bg-[#0284c7]/10 flex items-center justify-center">
-                    <BookOpen className="h-4 w-4 text-[#0284c7]" />
+                    <BookOpen className="h-4 w-4 text-[#0284c7] dark:text-[#38bdf8]" />
                   </div>
                   <h2 className="text-xl font-bold">Theory</h2>
                   <Badge variant="secondary">{theoryChapters.length}</Badge>
@@ -375,7 +375,7 @@ export default async function SubjectPage({
                     <div key={bucket.label ?? "all-units"}>
                       {bucket.label && (
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-sm font-extrabold text-[#0284c7] whitespace-nowrap">{bucket.label}</span>
+                          <span className="text-sm font-extrabold text-[#0284c7] dark:text-[#38bdf8] whitespace-nowrap">{bucket.label}</span>
                           <div className="h-px flex-1 bg-gradient-to-r from-[#0284c7]/40 to-transparent" />
                         </div>
                       )}
@@ -430,7 +430,7 @@ export default async function SubjectPage({
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <div className="w-8 h-8 rounded-lg bg-[#d4a843]/15 flex items-center justify-center">
-                      <FlaskConical className="h-4 w-4 text-[#8a6d1b]" />
+                      <FlaskConical className="h-4 w-4 text-[#8a6d1b] dark:text-[#e6c76a]" />
                     </div>
                     <h2 className="text-xl font-bold">Practical</h2>
                     <Badge variant="secondary">{practicalChapters.length}</Badge>
@@ -440,7 +440,7 @@ export default async function SubjectPage({
                     <div key={bucket.label ?? "all-units"}>
                       {bucket.label && (
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-sm font-extrabold text-[#8a6d1b] whitespace-nowrap">{bucket.label}</span>
+                          <span className="text-sm font-extrabold text-[#8a6d1b] dark:text-[#e6c76a] whitespace-nowrap">{bucket.label}</span>
                           <div className="h-px flex-1 bg-gradient-to-r from-[#d4a843]/50 to-transparent" />
                         </div>
                       )}
