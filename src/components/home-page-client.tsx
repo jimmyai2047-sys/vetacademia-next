@@ -23,6 +23,8 @@ const HomeLinksTicker = dynamicImport(() => import("@/components/home-links-tick
 });
 import { Badge } from "@/components/ui/badge";
 import { DIPLOMA_UMBRELLA } from "@/lib/diplomas";
+import type { HomeEvent } from "@/lib/events";
+import { GALLERY_FEATURED } from "@/lib/gallery";
 import ProgrammeChooser from "@/components/programme-chooser";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -120,6 +122,8 @@ export interface HomePageClientProps {
     level: string;
     coverImageUrl: string | null;
   }[];
+  events: HomeEvent[];
+  media: { photoCount: number; videoCount: number };
   EXPERT_COUNT_SOURCE_NOTE: string;
 }
 
@@ -286,6 +290,8 @@ export default function HomePageClient({
   latestPostDate,
   posts,
   books,
+  events,
+  media,
   EXPERT_COUNT_SOURCE_NOTE,
 }: HomePageClientProps) {
   const [trialOpen, setTrialOpen] = useState(false);
@@ -1373,6 +1379,93 @@ export default function HomePageClient({
         </div>
       </section>
       )}
+
+      {/* Events Calendar — ICAR-style date list (upcoming + announcements) */}
+      {events.length > 0 && (
+      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Events Calendar">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.04] to-white" />
+        <div className="container relative mx-auto px-4">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                Events <span className="text-primary">Calendar</span>
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Upcoming live sessions &amp; latest announcements
+              </p>
+            </div>
+            <Link href="/events" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+              View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {events.map((e) => (
+              <Link key={e.id} href={e.href} className="group va-card-hover flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md">
+                <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#0c4a6e] text-white">
+                  <span className="text-lg font-extrabold leading-none">{e.day}</span>
+                  <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d4a843]">{e.mon}</span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span
+                    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      e.kind === "class"
+                        ? "bg-primary/10 text-primary"
+                        : "bg-[#d4a843]/15 text-[#8a6d1b]"
+                    }`}
+                  >
+                    {e.kind === "class" ? "Live Class" : "Announcement"}
+                  </span>
+                  <p className="mt-1 truncate text-sm font-bold transition-colors group-hover:text-primary">{e.title}</p>
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                    {e.kind === "class" ? `${e.badge} · ${e.timeLabel}` : e.timeLabel}
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* Media Gallery — ICAR-style photo strip */}
+      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Media Gallery">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#d4a843]/[0.05] to-white" />
+        <div className="container relative mx-auto px-4">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                Media <span className="text-primary">Gallery</span>
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {media.photoCount} photos &middot; {media.videoCount}{" "}
+                {media.videoCount === 1 ? "recorded session" : "recorded sessions"}
+              </p>
+            </div>
+            <Link href="/gallery" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+              View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-6 grid grid-cols-3 gap-3 md:grid-cols-6">
+            {GALLERY_FEATURED.map((p) => (
+              <Link key={p.src} href="/gallery" className="group relative aspect-square overflow-hidden rounded-xl border border-primary/10 bg-[#0c4a6e] shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 33vw, 16vw" loading="lazy" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                <span className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0c4a6e]/75 via-transparent to-transparent p-1.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                  <span className="truncate text-[10px] font-bold text-white">{p.alt}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          {media.videoCount > 0 && (
+            <div className="mt-4 flex justify-center">
+              <Link href="/gallery" className="inline-flex items-center gap-2 rounded-xl border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+                <Play className="h-4 w-4" aria-hidden="true" />
+                Watch {media.videoCount} {media.videoCount === 1 ? "recording" : "recordings"}
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Join Our Community — Facebook / Instagram / WhatsApp / Telegram */}
       <JoinCommunity />

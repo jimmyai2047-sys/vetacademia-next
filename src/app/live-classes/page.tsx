@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { prisma } from "@/lib/prisma";
 import { decorateLiveClasses } from "@/lib/live-class-status";
+import { EXAM_LABELS } from "@/lib/events";
 import { DecorativePageHeader } from "@/components/decorative/page-header";
 
 export const metadata = {
@@ -16,13 +17,8 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-const EXAM_LABELS: Record<string, string> = {
-  psc: "PSC (VO/LSA)",
-  "icar-entrance": "ICAR Entrance",
-  net: "NET",
-  ars: "ARS",
-  other: "General",
-};
+// Exam vocabulary lives in @/lib/events so the Events Calendar page, the
+// homepage section and this listing can never drift apart.
 
 function formatDt(d: Date) {
   return d.toLocaleString("en-IN", {

@@ -13,6 +13,7 @@ const footerLinks = {
     { name: "Ph.D", href: "/syllabus/phd" },
     { name: "Books", href: "/books" },
     { name: "Live Classes", href: "/live-classes" },
+    { name: "Events Calendar", href: "/events" },
   ],
   study: [
     { name: "Examinations", href: "/examinations" },
@@ -27,6 +28,7 @@ const footerLinks = {
   community: [
     { name: "Community", href: "/community" },
     { name: "Blog", href: "/blog" },
+    { name: "Media Gallery", href: "/gallery" },
     { name: "Success Stories", href: "/testimonials" },
     { name: "Expert Consultation", href: "/experts" },
     { name: "Vet Reference Guide", href: "/vets" },
