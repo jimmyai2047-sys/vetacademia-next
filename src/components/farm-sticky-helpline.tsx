@@ -9,7 +9,7 @@ export default function FarmStickyHelpline() {
   return (
     <>
       {/* Desktop - inline already in page, this is mobile sticky */}
-      <div className="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 p-3 shadow-2xl border border-white/10 flex items-center justify-between text-white">
+      <div className="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] p-3 shadow-2xl border border-white/10 flex items-center justify-between text-white">
         <div className="flex items-center gap-2">
           <Phone className="h-4 w-4" />
           <div>
@@ -19,7 +19,7 @@ export default function FarmStickyHelpline() {
         </div>
         <div className="flex gap-2">
           <a href="tel:+918949929291">
-            <Button size="sm" variant="secondary" className="rounded-full bg-white text-emerald-700 h-8 gap-1">
+            <Button size="sm" variant="secondary" className="rounded-full bg-white text-[#0c4a6e] h-8 gap-1">
               <Phone className="h-3.5 w-3.5" /> {t.call}
             </Button>
           </a>

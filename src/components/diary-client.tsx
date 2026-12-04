@@ -296,7 +296,7 @@ export default function DiaryClient({ initialAnimals }: { initialAnimals: Animal
           ) : (
             <div className="grid md:grid-cols-2 gap-4">
               {animals.map((a) => (
-                <Card key={a.id} className={`rounded-[1.25rem] ${selectedId === a.id ? "border-emerald-500/50" : ""}`}>
+                <Card key={a.id} className={`rounded-[1.25rem] ${selectedId === a.id ? "border-[#0c4a6e]/50" : ""}`}>
                   <CardContent className="p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div>

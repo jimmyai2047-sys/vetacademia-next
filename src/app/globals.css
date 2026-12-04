@@ -606,6 +606,24 @@ html.va-admin body * {
   }
 }
 
+/* ── ICAR-style menu bar: white labels on the deep-blue strip ──────────────
+   The desktop nav row (navbar.tsx) sits on a #0c4a6e band. Menu triggers are
+   Button[data-slot=button] descendants; dropdown panel contents are Links
+   (no Button primitives), so this selector only ever hits the bar's own
+   triggers. Unlayered rules win over Tailwind's layered hover/aria utilities. */
+.va-menubar [data-slot="button"] {
+  color: rgba(255, 255, 255, 0.92);
+}
+.va-menubar [data-slot="button"]:hover,
+.va-menubar [data-slot="button"][aria-expanded="true"] {
+  color: #d4a843;
+  background: rgba(255, 255, 255, 0.1);
+}
+.va-menubar [data-slot="button"]:focus-visible {
+  outline: 2px solid #d4a843;
+  outline-offset: 2px;
+}
+
 /* ── Highly Decorative Utilities ─────────────────────────────────────── */
 @keyframes va-float {
   0%, 100% { transform: translateY(0px); }

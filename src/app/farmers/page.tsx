@@ -141,7 +141,7 @@ export default async function FarmersPage({
               </Badge>
               <FarmLanguageSwitcher />
               <Link href="#helpline">
-                <Button variant="secondary" size="sm" className="rounded-full bg-white text-emerald-700 hover:bg-white/90 gap-1.5">
+                <Button variant="secondary" size="sm" className="rounded-full bg-white text-[#0c4a6e] hover:bg-white/90 gap-1.5">
                   <Phone className="h-3.5 w-3.5" /> {t.navHelpline}
                 </Button>
               </Link>
@@ -151,16 +151,16 @@ export default async function FarmersPage({
 
         {/* Quick Stats - Legacy static reports removed; Generated Reports are on-demand via builder */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-          <Stat icon={Wheat} color="text-blue-600" bg="bg-blue-50" value={String(guides.length)} label={t.statGuides} />
-          <Stat icon={Syringe} color="text-emerald-600" bg="bg-emerald-50" value={String(vaccination.length)} label={t.statVaccines} />
-          <Stat icon={FileBarChart} color="text-orange-600" bg="bg-orange-50" value={String(deworming.length)} label={t.statDeworming} />
-          <Stat icon={Stethoscope} color="text-purple-600" bg="bg-purple-50" value="∞" label={t.statReports} />
+          <Stat icon={Wheat} color="text-[#0c4a6e]" bg="bg-[#0c4a6e]/10" value={String(guides.length)} label={t.statGuides} />
+          <Stat icon={Syringe} color="text-[#0284c7]" bg="bg-[#0284c7]/10" value={String(vaccination.length)} label={t.statVaccines} />
+          <Stat icon={FileBarChart} color="text-[#8a6d1b]" bg="bg-[#d4a843]/20" value={String(deworming.length)} label={t.statDeworming} />
+          <Stat icon={Stethoscope} color="text-[#0e7490]" bg="bg-[#0e7490]/10" value="∞" label={t.statReports} />
         </div>
 
         {/* New Generated Project Report - replaces legacy static ProjectReport */}
         <div className="mt-6">
           <Link href="/farmers/project-report">
-            <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-emerald-500/20 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm">
+            <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-[#0c4a6e]/20 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] text-white shadow-sm">
               <CardContent className="p-4 flex items-center gap-3">
                 <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                   <FileBarChart className="h-5 w-5" />
@@ -169,7 +169,7 @@ export default async function FarmersPage({
                   <p className="font-bold">Bank-format Project Report — Rs.2500</p>
                   <p className="text-xs text-white/85">Build goat/sheep/poultry/pig bank DPR on-demand: auto NPV, BCR, IRR, DSCR • Hindi/English PDF • saved to dashboard.</p>
                 </div>
-                <Button variant="secondary" size="sm" className="shrink-0 rounded-full bg-white text-emerald-700 hover:bg-white/90">Build Now →</Button>
+                <Button variant="secondary" size="sm" className="shrink-0 rounded-full bg-white text-[#0c4a6e] hover:bg-white/90">Build Now →</Button>
               </CardContent>
             </Card>
           </Link>
@@ -178,7 +178,7 @@ export default async function FarmersPage({
         {/* Quick Tools */}
         <div className="mt-6">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="secondary" className="rounded-full bg-amber-50 text-amber-700 border-amber-200 gap-1.5">
+            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5">
               <Sparkles className="h-3.5 w-3.5" /> {t.quickTools}
             </Badge>
             <span className="text-xs text-muted-foreground">{t.quickToolsSub}</span>
@@ -189,7 +189,7 @@ export default async function FarmersPage({
         {/* Pashu Diary banner */}
         <Link href="/diary" className="mt-6 block">
           <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-0 text-white shadow-lg">
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#d4a843] via-[#b8862b] to-[#8a6d1b]" />
             <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
             <CardContent className="relative flex items-center gap-4 p-5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
@@ -199,7 +199,7 @@ export default async function FarmersPage({
                 <h3 className="text-base font-bold">{t.diTitle}</h3>
                 <p className="truncate text-sm text-white/80">{t.diOpenDesc}</p>
               </div>
-              <Button variant="secondary" size="sm" className="shrink-0 rounded-full bg-white text-amber-700 hover:bg-white/90">
+              <Button variant="secondary" size="sm" className="shrink-0 rounded-full bg-white text-[#8a6d1b] hover:bg-white/90">
                 {t.diOpen}
               </Button>
             </CardContent>
@@ -236,7 +236,7 @@ export default async function FarmersPage({
         {/* Farm guides (filtered) — legacy static project reports removed, use Generated Report builder above */}
         <div id="guides-reports" className="scroll-mt-20">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700 border-emerald-200 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t.curated}</Badge>
+            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t.curated}</Badge>
             <span className="text-xs text-muted-foreground">{t.filterHint}</span>
           </div>
           <FarmersExplorer
@@ -263,7 +263,7 @@ export default async function FarmersPage({
         {/* Vaccination Schedule — dedicated section */}
         <Section id="vaccination" title={t.vaccTitle} desc={t.vaccDesc}>
           <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-teal-600 opacity-60" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-60" />
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -308,7 +308,7 @@ export default async function FarmersPage({
         {/* Deworming Schedule — dedicated section */}
         <Section id="deworming" title={t.dewTitle} desc={t.dewDesc}>
           <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-[#d4a843] to-amber-500 opacity-60" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0369a1] via-[#d4a843] to-[#0c4a6e] opacity-60" />
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -388,7 +388,7 @@ export default async function FarmersPage({
 
         {/* Helpline Banner */}
         <Card id="helpline" className="relative overflow-hidden rounded-[1.75rem] border-0 text-white mt-5 scroll-mt-20 shadow-xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-600 via-teal-600 to-green-700" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0c4a6e] via-[#0369a1] to-[#0284c7]" />
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: "20px 20px" }} />
           <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute -bottom-10 -left-10 h-56 w-56 rounded-full bg-[#d4a843]/20 blur-3xl" />
@@ -401,12 +401,12 @@ export default async function FarmersPage({
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <Link href="/contact">
-                <Button variant="secondary" size="lg" className="rounded-xl bg-white text-emerald-700 hover:bg-white/90 gap-2 shadow-lg">
+                <Button variant="secondary" size="lg" className="rounded-xl bg-white text-[#0c4a6e] hover:bg-white/90 gap-2 shadow-lg">
                   <Phone className="h-4 w-4" /> {t.callHelpline}
                 </Button>
               </Link>
               <Link href="/consultations/book">
-                <Button variant="outline" size="lg" className="rounded-xl border-white/30 bg-white/10 backdrop-blur text-white hover:bg-white hover:text-emerald-700 gap-2">
+                <Button variant="outline" size="lg" className="rounded-xl border-white/30 bg-white/10 backdrop-blur text-white hover:bg-white hover:text-[#0c4a6e] gap-2">
                   <Stethoscope className="h-4 w-4" /> {t.bookConsult}
                 </Button>
               </Link>
@@ -434,7 +434,7 @@ function Stat({
 }) {
   return (
     <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-teal-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-0 group-hover:opacity-100 transition-opacity" />
       <CardContent className="p-4">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center shadow-sm ring-1 ring-black/5`}>
@@ -467,7 +467,7 @@ function Section({
         <Badge variant="secondary" className="rounded-full bg-primary/10 text-primary border-primary/10 gap-1"><Sparkles className="h-3 w-3" /> {title}</Badge>
       </div>
       <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-      <div className="mt-2 h-1 w-12 rounded-full bg-gradient-to-r from-emerald-600 to-[#d4a843]" />
+      <div className="mt-2 h-1 w-12 rounded-full bg-gradient-to-r from-[#0c4a6e] to-[#d4a843]" />
       <p className="text-sm text-muted-foreground mt-2 mb-4">{desc}</p>
       {children}
     </div>

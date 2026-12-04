@@ -281,9 +281,10 @@ export default function Navbar() {
       <div className="h-[3px] w-full bg-gradient-to-r from-primary via-[#d4a843] to-primary va-gradient-animate" />
       <div className="border-b bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 shadow-[0_4px_30px_rgba(2,132,199,0.07)]">
         <div className="absolute inset-0 va-pattern-dots pointer-events-none" />
-        <div className="container relative mx-auto flex h-[68px] items-center justify-between gap-2 px-3 sm:px-4">
-          {/* Logo - Left most corner attached */}
-          <Link href="/" className="relative flex items-center h-full ml-0 shrink-0 group">
+        <div className="container relative mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:px-4">
+          {/* Brand row — logo + organisation name (ICAR-style letterhead) */}
+          <div className="flex min-w-0 items-center gap-3">
+          <Link href="/" className="relative flex items-center group shrink-0">
             <div className="absolute -inset-1 rounded-xl bg-gradient-to-br from-primary/5 to-blue-500/5 blur-lg opacity-0 group-hover:opacity-100 transition-opacity" />
             <Image
               src={logoSrc}
@@ -297,583 +298,24 @@ export default function Navbar() {
               }}
             />
           </Link>
+            {/* Organisation identity — stacked name + tagline. Visible on
+                mobile too (ICAR keeps the name on the letterhead row); the
+                truncating lines keep it from crowding the menu trigger. */}
+            <div className="min-w-0 border-l border-primary/10 pl-2 sm:pl-3">
+              <p className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-[#0c4a6e]">
+                VetAcademia
+              </p>
+              <p className="truncate text-[11px] leading-tight text-muted-foreground">
+                Veterinary Education &amp; Exam Preparation
+              </p>
+            </div>
+          </div>
 
-        {/* Desktop Navigation */}
-        {/* Compact bar from xl: only the core menus + "More". The full set
-            (Animal Owner, Vets, Resources, About) returns at 2xl, where the
-            bar has room for it. Home lives on the logo. */}
-        <nav className="hidden xl:flex items-center gap-1 min-w-0">
-          <div className="hidden 2xl:flex items-center gap-1">
-            <Link href="/farmers">
-              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm"><Tractor className="h-4 w-4" />Animal Owner</Button>
+          {/* Right cluster: Admission + account + menu trigger */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link href="/admission" className="hidden sm:inline-flex">
+              <Button>Admission</Button>
             </Link>
-            {/* Hidden in vet mode — the Vet Corner dropdown already opens with
-                the same /vets destination. */}
-            {navMode !== "vet" && (
-              <Link href="/vets">
-                <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm"><HeartPulse className="h-4 w-4" />Vets</Button>
-              </Link>
-            )}
-          </div>
-
-          {/* Audience toggle: Student <-> Vet (practitioner). UI preference only. */}
-          <div
-            role="group"
-            aria-label="Navigation mode"
-            className="hidden xl:flex items-center rounded-full border border-primary/15 bg-muted/60 p-0.5 ml-1 shrink-0"
-          >
-            <button
-              type="button"
-              onClick={() => changeNavMode("student")}
-              aria-pressed={navMode === "student"}
-              title="Student navigation"
-              className={`rounded-full px-2.5 py-1 text-[12px] font-bold transition-colors ${
-                navMode === "student"
-                  ? "bg-white text-primary shadow-sm ring-1 ring-primary/20"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => changeNavMode("vet")}
-              aria-pressed={navMode === "vet"}
-              title="Practitioner (vet) navigation"
-              className={`rounded-full px-2.5 py-1 text-[12px] font-bold transition-colors ${
-                navMode === "vet"
-                  ? "bg-white text-red-600 shadow-sm ring-1 ring-red-200"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Vet
-            </button>
-          </div>
-
-          {/* Programmes - Student Corner, hidden while the toggle is on Vet */}
-          {navMode === "student" && (
-          <div
-            className="group relative"
-            onMouseEnter={() => setMenu("programmes", true)}
-            onMouseLeave={() => setMenu("programmes", false)}
-            onFocus={() => setMenu("programmes", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("programmes", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["programmes"]}>
-              <GraduationCap className="h-4 w-4" />
-              Student Corner
-            </Button>
-            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[560px] max-w-[calc(100vw-2rem)] transition-all duration-300 ease-out ${openMenus["programmes"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden">
-              <div className="absolute top-3 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
-              <div className="absolute inset-0 top-3 opacity-[0.02]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, #0284c7 1px, transparent 0)`, backgroundSize: "16px 16px" }} />
-              <div className="relative bg-gradient-to-br from-primary/[0.07] via-white to-blue-50/30 p-4 border-b border-primary/5 mt-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
-                      <Crown className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-primary">Academic Programmes <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
-                      <p className="text-xs text-muted-foreground">Diploma basket (10 states) + 3 Degrees</p>
-                    </div>
-                  </div>
-                  {/* Diploma hub pill removed — the umbrella card directly below
-                      already links to the same /diplomas destination. */}
-                </div>
-              </div>
-              <div className="relative grid sm:grid-cols-[1.2fr_1fr] gap-0 max-h-[420px] overflow-y-auto">
-                {/* Diploma group */}
-                <div className="p-2.5 sm:border-r border-primary/5">
-                  <Link href={DIPLOMA_UMBRELLA.href} onClick={closeAllMenus} className="group/umb flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-primary/[0.08] to-blue-50/40 border border-primary/10 px-3 py-2.5 hover:border-primary/25 transition-all">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
-                      <BookOpen className="h-4 w-4" />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-bold group-hover/umb:text-primary">{DIPLOMA_UMBRELLA.title}</span>
-                      <span className="block text-[11px] text-muted-foreground">10 states • AHDP live • common core + state GK</span>
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-primary" />
-                  </Link>
-                  <div className="mt-2 grid grid-cols-1 gap-1">
-                    {DIPLOMA_TRACKS.map((d) => (
-                      <Link
-                        key={d.slug}
-                        href={diplomaHrefFor(d.slug)}
-                        onClick={closeAllMenus}
-                        title={d.fullName}
-                        className="group/item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-blue-50/40 transition-all"
-                      >
-                        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-extrabold border ${d.status === "live" ? "bg-emerald-600 text-white border-emerald-600" : "bg-primary/10 text-primary border-primary/10 group-hover/item:bg-primary group-hover/item:text-white"}`}>
-                          {d.short.slice(0, 2)}
-                        </span>
-                        <span className="flex-1 min-w-0">
-                          <span className="block truncate text-[13px] font-semibold group-hover/item:text-primary">
-                            {d.short} <span className="font-normal text-muted-foreground">• {d.state}</span>
-                          </span>
-                          <span className="block truncate text-[11px] text-muted-foreground">{d.jobShort} • {d.fullName.length > 30 ? d.fullName.slice(0, 30) + "…" : d.fullName}</span>
-                        </span>
-                        {d.status === "live" ? (
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-                        ) : (
-                          <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-px text-[9px] font-bold text-amber-700">soon</span>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-                {/* Degree group */}
-                <div className="p-2.5 space-y-1">
-                  <p className="px-1 pb-1 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70">Degrees</p>
-                  {programmes.map((p) => (
-                    <Link
-                      key={p.name}
-                      href={p.href}
-                      onClick={closeAllMenus}
-                      className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-blue-50/40 hover:shadow-sm transition-all"
-                    >
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-blue-500/10 border border-primary/10 text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent group-hover/item:shadow-md transition-all">
-                        <p.icon className="h-4 w-4" />
-                      </span>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-primary transition-colors">
-                          {p.name}
-                          <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-primary" />
-                        </div>
-                        <div className="text-xs text-muted-foreground truncate">
-                          {p.name === "B.V.Sc & A.H." ? "Undergraduate Degree" : p.name === "M.V.Sc" ? "Postgraduate Specialization" : "Doctoral Research"}
-                        </div>
-                      </div>
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)] opacity-60 group-hover/item:opacity-100 transition-opacity" />
-                    </Link>
-                  ))}
-                  <Link href="/examinations/paravet-jobs" onClick={closeAllMenus} className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100 transition-colors">
-                    <Tractor className="h-3.5 w-3.5" /> Diploma → 10 state posts (LSA • VLDA • AVFO…)
-                  </Link>
-                </div>
-              </div>
-              <div className="relative p-2.5 pt-0">
-                <div className="h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent my-2" />
-                <Link
-                  href="/syllabus"
-                  onClick={closeAllMenus}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary via-[#0284c7] to-[#0c4a6e] text-white px-4 py-2.5 text-sm font-bold shadow-lg hover:shadow-xl hover:from-primary/90 transition-all group/btn"
-                >
-                  <BookOpenCheck className="h-4 w-4" />
-                  View All Syllabus
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                </Link>
-                <p className="text-center text-[11px] text-muted-foreground mt-2 flex items-center justify-center gap-1.5">
-                  <span className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse" /> 100+ Subjects • Live Access
-                </p>
-              </div>
-            </div>
-          </div>
-          </div>
-          )}
-
-          {/* Vet Corner - practitioner menu shown while the toggle is on Vet */}
-          {navMode === "vet" && (
-          <div
-            className="group relative"
-            onMouseEnter={() => setMenu("vetcorner", true)}
-            onMouseLeave={() => setMenu("vetcorner", false)}
-            onFocus={() => setMenu("vetcorner", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("vetcorner", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["vetcorner"]}>
-              <HeartPulse className="h-4 w-4" />
-              Vet Corner
-            </Button>
-            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[400px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["vetcorner"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-600 via-[#d4a843] to-primary" />
-              <div className="relative bg-gradient-to-br from-red-50 via-white to-primary/5 p-4 border-b border-primary/5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-md">
-                    <Stethoscope className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-red-700">Practitioner Corner <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
-                    <p className="text-xs text-muted-foreground">Clinical tools, drugs, experts &amp; cases</p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative p-2.5 space-y-1">
-                {vetCornerLinks.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    onClick={closeAllMenus}
-                    className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-red-50/50 hover:to-primary/5 hover:shadow-sm transition-all"
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-red-600 group-hover/item:to-rose-600 group-hover/item:text-white group-hover/item:border-transparent transition-all">
-                      <l.icon className="h-4 w-4" />
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-red-700 transition-colors">
-                        {l.label}
-                        <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-primary" />
-                      </div>
-                      <div className="text-xs text-muted-foreground">{l.desc}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-              <div className="relative p-2.5 bg-gradient-to-r from-red-50/60 to-transparent border-t border-primary/5">
-                <p className="text-[11px] text-muted-foreground">
-                  Navigation mode only — it does not change your account role or permissions.
-                </p>
-              </div>
-            </div>
-          </div>
-          )}
-
-          {/* Examination — the single, dedicated exam menu. Merges the old
-              "Prepare" and "Exams" options so a user traces one exam in one
-              place: step 1 finds the exam (syllabus & eligibility), step 2
-              picks the matching preparation track, then the study tools. */}
-          <div
-            className="group relative"
-            onMouseEnter={() => setMenu("examination", true)}
-            onMouseLeave={() => setMenu("examination", false)}
-            onFocus={() => setMenu("examination", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("examination", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["examination"]} title="Examination — exam info, syllabus & preparation">
-              <FileCheck className="h-4 w-4" />
-              Examination
-            </Button>
-            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[660px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["examination"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-[#d4a843] to-emerald-600" />
-              {/* Header */}
-              <div className="relative bg-gradient-to-br from-blue-50 via-white to-emerald-50/30 p-4 border-b border-primary/5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md">
-                      <FileCheck className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-blue-700">Examination <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
-                      <p className="text-xs text-muted-foreground">Exam info, syllabus &amp; preparation — every track in one place</p>
-                    </div>
-                  </div>
-                  <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500 text-white px-2.5 py-1 text-[10px] font-bold shadow-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 410+ PYQs
-                  </span>
-                </div>
-              </div>
-              {/* Body — step 1 (find the exam) | step 2 (prepare) + tools */}
-              <div className="relative grid grid-cols-[1.15fr_1fr] max-h-[460px] overflow-y-auto">
-                <div className="p-2.5 border-r border-primary/5 min-w-0">
-                  <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-blue-700/80 flex items-center gap-1.5">
-                    <span className="h-1 w-4 shrink-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600" />
-                    1 · Know the Exam — syllabus &amp; eligibility
-                  </p>
-                  {examCategories.map((c) => (
-                    <Link
-                      key={c.name}
-                      href={c.href}
-                      onClick={closeAllMenus}
-                      className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-blue-50/60 hover:to-emerald-50/40 transition-all"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
-                        <c.icon className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-primary transition-colors">{c.name}</span>
-                        <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
-                      </span>
-                      <ArrowRight className="h-3 w-3 shrink-0 text-primary opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
-                    </Link>
-                  ))}
-                </div>
-                <div className="p-2.5 space-y-1 min-w-0">
-                  <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-emerald-700/80 flex items-center gap-1.5">
-                    <span className="h-1 w-4 shrink-0 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600" />
-                    2 · Prepare — track-wise practice
-                  </p>
-                  {prepCategories.map((c) => (
-                    <Link
-                      key={c.name}
-                      href={c.href}
-                      onClick={closeAllMenus}
-                      className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-emerald-50/60 hover:to-teal-50/40 transition-all"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-emerald-700 group-hover/item:bg-gradient-to-br group-hover/item:from-emerald-600 group-hover/item:to-teal-600 group-hover/item:text-white group-hover/item:border-transparent transition-all">
-                        <c.icon className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-emerald-700 transition-colors">{c.name}</span>
-                        <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
-                      </span>
-                      <ArrowRight className="h-3 w-3 shrink-0 text-emerald-600 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
-                    </Link>
-                  ))}
-                  <div className="flex items-center gap-2 pt-1.5 pb-0.5">
-                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-                    <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-muted-foreground/60">Study Tools</span>
-                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { href: "/mock-tests", label: "Mock Tests", icon: FileText, color: "from-blue-500 to-indigo-500" },
-                      { href: "/flashcards", label: "Flashcards", icon: BookMarked, color: "from-emerald-500 to-teal-500" },
-                      { href: "/papers", label: "PYQ Papers", icon: FileCheck, color: "from-amber-500 to-orange-500" },
-                      { href: "/study-materials", label: "Materials", icon: BookOpenCheck, color: "from-purple-500 to-violet-500" },
-                      { href: "/live-classes", label: "Live Classes", icon: Radio, color: "from-rose-500 to-pink-500" },
-                      { href: "/demo", label: "Free Demo", icon: Play, color: "from-primary to-[#0284c7]" },
-                    ].map((t) => (
-                      <Link key={t.href} href={t.href} onClick={closeAllMenus} className="group/tool flex flex-col items-center gap-1.5 rounded-xl border border-primary/5 bg-white p-2.5 hover:border-primary/15 hover:shadow-sm hover:bg-gradient-to-br hover:from-primary/[0.04] hover:to-transparent transition-all text-center">
-                        <span className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${t.color} text-white shadow-sm group-hover/tool:scale-105 transition-transform`}>
-                          <t.icon className="h-4 w-4" />
-                        </span>
-                        <span className="text-[11px] font-bold leading-tight">{t.label}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              {/* Footer — both hubs side by side + the diploma→state-posts bridge */}
-              <div className="relative p-2.5 bg-gradient-to-r from-primary/[0.04] via-blue-50/20 to-transparent border-t border-primary/5 space-y-2">
-                <p className="rounded-xl bg-teal-50 border border-teal-200 px-3 py-2 text-[11px] font-medium text-teal-800">
-                  Diploma? <Link href="/diplomas" onClick={closeAllMenus} className="font-bold underline">10 state diplomas</Link> → <Link href="/examinations/paravet-jobs" onClick={closeAllMenus} className="font-bold underline">10 state posts</Link> (LSA • VLDA • AVFO • Pharmacist • VFA) — one common core.
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  <Link href="/examinations" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
-                    <FileCheck className="h-3.5 w-3.5" /> All Examinations
-                  </Link>
-                  <Link href="/prepare" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
-                    <Beaker className="h-3.5 w-3.5" /> Preparation Hub
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Resources — 2xl only; the compact "More" menu covers it below */}
-          <div
-            className="hidden 2xl:block group relative"
-            onMouseEnter={() => setMenu("resources", true)}
-            onMouseLeave={() => setMenu("resources", false)}
-            onFocus={() => setMenu("resources", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("resources", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["resources"]}>
-              <Users className="h-4 w-4" />
-              Resources
-            </Button>
-            <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[420px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["resources"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-600 via-[#d4a843] to-pink-600" />
-              <div className="relative bg-gradient-to-br from-purple-50 via-white to-pink-50/20 p-4 border-b border-primary/5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-pink-600 text-white shadow-md">
-                    <Gem className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-purple-700">Resources • Community & Content <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
-                    <p className="text-xs text-muted-foreground">Experts • Community • Blog • Books</p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative p-3 grid grid-cols-2 gap-3">
-                <div>
-                  <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-gradient-to-r from-purple-600 to-pink-600" /> Community</p>
-                  <div className="space-y-1">
-                    {[
-                      { href: "/experts", label: "Experts", icon: Users, desc: "1:1 Consult" },
-                      { href: "/community", label: "Community", icon: Users, desc: "Join Now" },
-                    ].map((l) => (
-                      <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-purple-50/50 hover:to-pink-50/20 hover:shadow-sm transition-all">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/10 text-purple-600 group-hover/item:bg-gradient-to-br group-hover/item:from-purple-600 group-hover/item:to-pink-600 group-hover/item:text-white transition-all">
-                          <l.icon className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <div className="text-xs font-bold group-hover/item:text-purple-700 transition-colors">{l.label}</div>
-                          <div className="text-[11px] text-muted-foreground">{l.desc}</div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600" /> Content</p>
-                  <div className="space-y-1">
-                    {[
-                      { href: "/catalog", label: "The Catalog", icon: Library, desc: "All subjects · drawer by drawer" },
-                      { href: "/blog", label: "Blog", icon: Newspaper, desc: "Tips & Guides" },
-                      { href: "/books", label: "Books", icon: BookOpen, desc: "Recommended" },
-                      { href: "/testimonials", label: "Success Stories", icon: Star, desc: "4.8★ Reviews" },
-                    ].map((l) => (
-                      <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-cyan-50/20 hover:shadow-sm transition-all">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/10 text-blue-600 group-hover/item:bg-gradient-to-br group-hover/item:from-blue-600 group-hover/item:to-cyan-600 group-hover/item:text-white transition-all">
-                          <l.icon className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <div className="text-xs font-bold group-hover/item:text-blue-700 transition-colors">{l.label}</div>
-                          <div className="text-[11px] text-muted-foreground">{l.desc}</div>
-                        </div>
-                      </Link>
-                    ))}
-                    <Link href="/demo" className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary to-[#0284c7] text-white py-2 text-xs font-bold shadow-md hover:shadow-lg transition-all">
-                      <Play className="h-3.5 w-3.5" /> Free Demo
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* About — 2xl only; the compact "More" menu covers it below */}
-          <div
-            className="hidden 2xl:block group relative"
-            onMouseEnter={() => setMenu("about", true)}
-            onMouseLeave={() => setMenu("about", false)}
-            onFocus={() => setMenu("about", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("about", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["about"]}>
-              <Info className="h-4 w-4" />
-              About
-            </Button>
-            <div onClick={closeAllMenus} className={`absolute right-0 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["about"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
-              <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-amber-50/20 p-4 border-b border-primary/5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
-                    <Info className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-primary">About VetAcademia <Crown className="h-3 w-3 text-[#d4a843]" /></p>
-                    <p className="text-xs text-muted-foreground">Learn • Pricing • Support</p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative p-2.5 space-y-1">
-                <Link href="/about" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-amber-50/20 hover:shadow-sm transition-all">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/15 text-blue-600 group-hover/item:bg-blue-600 group-hover/item:text-white transition-all"><Info className="h-4 w-4" /></span>
-                  <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-primary transition-colors">About Us</div><div className="text-xs text-muted-foreground">Our story & mission</div></div>
-                  <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                </Link>
-                <Link href="/pricing" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-amber-50/50 hover:to-orange-50/30 hover:shadow-sm transition-all">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 border border-amber-500/15 text-amber-600 group-hover/item:bg-gradient-to-br group-hover/item:from-amber-500 group-hover/item:to-orange-500 group-hover/item:text-white transition-all"><IndianRupee className="h-4 w-4" /></span>
-                  <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-amber-700 transition-colors">Pricing</div><div className="text-xs text-muted-foreground">Affordable plans</div></div>
-                  <span className="rounded-full bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5">Save 20%</span>
-                </Link>
-                <Link href="/contact" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-emerald-50/30 hover:to-teal-50/20 hover:shadow-sm transition-all">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/15 text-emerald-600 group-hover/item:bg-emerald-600 group-hover/item:text-white transition-all"><Phone className="h-4 w-4" /></span>
-                  <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-emerald-700 transition-colors">Contact Us</div><div className="text-xs text-muted-foreground">We reply in 2h</div></div>
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                </Link>
-                <Link href="/faqs" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-purple-50/30 hover:to-violet-50/20 hover:shadow-sm transition-all">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-500/15 text-purple-600 group-hover/item:bg-purple-600 group-hover/item:text-white transition-all"><FileQuestion className="h-4 w-4" /></span>
-                  <div className="flex-1"><div className="text-sm font-semibold">FAQs</div><div className="text-xs text-muted-foreground">Quick answers</div></div>
-                </Link>
-                <Link href="/help" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-teal-50/30 hover:to-cyan-50/20 hover:shadow-sm transition-all">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-500/15 text-teal-600 group-hover/item:bg-teal-600 group-hover/item:text-white transition-all"><LifeBuoy className="h-4 w-4" /></span>
-                  <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-teal-700 transition-colors">Help Center</div><div className="text-xs text-muted-foreground">Guides & support</div></div>
-                  <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                </Link>
-              </div>
-              <div className="p-2.5 bg-gradient-to-r from-primary/[0.03] to-amber-50/20 border-t border-primary/5">
-                <Link href="/contact" className="flex items-center justify-center gap-2 rounded-xl bg-white border border-primary/10 px-3 py-2 text-xs font-bold hover:border-primary/20 hover:shadow-sm transition-all">
-                  <Phone className="h-3.5 w-3.5 text-primary" /> Need help? Contact us
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Compact "More" menu — below 2xl this holds everything that the
-              full bar (Animal Owner, Vets, Resources, About) shows, so the
-              header never runs into search / Admission / sign-in. */}
-          <div
-            className="2xl:hidden group relative"
-            onMouseEnter={() => setMenu("more", true)}
-            onMouseLeave={() => setMenu("more", false)}
-            onFocus={() => setMenu("more", true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("more", false);
-            }}
-          >
-            <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["more"]}>
-              More
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenus["more"] ? "rotate-180" : ""}`} />
-            </Button>
-            <div
-              onClick={closeAllMenus}
-              className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["more"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}
-            >
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
-              <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-4 border-b border-primary/5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
-                    <Library className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold tracking-[0.14em] uppercase text-primary">More</p>
-                    <p className="text-xs text-muted-foreground">Audiences, resources & about</p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative p-2.5 space-y-1 max-h-[420px] overflow-y-auto">
-                {[
-                  { href: "/farmers", label: "Animal Owner Corner", desc: "Schemes, diary & advisory", icon: Tractor },
-                  { href: "/vets", label: "Vets", desc: "Clinical tools & references", icon: HeartPulse },
-                  { href: "/experts", label: "Experts", desc: "1:1 Consultations", icon: Users },
-                  { href: "/community", label: "Community", desc: "Ask & discuss cases", icon: Users },
-                  { href: "/blog", label: "Blog", desc: "Tips & guides", icon: Newspaper },
-                  { href: "/catalog", label: "The Catalog", desc: "All subjects, drawer by drawer", icon: BookOpen },
-                  { href: "/about", label: "About Us", desc: "Our story & mission", icon: Info },
-                  { href: "/pricing", label: "Pricing", desc: "Affordable one-time plans", icon: IndianRupee },
-                  { href: "/contact", label: "Contact Us", desc: "We reply in 2h", icon: Phone },
-                ].map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className="group/item flex items-center gap-3 rounded-xl px-3 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-blue-50/40 hover:shadow-sm transition-all"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover/item:bg-primary group-hover/item:text-white transition-all">
-                      <l.icon className="h-4 w-4" />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold group-hover/item:text-primary transition-colors">{l.label}</span>
-                      <span className="block truncate text-[11px] text-muted-foreground">{l.desc}</span>
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <Link href="/admission">
-            <Button>Admission</Button>
-          </Link>
-        </nav>
-
-        {/* Global Search */}
-        <form
-          onSubmit={handleSearch}
-          className="hidden shrink-0 xl:flex items-center relative"
-        >
-          <Search className="absolute left-3 h-4 w-4 text-muted-foreground" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search..."
-            aria-label="Search subjects"
-            className="pl-9 pr-3 h-9 w-32 2xl:w-48 rounded-md border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          />
-        </form>
 
         {/* Auth Buttons / User Menu */}
         <div className="hidden lg:flex items-center gap-1.5 shrink-0">
@@ -997,7 +439,7 @@ export default function Navbar() {
                     aria-pressed={navMode === "vet"}
                     className={`flex-1 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
                       navMode === "vet"
-                        ? "bg-white text-red-600 shadow-sm ring-1 ring-red-200"
+                        ? "bg-white text-[#8a6d1b] shadow-sm ring-1 ring-[#d4a843]/50"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -1027,7 +469,7 @@ export default function Navbar() {
                   className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
                   onClick={() => setIsOpen(false)}
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600/10 text-emerald-700">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Tractor className="h-4 w-4" />
                   </span>
                   Animal Owner Corner
@@ -1040,7 +482,7 @@ export default function Navbar() {
                     className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
                     onClick={() => setIsOpen(false)}
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600/10 text-red-600">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <HeartPulse className="h-4 w-4" />
                     </span>
                     Vets
@@ -1123,7 +565,7 @@ export default function Navbar() {
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-600/10 text-red-600">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <l.icon className="h-4 w-4" />
                       </span>
                       <span className="flex-1 min-w-0">
@@ -1183,7 +625,7 @@ export default function Navbar() {
                       className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
                       onClick={() => setIsOpen(false)}
                     >
-                      <c.icon className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                      <c.icon className="h-4 w-4 text-[#0c4a6e] mt-0.5 shrink-0" />
                       <span>
                         <span className="block">{c.name}</span>
                         <span className="block text-xs text-muted-foreground">
@@ -1375,6 +817,590 @@ export default function Navbar() {
             </div>
           </SheetContent>
           </Sheet>
+          </div>
+        </div>
+      </div>
+      {/* Menu bar — ICAR-style deep-blue strip: menus + search inside */}
+      <div className="hidden border-t border-white/10 bg-[#0c4a6e] xl:block">
+        <div className="container relative mx-auto flex h-[52px] items-center justify-between gap-4 px-3 sm:px-4">
+          {/* Desktop Navigation */}
+          {/* Compact bar from xl: only the core menus + "More". The full set
+              (Animal Owner, Vets, Resources, About) returns at 2xl, where the
+              bar has room for it. Home lives on the logo. */}
+          <nav className="va-menubar hidden xl:flex items-center gap-1 min-w-0">
+            <div className="hidden 2xl:flex items-center gap-1">
+              <Link href="/farmers">
+                <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm"><Tractor className="h-4 w-4" />Animal Owner</Button>
+              </Link>
+              {/* Hidden in vet mode — the Vet Corner dropdown already opens with
+                  the same /vets destination. */}
+              {navMode !== "vet" && (
+                <Link href="/vets">
+                  <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm"><HeartPulse className="h-4 w-4" />Vets</Button>
+                </Link>
+              )}
+            </div>
+
+            {/* Audience toggle: Student <-> Vet (practitioner). UI preference only. */}
+            <div
+              role="group"
+              aria-label="Navigation mode"
+              className="hidden xl:flex items-center rounded-full border border-primary/15 bg-muted/60 p-0.5 ml-1 shrink-0"
+            >
+              <button
+                type="button"
+                onClick={() => changeNavMode("student")}
+                aria-pressed={navMode === "student"}
+                title="Student navigation"
+                className={`rounded-full px-2.5 py-1 text-[12px] font-bold transition-colors ${
+                  navMode === "student"
+                    ? "bg-white text-primary shadow-sm ring-1 ring-primary/20"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Student
+              </button>
+              <button
+                type="button"
+                onClick={() => changeNavMode("vet")}
+                aria-pressed={navMode === "vet"}
+                title="Practitioner (vet) navigation"
+                className={`rounded-full px-2.5 py-1 text-[12px] font-bold transition-colors ${
+                  navMode === "vet"
+                    ? "bg-white text-red-600 shadow-sm ring-1 ring-red-200"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Vet
+              </button>
+            </div>
+
+            {/* Programmes - Student Corner, hidden while the toggle is on Vet */}
+            {navMode === "student" && (
+            <div
+              className="group relative"
+              onMouseEnter={() => setMenu("programmes", true)}
+              onMouseLeave={() => setMenu("programmes", false)}
+              onFocus={() => setMenu("programmes", true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("programmes", false);
+              }}
+            >
+              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["programmes"]}>
+                <GraduationCap className="h-4 w-4" />
+                Student Corner
+              </Button>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[560px] max-w-[calc(100vw-2rem)] transition-all duration-300 ease-out ${openMenus["programmes"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+                <div className="rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden">
+                <div className="absolute top-3 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
+                <div className="absolute inset-0 top-3 opacity-[0.02]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, #0284c7 1px, transparent 0)`, backgroundSize: "16px 16px" }} />
+                <div className="relative bg-gradient-to-br from-primary/[0.07] via-white to-blue-50/30 p-4 border-b border-primary/5 mt-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
+                        <Crown className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-primary">Academic Programmes <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                        <p className="text-xs text-muted-foreground">Diploma basket (10 states) + 3 Degrees</p>
+                      </div>
+                    </div>
+                    {/* Diploma hub pill removed — the umbrella card directly below
+                        already links to the same /diplomas destination. */}
+                  </div>
+                </div>
+                <div className="relative grid sm:grid-cols-[1.2fr_1fr] gap-0 max-h-[420px] overflow-y-auto">
+                  {/* Diploma group */}
+                  <div className="p-2.5 sm:border-r border-primary/5">
+                    <Link href={DIPLOMA_UMBRELLA.href} onClick={closeAllMenus} className="group/umb flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-primary/[0.08] to-blue-50/40 border border-primary/10 px-3 py-2.5 hover:border-primary/25 transition-all">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
+                        <BookOpen className="h-4 w-4" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-bold group-hover/umb:text-primary">{DIPLOMA_UMBRELLA.title}</span>
+                        <span className="block text-[11px] text-muted-foreground">10 states • AHDP live • common core + state GK</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-primary" />
+                    </Link>
+                    <div className="mt-2 grid grid-cols-1 gap-1">
+                      {DIPLOMA_TRACKS.map((d) => (
+                        <Link
+                          key={d.slug}
+                          href={diplomaHrefFor(d.slug)}
+                          onClick={closeAllMenus}
+                          title={d.fullName}
+                          className="group/item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-blue-50/40 transition-all"
+                        >
+                          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-extrabold border ${d.status === "live" ? "bg-emerald-600 text-white border-emerald-600" : "bg-primary/10 text-primary border-primary/10 group-hover/item:bg-primary group-hover/item:text-white"}`}>
+                            {d.short.slice(0, 2)}
+                          </span>
+                          <span className="flex-1 min-w-0">
+                            <span className="block truncate text-[13px] font-semibold group-hover/item:text-primary">
+                              {d.short} <span className="font-normal text-muted-foreground">• {d.state}</span>
+                            </span>
+                            <span className="block truncate text-[11px] text-muted-foreground">{d.jobShort} • {d.fullName.length > 30 ? d.fullName.slice(0, 30) + "…" : d.fullName}</span>
+                          </span>
+                          {d.status === "live" ? (
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                          ) : (
+                            <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-px text-[9px] font-bold text-amber-700">soon</span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                  {/* Degree group */}
+                  <div className="p-2.5 space-y-1">
+                    <p className="px-1 pb-1 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70">Degrees</p>
+                    {programmes.map((p) => (
+                      <Link
+                        key={p.name}
+                        href={p.href}
+                        onClick={closeAllMenus}
+                        className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-blue-50/40 hover:shadow-sm transition-all"
+                      >
+                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-blue-500/10 border border-primary/10 text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent group-hover/item:shadow-md transition-all">
+                          <p.icon className="h-4 w-4" />
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-primary transition-colors">
+                            {p.name}
+                            <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-primary" />
+                          </div>
+                          <div className="text-xs text-muted-foreground truncate">
+                            {p.name === "B.V.Sc & A.H." ? "Undergraduate Degree" : p.name === "M.V.Sc" ? "Postgraduate Specialization" : "Doctoral Research"}
+                          </div>
+                        </div>
+                        <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)] opacity-60 group-hover/item:opacity-100 transition-opacity" />
+                      </Link>
+                    ))}
+                    <Link href="/examinations/paravet-jobs" onClick={closeAllMenus} className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100 transition-colors">
+                      <Tractor className="h-3.5 w-3.5" /> Diploma → 10 state posts (LSA • VLDA • AVFO…)
+                    </Link>
+                  </div>
+                </div>
+                <div className="relative p-2.5 pt-0">
+                  <div className="h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent my-2" />
+                  <Link
+                    href="/syllabus"
+                    onClick={closeAllMenus}
+                    className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary via-[#0284c7] to-[#0c4a6e] text-white px-4 py-2.5 text-sm font-bold shadow-lg hover:shadow-xl hover:from-primary/90 transition-all group/btn"
+                  >
+                    <BookOpenCheck className="h-4 w-4" />
+                    View All Syllabus
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                  </Link>
+                  <p className="text-center text-[11px] text-muted-foreground mt-2 flex items-center justify-center gap-1.5">
+                    <span className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse" /> 100+ Subjects • Live Access
+                  </p>
+                </div>
+              </div>
+            </div>
+            </div>
+            )}
+
+            {/* Vet Corner - practitioner menu shown while the toggle is on Vet */}
+            {navMode === "vet" && (
+            <div
+              className="group relative"
+              onMouseEnter={() => setMenu("vetcorner", true)}
+              onMouseLeave={() => setMenu("vetcorner", false)}
+              onFocus={() => setMenu("vetcorner", true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("vetcorner", false);
+              }}
+            >
+              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["vetcorner"]}>
+                <HeartPulse className="h-4 w-4" />
+                Vet Corner
+              </Button>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[400px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["vetcorner"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
+                      <Stethoscope className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#0c4a6e]">Practitioner Corner <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                      <p className="text-xs text-muted-foreground">Clinical tools, drugs, experts &amp; cases</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative p-2.5 space-y-1">
+                  {vetCornerLinks.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      onClick={closeAllMenus}
+                      className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all"
+                    >
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                        <l.icon className="h-4 w-4" />
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5 text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">
+                          {l.label}
+                          <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-primary" />
+                        </div>
+                        <div className="text-xs text-muted-foreground">{l.desc}</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+                <div className="relative p-2.5 bg-gradient-to-r from-primary/[0.05] to-transparent border-t border-primary/5">
+                  <p className="text-[11px] text-muted-foreground">
+                    Navigation mode only — it does not change your account role or permissions.
+                  </p>
+                </div>
+              </div>
+            </div>
+            )}
+
+            {/* Examination — the single, dedicated exam menu. Merges the old
+                "Prepare" and "Exams" options so a user traces one exam in one
+                place: step 1 finds the exam (syllabus & eligibility), step 2
+                picks the matching preparation track, then the study tools. */}
+            <div
+              className="group relative"
+              onMouseEnter={() => setMenu("examination", true)}
+              onMouseLeave={() => setMenu("examination", false)}
+              onFocus={() => setMenu("examination", true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("examination", false);
+              }}
+            >
+              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["examination"]} title="Examination — exam info, syllabus & preparation">
+                <FileCheck className="h-4 w-4" />
+                Examination
+              </Button>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[660px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["examination"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
+                {/* Header */}
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
+                        <FileCheck className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#0c4a6e]">Examination <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                        <p className="text-xs text-muted-foreground">Exam info, syllabus &amp; preparation — every track in one place</p>
+                      </div>
+                    </div>
+                    <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#d4a843] text-[#0c4a6e] px-2.5 py-1 text-[10px] font-bold shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0c4a6e] animate-pulse" /> 410+ PYQs
+                    </span>
+                  </div>
+                </div>
+                {/* Body — step 1 (find the exam) | step 2 (prepare) + tools */}
+                <div className="relative grid grid-cols-[1.15fr_1fr] max-h-[460px] overflow-y-auto">
+                  <div className="p-2.5 border-r border-primary/5 min-w-0">
+                    <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-[#0c4a6e] flex items-center gap-1.5">
+                      <span className="h-1 w-4 shrink-0 rounded-full bg-[#d4a843]" />
+                      1 · Know the Exam — syllabus &amp; eligibility
+                    </p>
+                    {examCategories.map((c) => (
+                      <Link
+                        key={c.name}
+                        href={c.href}
+                        onClick={closeAllMenus}
+                        className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] transition-all"
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-primary group-hover/item:bg-gradient-to-br group-hover/item:from-primary group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                          <c.icon className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-primary transition-colors">{c.name}</span>
+                          <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
+                        </span>
+                        <ArrowRight className="h-3 w-3 shrink-0 text-primary opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="p-2.5 space-y-1 min-w-0">
+                    <p className="px-1 pb-1.5 text-[10px] font-bold tracking-[0.08em] uppercase text-[#0c4a6e] flex items-center gap-1.5">
+                      <span className="h-1 w-4 shrink-0 rounded-full bg-[#d4a843]" />
+                      2 · Prepare — track-wise practice
+                    </p>
+                    {prepCategories.map((c) => (
+                      <Link
+                        key={c.name}
+                        href={c.href}
+                        onClick={closeAllMenus}
+                        className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] transition-all"
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-primary/10 shadow-sm text-[#0c4a6e] group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white group-hover/item:border-transparent transition-all">
+                          <c.icon className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-[13px] font-semibold leading-tight group-hover/item:text-[#0c4a6e] transition-colors">{c.name}</span>
+                          <span className="block truncate text-[11px] text-muted-foreground">{c.desc}</span>
+                        </span>
+                        <ArrowRight className="h-3 w-3 shrink-0 text-[#d4a843] opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
+                      </Link>
+                    ))}
+                    <div className="flex items-center gap-2 pt-1.5 pb-0.5">
+                      <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
+                      <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-muted-foreground/60">Study Tools</span>
+                      <div className="h-px flex-1 bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {[
+                        { href: "/mock-tests", label: "Mock Tests", icon: FileText, color: "from-[#0c4a6e] to-[#0284c7]" },
+                        { href: "/flashcards", label: "Flashcards", icon: BookMarked, color: "from-[#0284c7] to-[#0ea5e9]" },
+                        { href: "/papers", label: "PYQ Papers", icon: FileCheck, color: "from-[#d4a843] to-[#b8862b]" },
+                        { href: "/study-materials", label: "Materials", icon: BookOpenCheck, color: "from-[#0369a1] to-[#0c4a6e]" },
+                        { href: "/live-classes", label: "Live Classes", icon: Radio, color: "from-[#0e7490] to-[#0284c7]" },
+                        { href: "/demo", label: "Free Demo", icon: Play, color: "from-primary to-[#0284c7]" },
+                      ].map((t) => (
+                        <Link key={t.href} href={t.href} onClick={closeAllMenus} className="group/tool flex flex-col items-center gap-1.5 rounded-xl border border-primary/5 bg-white p-2.5 hover:border-primary/15 hover:shadow-sm hover:bg-gradient-to-br hover:from-primary/[0.04] hover:to-transparent transition-all text-center">
+                          <span className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${t.color} text-white shadow-sm group-hover/tool:scale-105 transition-transform`}>
+                            <t.icon className="h-4 w-4" />
+                          </span>
+                          <span className="text-[11px] font-bold leading-tight">{t.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                {/* Footer — both hubs side by side + the diploma→state-posts bridge */}
+                <div className="relative p-2.5 bg-gradient-to-r from-primary/[0.04] via-blue-50/20 to-transparent border-t border-primary/5 space-y-2">
+                  <p className="rounded-xl bg-[#f4f9fd] border border-[#cfe3f2] px-3 py-2 text-[11px] font-medium text-[#0c4a6e]">
+                    Diploma? <Link href="/diplomas" onClick={closeAllMenus} className="font-bold underline">10 state diplomas</Link> → <Link href="/examinations/paravet-jobs" onClick={closeAllMenus} className="font-bold underline">10 state posts</Link> (LSA • VLDA • AVFO • Pharmacist • VFA) — one common core.
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link href="/examinations" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0c4a6e] to-[#0369a1] text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                      <FileCheck className="h-3.5 w-3.5" /> All Examinations
+                    </Link>
+                    <Link href="/prepare" onClick={closeAllMenus} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white px-3 py-2.5 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                      <Beaker className="h-3.5 w-3.5" /> Preparation Hub
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Resources — 2xl only; the compact "More" menu covers it below */}
+            <div
+              className="hidden 2xl:block group relative"
+              onMouseEnter={() => setMenu("resources", true)}
+              onMouseLeave={() => setMenu("resources", false)}
+              onFocus={() => setMenu("resources", true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("resources", false);
+              }}
+            >
+              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["resources"]}>
+                <Users className="h-4 w-4" />
+                Resources
+              </Button>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[420px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["resources"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
+                      <Gem className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#0c4a6e]">Resources • Community & Content <Sparkles className="h-3 w-3 text-[#d4a843]" /></p>
+                      <p className="text-xs text-muted-foreground">Experts • Community • Blog • Books</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative p-3 grid grid-cols-2 gap-3">
+                  <div>
+                    <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-[#d4a843]" /> Community</p>
+                    <div className="space-y-1">
+                      {[
+                        { href: "/experts", label: "Experts", icon: Users, desc: "1:1 Consult" },
+                        { href: "/community", label: "Community", icon: Users, desc: "Join Now" },
+                      ].map((l) => (
+                        <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/10 text-[#0c4a6e] group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white transition-all">
+                            <l.icon className="h-4 w-4" />
+                          </span>
+                          <div>
+                            <div className="text-xs font-bold group-hover/item:text-[#0c4a6e] transition-colors">{l.label}</div>
+                            <div className="text-[11px] text-muted-foreground">{l.desc}</div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="px-1 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase text-muted-foreground/70 flex items-center gap-1.5"><span className="h-1 w-4 rounded-full bg-[#d4a843]" /> Content</p>
+                    <div className="space-y-1">
+                      {[
+                        { href: "/catalog", label: "The Catalog", icon: Library, desc: "All subjects · drawer by drawer" },
+                        { href: "/blog", label: "Blog", icon: Newspaper, desc: "Tips & Guides" },
+                        { href: "/books", label: "Books", icon: BookOpen, desc: "Recommended" },
+                        { href: "/testimonials", label: "Success Stories", icon: Star, desc: "4.8★ Reviews" },
+                      ].map((l) => (
+                        <Link key={l.href} href={l.href} className="group/item flex items-center gap-2.5 rounded-xl px-2.5 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/10 text-[#0c4a6e] group-hover/item:bg-gradient-to-br group-hover/item:from-[#0c4a6e] group-hover/item:to-[#0284c7] group-hover/item:text-white transition-all">
+                            <l.icon className="h-4 w-4" />
+                          </span>
+                          <div>
+                            <div className="text-xs font-bold group-hover/item:text-[#0c4a6e] transition-colors">{l.label}</div>
+                            <div className="text-[11px] text-muted-foreground">{l.desc}</div>
+                          </div>
+                        </Link>
+                      ))}
+                      <Link href="/demo" className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary to-[#0284c7] text-white py-2 text-xs font-bold shadow-md hover:shadow-lg transition-all">
+                        <Play className="h-3.5 w-3.5" /> Free Demo
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* About — 2xl only; the compact "More" menu covers it below */}
+            <div
+              className="hidden 2xl:block group relative"
+              onMouseEnter={() => setMenu("about", true)}
+              onMouseLeave={() => setMenu("about", false)}
+              onFocus={() => setMenu("about", true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("about", false);
+              }}
+            >
+              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["about"]}>
+                <Info className="h-4 w-4" />
+                About
+              </Button>
+              <div onClick={closeAllMenus} className={`absolute right-0 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["about"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-[#d4a843]/10 p-4 border-b border-primary/5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
+                      <Info className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-primary">About VetAcademia <Crown className="h-3 w-3 text-[#d4a843]" /></p>
+                      <p className="text-xs text-muted-foreground">Learn • Pricing • Support</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative p-2.5 space-y-1">
+                  <Link href="/about" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-[#d4a843]/10 hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/15 text-blue-600 group-hover/item:bg-blue-600 group-hover/item:text-white transition-all"><Info className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-primary transition-colors">About Us</div><div className="text-xs text-muted-foreground">Our story & mission</div></div>
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
+                  </Link>
+                  <Link href="/pricing" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#d4a843]/15 border border-[#d4a843]/25 text-[#8a6d1b] group-hover/item:bg-gradient-to-br group-hover/item:from-[#d4a843] group-hover/item:to-[#b8862b] group-hover/item:text-white transition-all"><IndianRupee className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">Pricing</div><div className="text-xs text-muted-foreground">Affordable plans</div></div>
+                    <span className="rounded-full bg-[#d4a843] text-[#0c4a6e] text-[10px] font-bold px-2 py-0.5">Save 20%</span>
+                  </Link>
+                  <Link href="/contact" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-[#0c4a6e] group-hover/item:bg-[#0c4a6e] group-hover/item:text-white transition-all"><Phone className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">Contact Us</div><div className="text-xs text-muted-foreground">We reply in 2h</div></div>
+                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  </Link>
+                  <Link href="/faqs" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-[#0284c7] group-hover/item:bg-[#0284c7] group-hover/item:text-white transition-all"><FileQuestion className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">FAQs</div><div className="text-xs text-muted-foreground">Quick answers</div></div>
+                  </Link>
+                  <Link href="/help" className="group/item flex items-center gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-primary/[0.02] hover:shadow-sm transition-all">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-[#0e7490] group-hover/item:bg-[#0e7490] group-hover/item:text-white transition-all"><LifeBuoy className="h-4 w-4" /></span>
+                    <div className="flex-1"><div className="text-sm font-semibold group-hover/item:text-[#0c4a6e] transition-colors">Help Center</div><div className="text-xs text-muted-foreground">Guides & support</div></div>
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
+                  </Link>
+                </div>
+                <div className="p-2.5 bg-gradient-to-r from-primary/[0.03] to-[#d4a843]/10 border-t border-primary/5">
+                  <Link href="/contact" className="flex items-center justify-center gap-2 rounded-xl bg-white border border-primary/10 px-3 py-2 text-xs font-bold hover:border-primary/20 hover:shadow-sm transition-all">
+                    <Phone className="h-3.5 w-3.5 text-primary" /> Need help? Contact us
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Compact "More" menu — below 2xl this holds everything that the
+                full bar (Animal Owner, Vets, Resources, About) shows, so the
+                header never runs into search / Admission / sign-in. */}
+            <div
+              className="2xl:hidden group relative"
+              onMouseEnter={() => setMenu("more", true)}
+              onMouseLeave={() => setMenu("more", false)}
+              onFocus={() => setMenu("more", true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu("more", false);
+              }}
+            >
+              <Button variant="ghost" className="gap-1.5 px-2.5 text-[13px] xl:text-sm" aria-haspopup="true" aria-expanded={!!openMenus["more"]}>
+                More
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenus["more"] ? "rotate-180" : ""}`} />
+              </Button>
+              <div
+                onClick={closeAllMenus}
+                className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["more"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}
+              >
+                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
+                <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-4 border-b border-primary/5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
+                      <Library className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold tracking-[0.14em] uppercase text-primary">More</p>
+                      <p className="text-xs text-muted-foreground">Audiences, resources & about</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative p-2.5 space-y-1 max-h-[420px] overflow-y-auto">
+                  {[
+                    { href: "/farmers", label: "Animal Owner Corner", desc: "Schemes, diary & advisory", icon: Tractor },
+                    { href: "/vets", label: "Vets", desc: "Clinical tools & references", icon: HeartPulse },
+                    { href: "/experts", label: "Experts", desc: "1:1 Consultations", icon: Users },
+                    { href: "/community", label: "Community", desc: "Ask & discuss cases", icon: Users },
+                    { href: "/blog", label: "Blog", desc: "Tips & guides", icon: Newspaper },
+                    { href: "/catalog", label: "The Catalog", desc: "All subjects, drawer by drawer", icon: BookOpen },
+                    { href: "/about", label: "About Us", desc: "Our story & mission", icon: Info },
+                    { href: "/pricing", label: "Pricing", desc: "Affordable one-time plans", icon: IndianRupee },
+                    { href: "/contact", label: "Contact Us", desc: "We reply in 2h", icon: Phone },
+                  ].map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className="group/item flex items-center gap-3 rounded-xl px-3 py-2 border border-transparent hover:border-primary/10 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-blue-50/40 hover:shadow-sm transition-all"
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover/item:bg-primary group-hover/item:text-white transition-all">
+                        <l.icon className="h-4 w-4" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-semibold group-hover/item:text-primary transition-colors">{l.label}</span>
+                        <span className="block truncate text-[11px] text-muted-foreground">{l.desc}</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </nav>
+          {/* Global Search — inside the menu bar, ICAR-style */}
+          <form
+            onSubmit={handleSearch}
+            className="hidden shrink-0 items-center relative xl:flex"
+          >
+            <Search className="absolute left-3 z-10 h-4 w-4 text-muted-foreground" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search..."
+              aria-label="Search subjects"
+              className="h-9 w-40 rounded-l-md rounded-r-none border border-input border-r-0 bg-white pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#d4a843] 2xl:w-56"
+            />
+            <button
+              type="submit"
+              className="h-9 shrink-0 rounded-r-md bg-[#d4a843] px-4 text-sm font-bold text-[#0c4a6e] transition-colors hover:bg-[#e0b95a]"
+            >
+              Search
+            </button>
+          </form>
         </div>
       </div>
       <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/15 to-transparent" />

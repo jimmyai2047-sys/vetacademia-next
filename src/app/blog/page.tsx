@@ -18,13 +18,15 @@ export const metadata = {
 
 export const revalidate = 120;
 
+// Cover fallbacks — kept inside the sky-blue/steel/gold family so a card that
+// is still loading, or whose image 404s, never flashes an off-brand hue.
 const gradients = [
   "from-primary to-primary/70",
-  "from-blue-600 to-blue-400",
-  "from-purple-600 to-purple-400",
-  "from-orange-600 to-orange-400",
-  "from-teal-600 to-teal-400",
-  "from-rose-600 to-rose-400",
+  "from-[#0c4a6e] to-[#0284c7]",
+  "from-[#0369a1] to-[#0ea5e9]",
+  "from-[#0e7490] to-[#0284c7]",
+  "from-[#075985] to-[#38bdf8]",
+  "from-[#d4a843] to-[#0c4a6e]",
 ];
 
 function formatDate(d: Date | string) {

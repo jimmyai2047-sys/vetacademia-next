@@ -50,11 +50,11 @@ export default function VetVaccinationScheduler() {
   const rows = schedules[species] || schedules["Cattle"];
 
   return (
-    <Card className="rounded-[1.25rem] border-emerald-100 shadow-sm overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-emerald-600 to-teal-500" />
+    <Card className="rounded-[1.25rem] border-[#0c4a6e]/15 shadow-sm overflow-hidden">
+      <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Syringe className="h-4 w-4 text-emerald-600" /> Vaccination Scheduler
+          <Syringe className="h-4 w-4 text-[#0c4a6e]" /> Vaccination Scheduler
           <Badge variant="outline" className="ml-auto rounded-full text-xs gap-1">
             <ShieldCheck className="h-3 w-3" /> Age-wise
           </Badge>
@@ -74,7 +74,7 @@ export default function VetVaccinationScheduler() {
         <div className="rounded-xl border overflow-hidden">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-emerald-50">
+              <tr className="bg-[#0c4a6e]/[0.06]">
                 <th className="text-left p-2.5 font-semibold flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" /> Age
                 </th>
@@ -83,7 +83,7 @@ export default function VetVaccinationScheduler() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.age} className="border-t hover:bg-emerald-50/30">
+                <tr key={r.age} className="border-t hover:bg-[#0c4a6e]/5">
                   <td className="p-2.5 font-medium">{r.age}</td>
                   <td className="p-2.5 text-muted-foreground">
                     <div className="flex flex-wrap gap-1.5">

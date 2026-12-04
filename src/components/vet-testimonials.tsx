@@ -13,7 +13,7 @@ export default function VetTestimonials() {
         <Card key={t.name} className="rounded-[1.25rem] border-primary/5 bg-amber-50/50 shadow-sm">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-emerald-600 text-white text-xs font-bold">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[#0284c7] text-white text-xs font-bold">
                 {t.initials}
               </div>
               <div>

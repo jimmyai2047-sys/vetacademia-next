@@ -30,7 +30,7 @@ export default function VetInteractionChecker() {
 
   return (
     <Card className="rounded-[1.25rem] border-amber-200 shadow-sm overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
+      <div className="h-1 bg-gradient-to-r from-[#d4a843] to-[#b8862b]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <FlaskConical className="h-4 w-4 text-amber-600" /> Drug Interaction Checker

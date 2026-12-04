@@ -33,14 +33,16 @@ const LEVEL_ORDER: Record<string, number> = {
   General: 5,
 };
 
+// Cover fallbacks — kept inside the sky-blue/steel/gold family so a card that
+// is still loading, or whose image 404s, never flashes an off-brand hue.
 const bookGradients = [
   "from-primary to-primary/70",
-  "from-blue-600 to-blue-400",
-  "from-purple-600 to-purple-400",
-  "from-orange-600 to-orange-400",
-  "from-teal-600 to-teal-400",
-  "from-rose-600 to-rose-400",
-  "from-indigo-600 to-indigo-400",
+  "from-[#0c4a6e] to-[#0284c7]",
+  "from-[#0369a1] to-[#0ea5e9]",
+  "from-[#0e7490] to-[#0284c7]",
+  "from-[#075985] to-[#38bdf8]",
+  "from-[#d4a843] to-[#0c4a6e]",
+  "from-[#0c4a6e] to-[#0ea5e9]",
 ];
 
 export default async function BooksPage({
@@ -105,7 +107,7 @@ export default async function BooksPage({
               <Badge className="rounded-full bg-white/15 backdrop-blur border-white/20 text-white gap-1.5 px-3 py-1.5">
                 <Library className="h-3.5 w-3.5" /> {sorted.length} books
               </Badge>
-              <Badge className="rounded-full bg-white text-amber-700 border-0 px-3 py-1.5 gap-1.5">
+              <Badge className="rounded-full bg-white text-primary border-0 px-3 py-1.5 gap-1.5">
                 <GraduationCap className="h-3.5 w-3.5" /> Level-wise
               </Badge>
             </>
@@ -119,27 +121,27 @@ export default async function BooksPage({
 
       {/* Cross-link to The Catalog — discoverable entry point */}
       <div className="container mx-auto px-4">
-        <div className="relative overflow-hidden rounded-[1.5rem] border border-[#C9BFA0] bg-[#FBF8EF] shadow-sm">
+        <div className="relative overflow-hidden rounded-[1.5rem] border border-[#cfe3f2] bg-[#f4f9fd] shadow-sm">
           <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{ backgroundImage: `repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 3px)` }} />
-          <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#3F5D3A] via-[#A8752D] to-[#3F5D3A]" />
+          <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0c4a6e]" />
           <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-5 md:p-6">
             <div className="flex gap-4">
-              <div className="hidden sm:flex h-11 w-11 items-center justify-center rounded-xl bg-[#3F5D3A] text-[#F4EFDD] shadow-md shrink-0">
+              <div className="hidden sm:flex h-11 w-11 items-center justify-center rounded-xl bg-[#0c4a6e] text-white shadow-md shrink-0">
                 <Library className="h-5 w-5" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#A8752D] font-semibold">New · Reading Room</span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#3F5D3A] text-[#F4EFDD] px-2 py-0.5 text-[11px] font-bold">vetacademia.in/catalog</span>
+                  <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8a6d1b] font-semibold">New · Reading Room</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#0c4a6e] text-white px-2 py-0.5 text-[11px] font-bold">vetacademia.in/catalog</span>
                 </div>
-                <h2 className="mt-1 font-serif text-lg md:text-xl font-bold text-[#21301F]">Browse <span className="text-[#3F5D3A]">The Catalog</span> — drawer by drawer</h2>
-                <p className="mt-1 text-sm leading-relaxed text-[#5B5641] max-w-2xl">
+                <h2 className="mt-1 font-serif text-lg md:text-xl font-bold text-[#0f2942]">Browse <span className="text-[#0c4a6e]">The Catalog</span> — drawer by drawer</h2>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600 max-w-2xl">
                   Subject-wise textbooks with <b>Open Access</b> vs <b>Reference Only</b> stamps and safe <em>Find</em> links (WorldCat / official site). No pirated PDFs — the right route to each book.
                 </p>
               </div>
             </div>
             <Link href="/catalog" className="shrink-0 w-full md:w-auto">
-              <Button className="w-full md:w-auto gap-2 rounded-xl bg-[#3F5D3A] hover:bg-[#2C4229] text-white shadow-md h-11">
+              <Button className="w-full md:w-auto gap-2 rounded-xl bg-[#0c4a6e] hover:bg-[#082f49] text-white shadow-md h-11">
                 Open The Catalog <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
@@ -151,7 +153,7 @@ export default async function BooksPage({
       </div>
 
       <section className="relative overflow-hidden py-8 md:py-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-amber-50/20 to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.02] to-white pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4">
           {/* Level filter - decorative pill bar */}
@@ -176,7 +178,7 @@ export default async function BooksPage({
                     <Button
                       variant={active ? "default" : "outline"}
                       size="sm"
-                      className={`rounded-full transition-all ${active ? "shadow-md bg-gradient-to-r from-amber-600 to-orange-600 border-0" : "border-primary/15 bg-white hover:bg-primary/5"}`}
+                      className={`rounded-full transition-all ${active ? "shadow-md bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] border-0" : "border-primary/15 bg-white hover:bg-primary/5"}`}
                     >
                       {l.label}
                     </Button>
@@ -225,7 +227,7 @@ export default async function BooksPage({
           {sorted.length === 0 ? (
             <Card className="va-card-hover mx-auto max-w-xl rounded-[1.5rem] border-primary/5 bg-muted/30 text-center">
               <CardContent className="p-10">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                   <BookOpen className="h-6 w-6" />
                 </div>
                 <p className="mt-3 font-semibold">Recommendations are being added</p>
@@ -242,7 +244,7 @@ export default async function BooksPage({
                   key={b.id}
                   className="va-card-hover group relative h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-[#d4a843] to-orange-500 opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity" />
                   <div
                     className={`relative h-36 bg-gradient-to-br ${
                       bookGradients[i % bookGradients.length]

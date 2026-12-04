@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { toMediaUrl } from "@/lib/blob";
 import { DIPLOMA_TRACKS } from "@/lib/diplomas";
 import { getPublishedExpertCount, expertCountLabel, EXPERT_COUNT_SOURCE_NOTE } from "@/lib/expert-stats";
+import { decorateLiveClasses } from "@/lib/live-class-status";
+import { EXAM_LABELS, dayParts, formatTime, type HomeEvent } from "@/lib/events";
+import { GALLERY_PHOTO_COUNT } from "@/lib/gallery";
 import HomePageClient from "@/components/home-page-client";
 
 export const metadata = {
@@ -42,7 +45,7 @@ const programmes = [
     icon: "GraduationCap",
     href: "/syllabus/bvsc",
     image: "/images/bvsc.webp",
-    color: "bg-blue-600",
+    color: "bg-[#0c4a6e]",
   },
   {
     name: "M.V.Sc",
@@ -52,7 +55,7 @@ const programmes = [
     icon: "FlaskConical",
     href: "/syllabus/mvsc",
     image: "/images/mvsc.webp",
-    color: "bg-purple-600",
+    color: "bg-[#0e7490]",
   },
   {
     name: "Ph.D",
@@ -62,7 +65,7 @@ const programmes = [
     icon: "Stethoscope",
     href: "/syllabus/phd",
     image: "/images/phd.webp",
-    color: "bg-orange-600",
+    color: "bg-[#b8862b]",
   },
 ];
 
@@ -173,7 +176,7 @@ const getHomePosts = unstable_cache(
       return await prisma.blogPost.findMany({
         where: { isPublished: true },
         orderBy: { publishedAt: "desc" },
-        take: 3,
+        take: 8,
         select: {
           id: true,
           title: true,
@@ -190,6 +193,134 @@ const getHomePosts = unstable_cache(
   },
   ["home-posts"],
   { revalidate: 120 }
+);
+
+const getHomeEvents = unstable_cache(
+  async () => {
+    try {
+      const [classes, posts] = await Promise.all([
+        prisma.liveClass.findMany({
+          where: { status: { in: ["SCHEDULED", "LIVE", "ENDED"] } },
+          orderBy: [{ scheduledAt: "desc" }],
+          take: 30,
+          select: {
+            id: true,
+            title: true,
+            exam: true,
+            scheduledAt: true,
+            duration: true,
+            status: true,
+            youtubeUrl: true,
+          },
+        }),
+        prisma.blogPost.findMany({
+          where: { isPublished: true },
+          orderBy: [{ publishedAt: "desc" }],
+          take: 6,
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            author: true,
+            publishedAt: true,
+          },
+        }),
+      ]);
+
+      // Upcoming sessions first (a session is only "upcoming" if the derived
+      // status says so — stored status goes stale), then announcements top the
+      // list up to four so the section has content even with 0 upcoming.
+      const decorated = decorateLiveClasses(classes);
+      const upcoming = decorated
+        .filter(
+          (c) =>
+            c.effectiveStatus === "SCHEDULED" || c.effectiveStatus === "LIVE"
+        )
+        .sort(
+          (a, b) =>
+            new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
+        )
+        .slice(0, 3);
+
+      const items: HomeEvent[] = upcoming.map((c) => {
+        const { day, mon } = dayParts(c.scheduledAt);
+        return {
+          id: c.id,
+          href: `/examinations/${c.exam}/live/${c.id}`,
+          title: c.title,
+          kind: "class",
+          badge: EXAM_LABELS[c.exam] ?? "General",
+          day,
+          mon,
+          timeLabel: `${formatTime(c.scheduledAt)} · ${c.duration} min`,
+        };
+      });
+
+      for (const p of posts) {
+        if (items.length >= 4) break;
+        const { day, mon } = dayParts(p.publishedAt);
+        items.push({
+          id: p.id,
+          href: `/blog/${p.slug}`,
+          title: p.title,
+          kind: "announcement",
+          badge: "Announcement",
+          day,
+          mon,
+          timeLabel: p.author,
+        });
+      }
+
+      return items;
+    } catch {
+      return [];
+    }
+  },
+  ["home-events"],
+  { revalidate: 120 }
+);
+
+const getHomeVideoCount = unstable_cache(
+  async () => {
+    try {
+      return await prisma.liveClass.count({
+        where: { recordingUrl: { not: null } },
+      });
+    } catch {
+      return 0;
+    }
+  },
+  ["home-video-count"],
+  { revalidate: 3600 }
+);
+
+const getHomeBooks = unstable_cache(
+  async () => {
+    try {
+      const rows = await prisma.book.findMany({
+        where: { isRecommended: true },
+        orderBy: [{ order: "asc" }, { title: "asc" }],
+        take: 4,
+        select: {
+          id: true,
+          title: true,
+          author: true,
+          subject: true,
+          level: true,
+          coverImageUrl: true,
+        },
+      });
+      return rows.map((b) => ({
+        ...b,
+        // Legacy Blob hosts become direct media URLs (Phase 8 fix).
+        coverImageUrl: toMediaUrl(b.coverImageUrl) || null,
+      }));
+    } catch {
+      return [];
+    }
+  },
+  ["home-books"],
+  { revalidate: 3600 }
 );
 
 const getCheapestPlan = unstable_cache(
@@ -243,13 +374,17 @@ const getHomeExperts = unstable_cache(
 );
 
 export default async function HomePage() {
-  const [testimonials, posts, liveStats, cheapest, experts] = await Promise.all([
-    getHomeTestimonials(),
-    getHomePosts(),
-    getHomeStats(),
-    getCheapestPlan(),
-    getHomeExperts(),
-  ]);
+  const [testimonials, posts, liveStats, cheapest, experts, books, events, videoCount] =
+    await Promise.all([
+      getHomeTestimonials(),
+      getHomePosts(),
+      getHomeStats(),
+      getCheapestPlan(),
+      getHomeExperts(),
+      getHomeBooks(),
+      getHomeEvents(),
+      getHomeVideoCount(),
+    ]);
 
   const featured = testimonials.length > 0 ? testimonials : FALLBACK_TESTIMONIALS;
 
@@ -305,6 +440,9 @@ export default async function HomePage() {
       sortedTracks={sortedTracks}
       latestPostDate={latestPostDate}
       posts={clientPosts}
+      books={books}
+      events={events}
+      media={{ photoCount: GALLERY_PHOTO_COUNT, videoCount }}
       EXPERT_COUNT_SOURCE_NOTE={EXPERT_COUNT_SOURCE_NOTE}
     />
   );

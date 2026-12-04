@@ -40,7 +40,7 @@ const categoryMeta: Record<
   ADVISORY: {
     label: "Advisory",
     className:
-      "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
+      "bg-[#d4a843]/20 text-[#8a6d1b] dark:bg-[#d4a843]/20 dark:text-[#e6c76a]",
   },
   ANIMAL_OWNER: {
     label: "Animal Owners",

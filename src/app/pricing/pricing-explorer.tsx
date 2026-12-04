@@ -321,7 +321,7 @@ export default function PricingExplorer({
 
       {/* Step 3 — year / subject / validity */}
       <div className="mt-5 flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
           <Search className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
@@ -486,13 +486,13 @@ export default function PricingExplorer({
                     </span>
                     <span className="text-sm font-normal text-muted-foreground">/ one-time</span>
                   </div>
-                  <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700 border-emerald-200 w-fit">
+                  <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 w-fit">
                     {formatValidity(plan.validityDays)}
                   </Badge>
                   {isEnrolled ? (
                     <Link
                       href={contentLinkForPlan(plan)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 transition-colors shadow-md"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0c4a6e] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#082f49] transition-colors shadow-md"
                     >
                       Go to Content <ArrowRight className="h-4 w-4" />
                     </Link>

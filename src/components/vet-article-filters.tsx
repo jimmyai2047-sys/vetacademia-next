@@ -51,7 +51,7 @@ export default function VetArticleFilters({ posts }: { posts: PublicPost[] }) {
               key={s}
               onClick={() => setSpecies(s)}
               className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                species === s ? "bg-emerald-600 text-white border-emerald-600" : "bg-white hover:bg-muted border-primary/10"
+                species === s ? "bg-[#0c4a6e] text-white border-[#0c4a6e]" : "bg-white hover:bg-muted border-primary/10"
               }`}
             >
               {s}
@@ -76,7 +76,7 @@ export default function VetArticleFilters({ posts }: { posts: PublicPost[] }) {
 
       {/* Results header */}
       <div className="flex items-center gap-3 mb-2">
-        <Badge variant="secondary" className="rounded-full bg-emerald-50 text-emerald-700 border-emerald-200 gap-1.5">
+        <Badge variant="secondary" className="rounded-full bg-[#0c4a6e]/10 text-[#0c4a6e] border-[#0c4a6e]/20 gap-1.5">
           <Sparkles className="h-3.5 w-3.5" /> Curated
         </Badge>
         <span className="text-xs text-muted-foreground">{filtered.length} resources</span>

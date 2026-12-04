@@ -52,10 +52,10 @@ export default async function VetProformas() {
     <div className="grid md:grid-cols-2 gap-4">
       {withUrls.map((p) => (
         <Card key={p.id} className="va-card-hover rounded-[1.5rem] border-primary/10 bg-white overflow-hidden">
-          <div className="h-1 bg-gradient-to-r from-emerald-600 via-primary to-[#d4a843]" />
+          <div className="h-1 bg-gradient-to-r from-[#0c4a6e] via-primary to-[#d4a843]" />
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600"><Award className="h-4 w-4" /></span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0c4a6e]/10 text-[#0c4a6e]"><Award className="h-4 w-4" /></span>
               <CardTitle className="text-base">{p.title}</CardTitle>
               {p.status === "DRAFT" && (
                 <Badge className="rounded-full text-xs border-amber-300 bg-amber-50 text-amber-700" variant="outline">

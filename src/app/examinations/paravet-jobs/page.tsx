@@ -36,8 +36,8 @@ export default function ParavetJobsPage() {
 
       {/* How it works */}
       <div className="mt-6 grid md:grid-cols-2 gap-4">
-        <div className="rounded-[1.5rem] border border-emerald-600/20 bg-gradient-to-br from-emerald-50 via-white to-teal-50/40 p-5">
-          <p className="flex items-center gap-2 text-sm font-extrabold text-emerald-800">
+        <div className="rounded-[1.5rem] border border-primary/20 bg-gradient-to-br from-primary/[0.07] via-white to-[#d4a843]/10 p-5">
+          <p className="flex items-center gap-2 text-sm font-extrabold text-[#0c4a6e]">
             <BookOpen className="h-4 w-4" /> Step 1 — Common core (live now, all states)
           </p>
           <p className="mt-1.5 text-[13px] text-muted-foreground">
@@ -48,7 +48,7 @@ export default function ParavetJobsPage() {
             materials, PYQs & mocks. ~80% of every state paper.
           </p>
         </div>
-        <div className="rounded-[1.5rem] border border-[#d4a843]/30 bg-gradient-to-br from-amber-50 via-white to-primary/[0.04] p-5">
+        <div className="rounded-[1.5rem] border border-[#d4a843]/30 bg-gradient-to-br from-[#d4a843]/10 via-white to-primary/[0.04] p-5">
           <p className="flex items-center gap-2 text-sm font-extrabold text-amber-800">
             <MapPin className="h-4 w-4" /> Step 2 — Your state GK + post pattern
           </p>
@@ -84,15 +84,15 @@ export default function ParavetJobsPage() {
             id={j.slug}
             className="group scroll-mt-24 overflow-hidden rounded-[1.5rem] border-primary/10 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all"
           >
-            <div className="h-1 bg-gradient-to-r from-teal-600 via-[#d4a843] to-emerald-600 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <div className="h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-70 group-hover:opacity-100 transition-opacity" />
             <CardContent className="p-5">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-sm">
                   <Tractor className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge className="rounded-full bg-teal-600 text-white border-0">{j.state}</Badge>
+                    <Badge className="rounded-full bg-[#0c4a6e] text-white border-0">{j.state}</Badge>
                     <Badge variant="outline" className="rounded-full text-[10px]">{j.recruitingBody}</Badge>
                   </div>
                   <h3 className="mt-1.5 text-[15px] font-bold leading-snug group-hover:text-primary transition-colors">
@@ -115,7 +115,7 @@ export default function ParavetJobsPage() {
                   <span>Exam: {j.postShort} • {j.recruitingBody} • {j.gkPaper}</span>
                 </p>
                 {j.note && (
-                  <p className="rounded-lg bg-teal-50/70 border border-teal-100 px-2.5 py-1.5 text-[11px] leading-relaxed text-teal-900">
+                  <p className="rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
                     {j.note}
                   </p>
                 )}
@@ -128,7 +128,7 @@ export default function ParavetJobsPage() {
                   </Button>
                 </Link>
                 <Link href={j.prepHref ?? `/prepare?tab=LSA&state=${j.slug}`}>
-                  <Button size="sm" className="w-full text-[11px] px-1 bg-teal-600 hover:bg-teal-700">
+                  <Button size="sm" className="w-full text-[11px] px-1 bg-[#0c4a6e] hover:bg-[#082f49]">
                     Prepare <ChevronRight className="h-3 w-3 ml-0.5" />
                   </Button>
                 </Link>
@@ -147,14 +147,14 @@ export default function ParavetJobsPage() {
       <div className="va-divider-dots my-8">
         <span />
       </div>
-      <div className="rounded-[1.75rem] border border-primary/10 bg-gradient-to-r from-teal-600/[0.07] via-white to-emerald-600/[0.05] p-6 md:p-8 text-center">
+      <div className="rounded-[1.75rem] border border-primary/10 bg-gradient-to-r from-[#0c4a6e]/[0.07] via-white to-[#d4a843]/10 p-6 md:p-8 text-center">
         <h2 className="text-lg font-extrabold">Not sure which state fits you?</h2>
         <p className="mx-auto mt-1 max-w-xl text-sm text-muted-foreground">
           Start with the common core — it counts for every state — then add your state GK. One enrollment covers the core everywhere.
         </p>
         <div className="mt-4 flex flex-col sm:flex-row justify-center gap-2">
           <Link href="/syllabus/ahdp">
-            <Button className="gap-2 bg-gradient-to-r from-teal-600 to-emerald-700">
+            <Button className="gap-2 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]">
               <BookOpen className="h-4 w-4" /> Start common core <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>

@@ -108,7 +108,7 @@ export default function DiplomasPage() {
 
       {/* Live track */}
       <div className="flex items-center gap-3 mb-4">
-        <div className="h-1 w-8 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600" />
+        <div className="h-1 w-8 rounded-full bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
         <h2 className="text-lg font-extrabold tracking-tight">Live now — full syllabus</h2>
         <span className="text-xs text-muted-foreground border rounded-full px-2.5 py-0.5 bg-white">
           {live.length} track
@@ -121,17 +121,17 @@ export default function DiplomasPage() {
             <Card
               key={d.slug}
               id={`diploma-${d.slug}`}
-              className="scroll-mt-24 overflow-hidden rounded-[1.5rem] border-emerald-600/20 shadow-sm hover:shadow-xl transition-shadow"
+              className="scroll-mt-24 overflow-hidden rounded-[1.5rem] border-primary/15 shadow-sm hover:shadow-xl transition-shadow"
             >
-              <div className="h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-teal-600" />
+              <div className="h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
                     <Icon className="h-6 w-6" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge className="rounded-full bg-emerald-600 text-white border-0">{d.short}</Badge>
+                      <Badge className="rounded-full bg-[#0c4a6e] text-white border-0">{d.short}</Badge>
                       {d.badge && (
                         <Badge variant="secondary" className="rounded-full text-[11px]">
                           {d.badge}
@@ -153,7 +153,7 @@ export default function DiplomasPage() {
                     </p>
                     <Link
                       href={stateJobHref(d.state)}
-                      className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
+                      className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
                     >
                       <Award className="h-3.5 w-3.5" /> Govt. post: {d.jobPost} ({d.recruitingBody}) <ChevronRight className="h-3 w-3" />
                     </Link>
@@ -167,7 +167,7 @@ export default function DiplomasPage() {
                     <ul className="space-y-1">
                       {d.focus.map((f) => (
                         <li key={f} className="flex items-start gap-1.5">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-600" /> {f}
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" /> {f}
                         </li>
                       ))}
                     </ul>
@@ -193,7 +193,7 @@ export default function DiplomasPage() {
                 </div>
                 <div className="mt-4 flex flex-col sm:flex-row gap-2">
                   <Link href={d.syllabusHref} className="flex-1">
-                    <Button className="w-full gap-2 bg-gradient-to-r from-emerald-600 to-teal-700">
+                    <Button className="w-full gap-2 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]">
                       <BookOpen className="h-4 w-4" /> Open {d.short} Syllabus <ArrowRight className="h-4 w-4" />
                     </Button>
                   </Link>
@@ -258,7 +258,7 @@ export default function DiplomasPage() {
                     </p>
                     <Link
                       href={stateJobHref(d.state)}
-                      className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-primary hover:underline"
                     >
                       <Award className="h-3 w-3" /> {d.jobPost} ({d.recruitingBody})
                     </Link>
@@ -278,7 +278,7 @@ export default function DiplomasPage() {
                   <span className="font-semibold text-foreground">Careers:</span> {d.careers.join(" • ")}
                 </p>
                 {d.jobNote && (
-                  <p className="mt-2 rounded-lg bg-emerald-50/70 border border-emerald-100 px-2.5 py-1.5 text-[11px] leading-relaxed text-emerald-900">
+                  <p className="mt-2 rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
                     {d.jobNote}
                   </p>
                 )}

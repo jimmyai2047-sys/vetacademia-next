@@ -30,11 +30,14 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Stethoscope,
 };
 
+// Per-programme image scrim — every tone is a deep blue so the white
+// programme name and subtitle keep their contrast; they differ only in hue
+// depth, not in colour family.
 const colorMap: Record<string, string> = {
-  ahdp: "from-green-900/80 via-green-900/30 to-transparent",
-  bvsc: "from-blue-900/80 via-blue-900/30 to-transparent",
-  mvsc: "from-purple-900/80 via-purple-900/30 to-transparent",
-  phd: "from-orange-900/80 via-orange-900/30 to-transparent",
+  ahdp: "from-[#0c4a6e]/95 via-[#0c4a6e]/40 to-transparent",
+  bvsc: "from-[#075985]/95 via-[#075985]/40 to-transparent",
+  mvsc: "from-[#0369a1]/95 via-[#0369a1]/40 to-transparent",
+  phd: "from-[#0e7490]/95 via-[#0e7490]/40 to-transparent",
 };
 
 const descriptionMap: Record<string, string> = {
@@ -86,22 +89,22 @@ export default async function SyllabusPage() {
       {programmes.length === 0 && <p>No programmes yet</p>}
       {/* Diploma basket hub — AHDP live, 9 tracks share the core */}
       <Link href="/diplomas" className="group mb-6 block">
-        <Card className="overflow-hidden rounded-[1.75rem] border border-emerald-600/20 bg-gradient-to-r from-emerald-50 via-white to-teal-50/40 p-0 shadow-sm hover:shadow-xl hover:border-emerald-600/40 transition-all">
+        <Card className="overflow-hidden rounded-[1.75rem] border border-primary/20 bg-gradient-to-r from-primary/[0.07] via-white to-[#d4a843]/10 p-0 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 md:p-6">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-md">
               <BookOpen className="h-6 w-6" />
             </span>
             <span className="flex-1">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="text-base font-extrabold group-hover:text-emerald-700">Diploma in Veterinary & Animal Husbandry</span>
-                <Badge className="rounded-full bg-emerald-600 text-white border-0 text-[10px]">10 tracks</Badge>
+                <span className="text-base font-extrabold group-hover:text-[#0c4a6e]">Diploma in Veterinary & Animal Husbandry</span>
+                <Badge className="rounded-full bg-[#0c4a6e] text-white border-0 text-[10px]">10 tracks</Badge>
                 <Badge variant="secondary" className="rounded-full text-[10px]">AHDP + DVP (UP) live</Badge>
               </span>
               <span className="mt-1 block text-sm text-muted-foreground">
                 AHDP (RJ) • VLDD (HR) • DAH (MP) • DAH (GJ) • DVP (UP) • DVSAHT (PB) • DVPLE (UK) • VFA (BR) + more — one common core, 10 state posts. Open the hub for authority, post & track details.
               </span>
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md group-hover:bg-emerald-700">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0c4a6e] to-[#0284c7] px-4 py-2.5 text-sm font-bold text-white shadow-md group-hover:from-[#082f49] group-hover:to-[#0c4a6e] transition-all">
               Open hub <ArrowRight className="h-4 w-4" />
             </span>
           </div>

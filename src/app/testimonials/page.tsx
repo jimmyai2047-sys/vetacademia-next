@@ -26,13 +26,13 @@ function getInitials(name: string) {
 
 const avatarColors = [
   "bg-primary",
-  "bg-blue-600",
-  "bg-purple-600",
-  "bg-orange-600",
-  "bg-green-600",
-  "bg-rose-600",
-  "bg-teal-600",
-  "bg-indigo-600",
+  "bg-[#0c4a6e]",
+  "bg-[#0369a1]",
+  "bg-[#0e7490]",
+  "bg-[#0284c7]",
+  "bg-[#075985]",
+  "bg-[#d4a843]",
+  "bg-[#b8862b]",
 ];
 
 export default async function TestimonialsPage() {
@@ -86,7 +86,7 @@ export default async function TestimonialsPage() {
             </CardContent>
           </Card>
           <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-emerald-500 to-primary opacity-60" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
             <CardContent className="p-5">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Users className="h-5 w-5" /></div>
               <div className="mt-2 text-2xl font-extrabold">10K+</div>
@@ -102,7 +102,7 @@ export default async function TestimonialsPage() {
             </CardContent>
           </Card>
           <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-blue-500 opacity-60" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#0284c7] to-[#0c4a6e] opacity-60" />
             <CardContent className="p-5">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600"><GraduationCap className="h-5 w-5" /></div>
               <div className="mt-2 text-2xl font-extrabold">{count}</div>

@@ -3,7 +3,9 @@ import { Inter, Noto_Sans } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from "@/components/providers";
+import SiteLanguageProvider from "@/components/site-language-context";
 import Navbar from "@/components/layout/navbar";
+import UtilityBar from "@/components/layout/utility-bar";
 import FooterSwitch from "@/components/layout/footer-switch";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
 import PwaRegister from "@/components/pwa-register";
@@ -105,7 +107,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#005f48",
+  // Browser/PWA chrome tint — must match the deep-blue menu strip, not the
+  // retired green.
+  themeColor: "#0c4a6e",
 };
 
 const ORGANIZATION_ID = "https://www.vetacademia.in/#organization";
@@ -159,17 +163,20 @@ export default function RootLayout({
         />
         <TooltipProvider>
           <Providers>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-primary focus:outline-none"
-            >
-              Skip to content
-            </a>
-            <Navbar />
-            <main id="main-content" className="flex-1">{children}</main>
-            <FooterSwitch />
-            <FloatingWhatsApp />
-            <PwaRegister />
+            <SiteLanguageProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-primary focus:outline-none"
+              >
+                Skip to content
+              </a>
+              <UtilityBar />
+              <Navbar />
+              <main id="main-content" className="flex-1">{children}</main>
+              <FooterSwitch />
+              <FloatingWhatsApp />
+              <PwaRegister />
+            </SiteLanguageProvider>
           </Providers>
         </TooltipProvider>
       </body>

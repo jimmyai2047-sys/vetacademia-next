@@ -5,7 +5,7 @@ import { MessageCircle, ShieldCheck, Award, HelpCircle } from "lucide-react";
 
 const DEFAULTS = [
   { label: "Questions", value: "0", icon: HelpCircle, color: "text-blue-600", bg: "bg-blue-50" },
-  { label: "Expert Replies", value: "0", icon: ShieldCheck, color: "text-emerald-600", bg: "bg-emerald-50" },
+  { label: "Expert Replies", value: "0", icon: ShieldCheck, color: "text-[#0c4a6e]", bg: "bg-[#0c4a6e]/10" },
   { label: "Solved", value: "0%", icon: Award, color: "text-amber-600", bg: "bg-amber-50" },
 ];
 
@@ -27,11 +27,11 @@ export default function CommunityQaBadges({
     },
   ];
   return (
-    <div className="rounded-[1.25rem] border border-purple-100 bg-gradient-to-r from-purple-50 to-indigo-50 p-4">
+    <div className="rounded-[1.25rem] border border-[#0c4a6e]/15 bg-gradient-to-r from-[#0c4a6e]/[0.06] via-white to-[#0284c7]/[0.04] p-4">
       <div className="flex items-center gap-2 mb-3">
-        <MessageCircle className="h-4 w-4 text-purple-600" />
+        <MessageCircle className="h-4 w-4 text-[#0c4a6e]" />
         <span className="text-sm font-bold">Community Q&A</span>
-        <Badge className="ml-auto rounded-full bg-purple-600 text-white text-xs">Live</Badge>
+        <Badge className="ml-auto rounded-full bg-[#0c4a6e] text-white text-xs">Live</Badge>
       </div>
       <div className="grid grid-cols-3 gap-3">
         {stats.map((s) => (

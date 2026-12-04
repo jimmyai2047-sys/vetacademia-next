@@ -271,24 +271,24 @@ export default function ExamPrepTabs({
       {cat.key === "LSA" && cat.lsaSubjects && (
         <>
           {stateJob ? (
-            <div className="mb-5 rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50 via-white to-emerald-50/40 p-4">
-              <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-teal-900">
+            <div className="mb-5 rounded-2xl border border-[#0c4a6e]/20 bg-gradient-to-r from-[#0c4a6e]/[0.07] via-white to-[#0284c7]/[0.05] p-4">
+              <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#082f49]">
                 <MapPin className="h-4 w-4" /> Preparing for {stateJob.state}: {stateJob.post}
-                <Badge className="rounded-full bg-teal-600 text-white border-0 text-[10px]">{stateJob.recruitingBody}</Badge>
+                <Badge className="rounded-full bg-[#0c4a6e] text-white border-0 text-[10px]">{stateJob.recruitingBody}</Badge>
                 <Badge variant="outline" className="rounded-full text-[10px]">{stateJob.gkPaper}</Badge>
               </p>
               <p className="mt-1.5 text-xs text-muted-foreground">
                 Below is the shared core ({stateJob.diplomaShort} syllabus — counts for ~80%). {stateJob.gkPaper} +{" "}
                 {stateJob.postShort} pattern unlock per state.{" "}
-                <Link href={`/examinations/paravet-jobs#${stateJob.slug}`} className="font-bold text-teal-700 hover:underline">
+                <Link href={`/examinations/paravet-jobs#${stateJob.slug}`} className="font-bold text-[#0c4a6e] hover:underline">
                   {stateJob.state} job details →
                 </Link>{" "}
-                <Link href={`/diplomas#diploma-${stateJob.diplomaSlug}`} className="font-bold text-teal-700 hover:underline">
+                <Link href={`/diplomas#diploma-${stateJob.diplomaSlug}`} className="font-bold text-[#0c4a6e] hover:underline">
                   {stateJob.diplomaShort} course →
                 </Link>
               </p>
               {stateJob.note && (
-                <p className="mt-2 rounded-lg bg-teal-50/70 border border-teal-100 px-2.5 py-1.5 text-[11px] leading-relaxed text-teal-900">
+                <p className="mt-2 rounded-lg bg-[#0c4a6e]/[0.05] border border-[#0c4a6e]/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
                   {stateJob.note}
                 </p>
               )}
@@ -381,18 +381,18 @@ export default function ExamPrepTabs({
 
       {cat.key === "UP_PHARMACIST" && cat.dvpSubjects && (
         <>
-          <div className="mb-5 rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-50 via-white to-purple-50/40 p-4">
-            <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-violet-900">
+          <div className="mb-5 rounded-2xl border border-[#d4a843]/40 bg-gradient-to-r from-[#d4a843]/10 via-white to-[#d4a843]/[0.06] p-4">
+            <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#8a6d1b]">
               <MapPin className="h-4 w-4" /> Preparing for Uttar Pradesh: Veterinary Pharmacist
-              <Badge className="rounded-full bg-violet-600 text-white border-0 text-[10px]">UPSSSC</Badge>
+              <Badge className="rounded-full bg-[#b8862b] text-white border-0 text-[10px]">UPSSSC</Badge>
               <Badge variant="outline" className="rounded-full text-[10px]">UP GK</Badge>
             </p>
             <p className="mt-1.5 text-xs text-muted-foreground">
               Below are the 24 DVP (DUVASU Mathura) subjects with theory + practical topics.{" "}
-              <Link href="/examinations/up-pharmacist" className="font-bold text-violet-700 hover:underline">
+              <Link href="/examinations/up-pharmacist" className="font-bold text-[#8a6d1b] hover:underline">
                 UP Pharmacist plate →
               </Link>{" "}
-              <Link href="/syllabus/dvp" className="font-bold text-violet-700 hover:underline">
+              <Link href="/syllabus/dvp" className="font-bold text-[#8a6d1b] hover:underline">
                 Full DVP syllabus →
               </Link>
             </p>
@@ -416,7 +416,7 @@ export default function ExamPrepTabs({
                   >
                     <CardHeader className="pb-2">
                       <CardTitle className="text-base flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-violet-600" />
+                        <BookOpen className="h-4 w-4 text-primary" />
                         {s.name}
                       </CardTitle>
                       {s.code && <p className="text-xs text-muted-foreground">{s.code}</p>}
@@ -426,7 +426,7 @@ export default function ExamPrepTabs({
                         <Badge variant="secondary" className="text-xs">{s.chapterCount} curriculum chapters</Badge>
                         <Badge variant="outline" className="text-xs">{mats.length} exam resources</Badge>
                       </div>
-                      <span className="text-xs text-violet-700 font-medium shrink-0">
+                      <span className="text-xs text-primary font-medium shrink-0">
                         {mats.length === 0 ? "No exam resources yet" : "Click to view →"}
                       </span>
                     </CardContent>
@@ -442,7 +442,7 @@ export default function ExamPrepTabs({
                     ) : (
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5 text-violet-600" /> Exam resources ({mats.length})</span>
+                          <span className="text-xs font-semibold flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5 text-primary" /> Exam resources ({mats.length})</span>
                         </div>
                         <div className="grid gap-3">
                           {mats
@@ -450,7 +450,7 @@ export default function ExamPrepTabs({
                             .sort((a, b) => (a.topic || a.title).localeCompare(b.topic || b.title))
                             .map((m, idx) => (
                               <div key={m.id} className="flex items-center gap-3 rounded-xl border bg-white p-3 hover:shadow-sm transition-shadow">
-                                <span className="w-7 h-7 rounded-lg bg-violet-100 flex items-center justify-center text-xs font-bold text-violet-700 shrink-0">{String(idx + 1).padStart(2, "0")}</span>
+                                <span className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-xs font-bold text-primary shrink-0">{String(idx + 1).padStart(2, "0")}</span>
                                 <div className="min-w-0 flex-1">
                                   <p className="text-sm font-medium truncate">{m.topic || m.title}</p>
                                   <p className="text-xs text-muted-foreground truncate">{m.title}</p>

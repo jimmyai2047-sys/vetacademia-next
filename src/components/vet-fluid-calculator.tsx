@@ -159,7 +159,7 @@ export default function VetFluidCalculator() {
 
   return (
     <Card className="rounded-[1.25rem] border-sky-200 shadow-sm overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-sky-600 to-cyan-500" />
+      <div className="h-1 bg-gradient-to-r from-sky-600 to-[#0ea5e9]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-600">
@@ -280,11 +280,11 @@ export default function VetFluidCalculator() {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
-                <div className="text-[11px] font-semibold text-emerald-800">
+              <div className="rounded-xl bg-[#0c4a6e]/[0.06] border border-[#0c4a6e]/20 p-2.5">
+                <div className="text-[11px] font-semibold text-[#0c4a6e]">
                   First {windowHours} h — correction
                 </div>
-                <div className="text-lg font-extrabold text-emerald-900">
+                <div className="text-lg font-extrabold text-[#082f49]">
                   {nf.format(Math.round(result.duringCorrection))}
                   <span className="ml-1 text-xs font-normal">mL/h</span>
                 </div>

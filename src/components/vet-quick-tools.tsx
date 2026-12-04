@@ -74,22 +74,22 @@ const emergencyProtocols = [
   {
     title: "Bloat (Tympanism)",
     icon: Wind,
-    color: "from-amber-500 to-orange-600",
-    bg: "bg-amber-50",
+    color: "from-[#d4a843] to-[#b8862b]",
+    bg: "bg-[#d4a843]/15",
     steps: ["Left flank distended, dyspnea", "Pass stomach tube, Trocar if severe", "Simethicone 50-100mL oral"],
   },
   {
     title: "Dystocia",
     icon: HeartPulse,
-    color: "from-rose-500 to-pink-600",
-    bg: "bg-rose-50",
+    color: "from-[#0284c7] to-[#0ea5e9]",
+    bg: "bg-[#0284c7]/10",
     steps: ["Assess presentation, vaginal exam", "Lubricate, correct malposition", "Oxytocin 10 IU IM if atony"],
   },
   {
     title: "Anaphylaxis",
     icon: AlertTriangle,
-    color: "from-red-500 to-red-700",
-    bg: "bg-red-50",
+    color: "from-[#0c4a6e] to-[#0369a1]",
+    bg: "bg-[#0c4a6e]/10",
     steps: ["Dyspnea, edema, collapse", "Epinephrine 0.02 mg/kg IM", "Dexamethasone 0.1 mg/kg IV"],
   },
 ];
@@ -117,10 +117,10 @@ export default function VetQuickTools() {
       <div className="grid lg:grid-cols-5 gap-4">
         {/* Calculator */}
         <Card className="lg:col-span-2 rounded-[1.25rem] border-primary/10 shadow-sm overflow-hidden">
-          <div className="h-1 bg-gradient-to-r from-emerald-600 to-teal-500" />
+          <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-base">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
                 <Calculator className="h-4 w-4" />
               </span>
               Dose Calculator
@@ -163,8 +163,8 @@ export default function VetQuickTools() {
                     onClick={() => setWeight(String(w))}
                     className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
                       weight === String(w)
-                        ? "border-emerald-600 bg-emerald-600 text-white"
-                        : "border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50"
+                        ? "border-[#0c4a6e] bg-[#0c4a6e] text-white"
+                        : "border-[#0c4a6e]/25 bg-white text-[#0c4a6e] hover:bg-[#0c4a6e]/5"
                     }`}
                   >
                     {w} kg
@@ -207,23 +207,23 @@ export default function VetQuickTools() {
             </div>
             <div
               className={`rounded-xl border p-3 flex items-center justify-between ${
-                canCalculate ? "bg-emerald-50 border-emerald-200" : "bg-muted/40 border-border"
+                canCalculate ? "bg-[#0c4a6e]/[0.05] border-[#0c4a6e]/20" : "bg-muted/40 border-border"
               }`}
             >
               <div className="min-w-0">
-                <div className="text-xs text-emerald-700 font-medium">Total dose</div>
-                <div className="text-lg font-extrabold text-emerald-900">
+                <div className="text-xs text-[#0c4a6e] font-medium">Total dose</div>
+                <div className="text-lg font-extrabold text-[#082f49]">
                   {canCalculate ? `${totalMg.toFixed(1)} mg` : "—"}
                   {totalMl != null && (
-                    <span className="text-sm font-normal text-emerald-700"> / {totalMl.toFixed(2)} mL</span>
+                    <span className="text-sm font-normal text-[#0c4a6e]"> / {totalMl.toFixed(2)} mL</span>
                   )}
                 </div>
-                <div className="text-xs text-emerald-600">
+                <div className="text-xs text-[#0c4a6e]/80">
                   {selectedDrug.name} • {selectedDrug.dose} {selectedDrug.unit} • {concVal || "—"} mg/mL •{" "}
                   {wt || "—"} kg • {selectedSpecies.label}
                 </div>
               </div>
-              <Syringe className="h-8 w-8 text-emerald-300 shrink-0" />
+              <Syringe className="h-8 w-8 text-[#0c4a6e]/25 shrink-0" />
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
               <p className="flex items-center gap-1.5 font-bold">

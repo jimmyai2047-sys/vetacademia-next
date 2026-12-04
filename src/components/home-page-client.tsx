@@ -23,6 +23,8 @@ const HomeLinksTicker = dynamicImport(() => import("@/components/home-links-tick
 });
 import { Badge } from "@/components/ui/badge";
 import { DIPLOMA_UMBRELLA } from "@/lib/diplomas";
+import type { HomeEvent } from "@/lib/events";
+import { GALLERY_FEATURED } from "@/lib/gallery";
 import ProgrammeChooser from "@/components/programme-chooser";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -34,11 +36,13 @@ import {
   Brain,
   Users,
   FileText,
+  FileCheck,
+  HeartPulse,
+  Tractor,
   ArrowRight,
   ArrowUpRight,
   CheckCircle,
   ExternalLink,
-  Newspaper,
   Sparkles,
   Play,
   Pill,
@@ -110,6 +114,16 @@ export interface HomePageClientProps {
     publishedAt: string;
     coverImageUrl: string | null;
   }[];
+  books: {
+    id: string;
+    title: string;
+    author: string | null;
+    subject: string;
+    level: string;
+    coverImageUrl: string | null;
+  }[];
+  events: HomeEvent[];
+  media: { photoCount: number; videoCount: number };
   EXPERT_COUNT_SOURCE_NOTE: string;
 }
 
@@ -127,24 +141,18 @@ const ICONS: Record<string, LucideIcon> = {
 
 
 
+// Testimonial avatar tints — eight distinguishable steps inside the
+// sky-blue → steel → gold family so the wall of quotes still reads as one
+// brand rather than a rainbow.
 const avatarColors = [
   "bg-primary",
-  "bg-blue-600",
-  "bg-purple-600",
-  "bg-orange-600",
-  "bg-green-600",
-  "bg-rose-600",
-  "bg-teal-600",
-  "bg-indigo-600",
-];
-
-const blogGradients = [
-  "from-primary to-primary/70",
-  "from-blue-600 to-blue-400",
-  "from-purple-600 to-purple-400",
-  "from-orange-600 to-orange-400",
-  "from-teal-600 to-teal-400",
-  "from-rose-600 to-rose-400",
+  "bg-[#0c4a6e]",
+  "bg-[#0369a1]",
+  "bg-[#0e7490]",
+  "bg-[#0284c7]",
+  "bg-[#075985]",
+  "bg-[#d4a843]",
+  "bg-[#b8862b]",
 ];
 
 // National and international bodies first — state bodies follow. The ticker
@@ -229,10 +237,51 @@ const importantLinks = [
   },
 ];
 
+// ICAR-style quick-link tiles: deep-blue cards, gold icon squares and a
+// folded corner — every audience and tool one tap from the top of the page.
+const quickTiles = [
+  { title: "Student Corner", desc: "Diploma • B.V.Sc • M.V.Sc • Ph.D", href: "/syllabus", icon: GraduationCap },
+  { title: "Examinations", desc: "410+ PYQs • every state & national track", href: "/examinations", icon: FileCheck },
+  { title: "Preparation Hub", desc: "Track-wise practice & notes", href: "/prepare", icon: Brain },
+  { title: "Vet Corner", desc: "Clinical tools & references", href: "/vets", icon: HeartPulse },
+  { title: "Animal Owner Corner", desc: "Care guides • EN / हिंदी", href: "/farmers", icon: Tractor },
+  { title: "Drug & Dose Guide", desc: "170+ drugs • doses & withdrawal", href: "/drug-guide", icon: Pill },
+  { title: "Expert Consult", desc: "1:1 with verified vets", href: "/experts", icon: Users },
+  { title: "Free Demo", desc: "Try a class before you enroll", href: "/demo", icon: Play },
+  { title: "Project Reports", desc: "Bank-ready reports", href: "/farmers/project-report", icon: FileText },
+];
+
+// Breakthroughs — ICAR-style flagship achievements, image card + Read More.
+const breakthroughs = [
+  {
+    tag: "Diploma Basket",
+    title: "One Common Core, Ten State Diplomas",
+    excerpt:
+      "AHDP and DVP live today — a single diploma core mapped to 10 state boards and their paravet posts (LSA • VLDA • AVFO • Pharmacist • VFA).",
+    href: "/diplomas",
+    image: "/images/ahdp.webp",
+  },
+  {
+    tag: "Assessment",
+    title: "500+ Mock Tests with Rank Analytics",
+    excerpt:
+      "Timed mocks, adaptive retests and chapter-wise weak-spot analytics — the same engine for every state and national exam.",
+    href: "/mock-tests",
+    image: "/images/features-mocktest.webp",
+  },
+  {
+    tag: "Question Bank",
+    title: "410+ PYQs, Mapped Syllabus-Wise",
+    excerpt:
+      "Previous-year papers from state PSCs and national entrances, organised track by track with solutions.",
+    href: "/papers",
+    image: "/images/features-study.webp",
+  },
+];
+
 
 export default function HomePageClient({
   programmes,
-  features,
   liveStats,
   cheapest,
   experts,
@@ -240,13 +289,23 @@ export default function HomePageClient({
   sortedTracks,
   latestPostDate,
   posts,
+  books,
+  events,
+  media,
   EXPERT_COUNT_SOURCE_NOTE,
 }: HomePageClientProps) {
   const [trialOpen, setTrialOpen] = useState(false);
 
-  // Serialised icon names → components for the programme / feature card grids.
+  // Serialised icon names → components for the programme card grid.
   const programmeCards = programmes.map((p) => ({ ...p, icon: ICONS[p.icon] ?? BookOpen }));
-  const featureCards = features.map((f) => ({ ...f, icon: ICONS[f.icon] ?? BookOpen }));
+
+  // New Flash ticker: platform announcements first, then the latest posts.
+  const flashItems = [
+    { label: "AHDP & DVP diploma syllabus live — 100+ subjects, chapter-wise", href: "/syllabus/ahdp" },
+    { label: "410+ previous-year papers mapped across state & national exams", href: "/papers" },
+    { label: "New: Vet Drug Guide — 170+ doses, withdrawal & interactions", href: "/drug-guide" },
+    ...posts.slice(0, 4).map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),
+  ];
 
   return (
     <div className="flex flex-col">
@@ -365,8 +424,8 @@ export default function HomePageClient({
 
               {/* Floating card - top - mobile safe */}
               <div className="absolute left-2 top-3 sm:-left-2 sm:top-4 flex items-center gap-2.5 rounded-xl sm:rounded-2xl border bg-white p-2.5 sm:p-3 shadow-xl md:-left-4 md:top-6 max-w-[165px] sm:max-w-none">
-                <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-green-100 shrink-0">
-                  <Users className="h-4 w-4 sm:h-5 sm:w-5 text-green-600" />
+                <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-primary/10 shrink-0">
+                  <Users className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                 </div>
                 <div className="pr-1 min-w-0">
                   <p className="text-xs sm:text-sm font-bold leading-none">Live Classes</p>
@@ -398,37 +457,176 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* Audience entry points — visitors see at a glance which section is theirs */}
-      <section className="relative py-6" aria-label="Choose your path">
+      {/* Quick links — ICAR-style tile grid: every audience and tool one tap away */}
+      <section className="relative py-6 md:py-8" aria-label="Quick links">
         <div className="container mx-auto px-4">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-            I am a…
-          </p>
-          <div className="mx-auto mt-3 grid max-w-4xl gap-3 sm:grid-cols-3">
-            <ProgrammeChooser className="group block rounded-2xl border border-primary/15 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-primary/30 cursor-pointer text-left">
-              <span className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white"><GraduationCap className="h-5 w-5" aria-hidden="true" /></span>
-                <span>
-                  <span className="block font-bold text-[15px] group-hover:text-primary">Student <ArrowRight className="inline h-3.5 w-3.5" aria-hidden="true" /></span>
-                  <span className="block text-xs text-muted-foreground">Diploma • B.V.Sc • M.V.Sc • Exams</span>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 md:gap-4">
+            {quickTiles.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                className="group relative overflow-hidden rounded-xl bg-[#0c4a6e] p-3.5 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#0e5a86] hover:shadow-lg md:p-5"
+              >
+                {/* folded corner */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 rotate-45 bg-white/15 transition-colors group-hover:bg-white/25"
+                />
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d4a843] text-[#0c4a6e] shadow-md transition-transform group-hover:scale-105 md:h-12 md:w-12">
+                  <t.icon className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
                 </span>
-              </span>
-            </ProgrammeChooser>
-            <Link href="/vets" className="group flex items-center gap-3 rounded-2xl border border-red-200/60 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-red-300">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white"><Stethoscope className="h-5 w-5" aria-hidden="true" /></span>
-              <span>
-                <span className="block font-bold text-[15px] group-hover:text-red-700">Vet <ArrowRight className="inline h-3.5 w-3.5" aria-hidden="true" /></span>
-                <span className="block text-xs text-muted-foreground">Drug guide • Cases • Consults</span>
-              </span>
-            </Link>
-            <Link href="/farmers" className="group flex items-center gap-3 rounded-2xl border border-emerald-600/20 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-emerald-600/40">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white"><Users className="h-5 w-5" aria-hidden="true" /></span>
-              <span>
-                <span className="block font-bold text-[15px] group-hover:text-emerald-700">Farmer <ArrowRight className="inline h-3.5 w-3.5" aria-hidden="true" /></span>
-                <span className="block text-xs text-muted-foreground">Care guides • EN / हिंदी • Reports</span>
-              </span>
+                <span className="mt-3 block text-[13px] font-bold leading-tight md:text-[15px]">
+                  {t.title}
+                </span>
+                <span className="mt-1 block text-[11px] font-semibold leading-snug text-[#d4a843] md:text-xs">
+                  {t.desc}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* New Flash — ICAR-style notification ticker */}
+      <section aria-label="New flash" className="border-y border-primary/10 bg-white">
+        <div className="container mx-auto flex items-center gap-3 px-4 py-2.5">
+          <span className="shrink-0 rounded bg-[#d4a843] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#0c4a6e] shadow-sm">
+            New Flash
+          </span>
+          <div className="relative min-w-0 flex-1 overflow-hidden va-marquee-mask">
+            <div className="va-marquee flex w-max items-center gap-8">
+              {[...flashItems, ...flashItems].map((f, i) => (
+                <Link
+                  key={`${f.href}-${i}`}
+                  href={f.href}
+                  className="flex shrink-0 items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4a843]" aria-hidden="true" />
+                  <span className="whitespace-nowrap font-medium">{f.label}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link
+            href="/blog"
+            className="hidden shrink-0 items-center gap-1 text-xs font-bold text-primary hover:underline sm:flex"
+          >
+            All updates <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Mission quote — ICAR-style statement band */}
+      <section className="relative overflow-hidden bg-[#0c4a6e] text-white" aria-label="Mission">
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: "20px 20px" }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-[#d4a843]/15 blur-3xl" aria-hidden="true" />
+        <div className="container relative mx-auto px-4 py-8 md:py-10">
+          <div className="mx-auto flex max-w-4xl items-start gap-4 md:gap-6">
+            <span className="select-none font-serif text-6xl leading-none text-[#d4a843] md:text-7xl" aria-hidden="true">
+              &ldquo;
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-semibold leading-snug md:text-2xl">
+                Structured, syllabus-mapped preparation for every veterinary student in India —
+                one common core, every state&apos;s exam.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-white/70">
+                <span className="h-px w-10 bg-[#d4a843]" aria-hidden="true" />
+                <span className="font-bold text-[#d4a843]">VetAcademia Mission</span>
+                <span>Founded 2018 • Serving students since 2020</span>
+              </div>
+              <p className="mt-2 text-xs text-white/50">
+                Led by Dr. Ashok Baindha — B.V.Sc &amp; A.H., M.V.Sc (NDRI), Ph.D (RAJUVAS)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* News & Highlights — ICAR-style dated news list */}
+      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="News and highlights">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white" />
+        <div className="container relative mx-auto px-4">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                News &amp; <span className="text-primary">Highlights</span>
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Exam updates, admission notices and platform releases
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+            >
+              View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+
+          {posts.length === 0 ? (
+            <ul className="mt-2 divide-y divide-border">
+              {[
+                { title: "LSA 2026: state syllabus, pattern & 90-day plan", href: "/examinations/psc#livestock-assistant" },
+                { title: "AHDP mock tests: how rank analytics finds weak chapters", href: "/syllabus/ahdp" },
+                { title: "ICAR AIEEA PG (JRF): eligibility, pattern & PYQs", href: "/examinations/icar-jrf" },
+              ].map((f) => (
+                <li key={f.title}>
+                  <Link
+                    href={f.href}
+                    className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-primary/[0.03] md:gap-5"
+                  >
+                    <span className="w-[92px] shrink-0 rounded bg-primary/10 px-2 py-1 text-center text-[11px] font-bold text-primary">
+                      Exam update
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm font-semibold leading-snug transition-colors group-hover:text-primary md:text-[15px]">
+                      {f.title}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="mt-2 divide-y divide-border">
+              {posts.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    href={`/blog/${p.slug}`}
+                    className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-3.5 transition-colors hover:bg-primary/[0.03] md:gap-5"
+                  >
+                    <time
+                      dateTime={p.publishedAt}
+                      className="w-[92px] shrink-0 rounded bg-primary/10 px-2 py-1 text-center text-[11px] font-bold text-primary"
+                    >
+                      {new Date(p.publishedAt).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </time>
+                    <span className="min-w-0 flex-1 text-sm font-semibold leading-snug transition-colors group-hover:text-primary md:text-[15px]">
+                      {p.title}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {latestPostDate && (
+            <p className="mt-5 text-center text-xs text-muted-foreground">
+              Last updated {latestPostDate.toLocaleDateString("en-IN", { dateStyle: "long" })} •{" "}
+              <Link href="/blog" className="font-semibold text-primary hover:underline">
+                all updates
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 
@@ -470,34 +668,7 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* Quick Access — Demo, Project Reports, Drug Guide */}
-      <section className="relative py-2">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-3 md:grid-cols-3">
-            <Link href="/demo" className="group rounded-2xl border border-primary/10 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-primary/25 flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#2a8a5b] text-white"><Play className="h-5 w-5" /></span>
-              <span>
-                <span className="block font-bold text-[15px]">Free Demo <ArrowRight className="inline h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-                <span className="block text-xs text-muted-foreground">Try a class free before you enroll</span>
-              </span>
-            </Link>
-            <Link href="/farmers/project-report" className="group rounded-2xl border border-[#d4a843]/25 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-[#d4a843]/50 flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#d4a843] to-[#9a7a2e] text-white"><FileText className="h-5 w-5" /></span>
-              <span>
-                <span className="block font-bold text-[15px]">Project Reports <ArrowRight className="inline h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-                <span className="block text-xs text-muted-foreground">Bank-ready reports — Goat to Processing</span>
-              </span>
-            </Link>
-            <Link href="/drug-guide" className="group rounded-2xl border border-emerald-600/20 bg-white p-4 shadow-sm transition hover:shadow-md hover:border-emerald-600/40 flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white"><Pill className="h-5 w-5" /></span>
-              <span>
-                <span className="block font-bold text-[15px]">Vet Drug Guide <Badge className="ml-1 bg-emerald-600 text-[10px] px-1.5 py-0">New</Badge> <ArrowRight className="inline h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-                <span className="block text-xs text-muted-foreground">170+ drugs • dose, withdrawal, interactions</span>
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Quick Access moved into the ICAR-style tile grid above */}
 
       {/* Programmes - Highly Decorative */}
       <section className="relative py-8 md:py-12 overflow-hidden">
@@ -571,8 +742,8 @@ export default function HomePageClient({
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {DIPLOMA_UMBRELLA.description} Start with a live syllabus today —{" "}
-                    <span className="font-semibold text-emerald-700">AHDP</span> or{" "}
-                    <span className="font-semibold text-emerald-700">DVP</span> tracks, with more state boards on the way.
+                    <span className="font-semibold text-[#0c4a6e]">AHDP</span> or{" "}
+                    <span className="font-semibold text-[#0c4a6e]">DVP</span> tracks, with more state boards on the way.
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[#0284c7] px-5 py-3 text-sm font-bold text-white shadow-md">
@@ -683,53 +854,52 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* Features */}
-      <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-muted/40 via-muted/20 to-background">
+      {/* Breakthroughs — ICAR-style flagship achievements */}
+      <section
+        aria-label="Breakthroughs"
+        className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-muted/40 via-muted/20 to-background"
+      >
         <div className="absolute inset-0 va-pattern-grid opacity-[0.03]" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-24 w-24 rounded-full bg-primary/5 blur-2xl" />
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <Badge className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/20 gap-1.5">
-              <Sparkles className="h-3.5 w-3.5" /> Platform Features
+              <Sparkles className="h-3.5 w-3.5" /> Breakthroughs
             </Badge>
             <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight">
-              Everything You <span className="va-gradient-text">Need</span>
+              Milestones <span className="va-gradient-text">We&apos;ve Built</span>
             </h2>
             <div className="va-divider-dots my-4 mx-auto max-w-[120px]"><span /></div>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Structured, exam-focused tools built around the prescribed syllabus</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              The platform capabilities that changed how veterinary students prepare
+            </p>
           </div>
-          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featureCards.map((feature, idx) => (
-              <Link key={feature.title} href={feature.href} className="group">
-                <Card className="va-card-hover relative h-full overflow-hidden rounded-[1.5rem] border-0 bg-white p-0 shadow-sm hover:shadow-xl">
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="relative h-44 overflow-hidden">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {breakthroughs.map((b) => (
+              <Link key={b.title} href={b.href} className="group">
+                <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl">
+                  <div className="relative h-48 overflow-hidden">
                     <Image
-                      src={feature.image}
-                      alt={feature.title}
+                      src={b.image}
+                      alt={b.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                      className="object-cover group-hover:scale-[1.07] transition-transform duration-700"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      loading="lazy"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors" />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow-lg group-hover:bg-white group-hover:text-primary transition-all duration-300">
-                        <feature.icon className="h-7 w-7 text-white group-hover:text-primary transition-colors" />
-                      </div>
-                      <div className="mt-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-xs font-semibold tracking-wide text-white">
-                        {idx === 0 ? '500+ Tests' : idx === 1 ? '10K+ Notes' : idx === 2 ? `${liveStats.experts} Experts` : 'Full Syllabus'}
-                      </div>
-                    </div>
-                  </div>
-                  <CardContent className="p-6 text-center">
-                    <h3 className="font-bold text-[17px] group-hover:text-primary transition-colors">
-                      {feature.title}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-primary shadow-md">
+                      {b.tag}
+                    </span>
+                    <h3 className="absolute bottom-3 left-4 right-4 text-[17px] font-bold leading-tight text-white">
+                      {b.title}
                     </h3>
-                    <div className="mx-auto mt-2 h-0.5 w-8 rounded-full bg-primary/15 group-hover:w-12 group-hover:bg-primary transition-all" />
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {feature.description}
-                    </p>
+                  </div>
+                  <CardContent className="p-5">
+                    <p className="text-sm leading-relaxed text-muted-foreground">{b.excerpt}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                      Read More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
                   </CardContent>
                 </Card>
               </Link>
@@ -900,8 +1070,8 @@ export default function HomePageClient({
               },
               {
                 icon: BookOpen,
-                tile: "from-emerald-600 to-teal-600",
-                bar: "from-emerald-600 to-teal-600",
+                tile: "from-[#0c4a6e] to-[#0284c7]",
+                bar: "from-[#0c4a6e] to-[#0284c7]",
                 title: "Official Syllabus Mapping",
                 desc: `Courses mapped to VCI, ICAR and state boards — ${liveStats.subjects} subjects you can browse before paying.`,
                 href: "/syllabus",
@@ -909,8 +1079,8 @@ export default function HomePageClient({
               },
               {
                 icon: Play,
-                tile: "from-violet-600 to-purple-600",
-                bar: "from-violet-600 to-purple-600",
+                tile: "from-[#0369a1] to-[#0ea5e9]",
+                bar: "from-[#0369a1] to-[#0ea5e9]",
                 title: "Try Before You Enroll",
                 desc: "Watch a free demo class and open sample notes, PYQs and flashcards — no account needed.",
                 href: "/demo",
@@ -918,8 +1088,8 @@ export default function HomePageClient({
               },
               {
                 icon: Star,
-                tile: "from-amber-500 to-[#d4a843]",
-                bar: "from-amber-500 to-[#d4a843]",
+                tile: "from-[#d4a843] to-[#b8862b]",
+                bar: "from-[#d4a843] to-[#b8862b]",
                 title: "Verified Student Results",
                 desc: "Success stories publish only with student consent, naming the exam cleared and the batch.",
                 href: "/testimonials",
@@ -927,8 +1097,8 @@ export default function HomePageClient({
               },
               {
                 icon: IndianRupee,
-                tile: "from-blue-600 to-indigo-600",
-                bar: "from-blue-600 to-indigo-600",
+                tile: "from-[#0e7490] to-[#0284c7]",
+                bar: "from-[#0e7490] to-[#0284c7]",
                 title: "Clear Plan Comparison",
                 desc: `Programme, year and subject plans side by side with validity — starting ₹${cheapest.price.toLocaleString("en-IN")}.`,
                 href: "/pricing",
@@ -936,8 +1106,8 @@ export default function HomePageClient({
               },
               {
                 icon: FileText,
-                tile: "from-rose-600 to-red-500",
-                bar: "from-rose-600 to-red-500",
+                tile: "from-[#075985] to-[#0369a1]",
+                bar: "from-[#075985] to-[#0369a1]",
                 title: "Refunds Stated Up Front",
                 desc: "7-day review window for genuine access issues; failed payments auto-refund in 5–7 working days.",
                 href: "/refund-policy",
@@ -962,27 +1132,27 @@ export default function HomePageClient({
             ))}
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-[1.5rem] border border-amber-200/70 bg-gradient-to-br from-amber-50 via-[#fdf9ef] to-orange-50/70 px-5 py-5 sm:px-6 shadow-sm">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-400 via-[#d4a843] to-amber-500" aria-hidden="true" />
+          <div className="relative mt-8 overflow-hidden rounded-[1.5rem] border border-[#d4a843]/45 bg-gradient-to-br from-[#d4a843]/[0.10] via-[#fdf9ef] to-primary/[0.04] px-5 py-5 sm:px-6 shadow-sm">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#d4a843] via-[#b8862b] to-[#d4a843]" aria-hidden="true" />
             <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#d4a843]/10 blur-2xl" aria-hidden="true" />
             <div className="relative flex flex-col sm:flex-row sm:items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-[#b8912f] text-white shadow-md" aria-hidden="true">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d4a843] to-[#b8862b] text-white shadow-md" aria-hidden="true">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700/80">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6d1b]">
                   Transparency note
                 </p>
-                <p className="mt-1 text-[15px] font-bold text-amber-950">
+                <p className="mt-1 text-[15px] font-bold text-[#0f2942]">
                   An educational platform — not a university or awarding body.
                 </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-amber-900/80">
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-700">
                   VetAcademia prepares students for programmes and examinations conducted by recognised universities,
                   VCI, ICAR and state commissions. Our certificates are course-completion records only — they do not
                   confer any degree, diploma or recognition from those bodies.
                 </p>
               </div>
-              <Link href="/about" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300/70 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-amber-800 hover:bg-white hover:border-amber-400 transition-colors">
+              <Link href="/about" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#d4a843]/60 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-[#8a6d1b] hover:bg-white hover:border-[#d4a843] transition-colors">
                 Our story <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -1133,7 +1303,7 @@ export default function HomePageClient({
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <Badge className="rounded-full bg-emerald-600 text-white border-0 px-2.5 py-0.5 text-[11px] font-bold tracking-widest uppercase">Pricing</Badge>
+                      <Badge className="rounded-full bg-[#0c4a6e] text-white border-0 px-2.5 py-0.5 text-[11px] font-bold tracking-widest uppercase">Pricing</Badge>
                       <span className="text-xs font-medium text-primary/60">One-time payment • No subscription trap</span>
                     </div>
                     <p className="text-[17px] font-bold leading-tight text-foreground">
@@ -1156,92 +1326,143 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* From the Blog */}
-      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Exam updates and blog">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white" />
+      {/* Publications — ICAR-style recommended reading grid */}
+      {books.length > 0 && (
+      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Publications">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#d4a843]/[0.05] to-white" />
         <div className="container relative mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
             <div>
-              <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/20 gap-1.5">
-                <Newspaper className="h-3.5 w-3.5" /> Blog &amp; Insights
-              </Badge>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">
-                From the <span className="va-gradient-text">VetAcademia Blog</span>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                Publications &amp; <span className="text-primary">Recommended Books</span>
               </h2>
-              <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-primary to-[#d4a843]" />
-              <p className="mt-3 text-muted-foreground max-w-xl">Exam tips, admission guides and preparation strategies — structured, evidence-based and student-friendly</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Subject references our faculty actually teach from
+              </p>
             </div>
-            <Link href="/blog" className="shrink-0">
-              <Button variant="outline" className="gap-2 rounded-xl border-primary/15 bg-white hover:bg-primary hover:text-white">
-                View All Articles <ArrowRight className="h-4 w-4" />
-              </Button>
+            <Link href="/books" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+              View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          {posts.length === 0 ? (
-            <div className="grid gap-6 md:grid-cols-3">
-              {[
-                { title: "LSA 2026: state syllabus, pattern & 90-day plan", tag: "LSA", href: "/examinations/psc#livestock-assistant" },
-                { title: "AHDP mock tests: how rank analytics finds weak chapters", tag: "AHDP", href: "/syllabus/ahdp" },
-                { title: "ICAR AIEEA PG (JRF): eligibility, pattern & PYQs", tag: "ICAR-JRF", href: "/examinations/icar-jrf" },
-              ].map((f) => (
-                <Link key={f.title} href={f.href} className="group">
-                  <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm hover:border-primary/10">
-                    <CardContent className="p-5">
-                      <Badge className="rounded-full bg-primary/10 text-primary border-0 text-[11px]">{f.tag}</Badge>
-                      <h3 className="mt-3 line-clamp-2 text-[16px] font-bold leading-tight group-hover:text-primary transition-colors">{f.title}</h3>
-                      <p className="mt-2 text-xs text-muted-foreground">Exam update • VetAcademia Team</p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-          ) : (
-          <div className="grid gap-6 md:grid-cols-3">
-            {posts.map((p, i) => {
-              const tags = (p.tags || "").split(",").map((t) => t.trim()).filter(Boolean);
-              return (
-                <Link key={p.id} href={`/blog/${p.slug}`} className="group">
-                  <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm hover:border-primary/10">
-                    <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${blogGradients[i % blogGradients.length]}`}>
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {books.map((b) => (
+              <Link key={b.id} href="/books" className="group">
+                <div className="overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-[#0c4a6e] to-primary">
+                    {b.coverImageUrl ? (
                       <Image
-                        src={p.coverImageUrl || "/images/bvsc.webp"}
-                        alt={p.title}
+                        src={b.coverImageUrl}
+                        alt={b.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-[1.06] transition-transform duration-700"
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        loading="lazy"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                      {tags[0] && (
-                        <Badge className="absolute left-3 top-3 rounded-full bg-white/95 backdrop-blur-md text-primary border-0 shadow-md hover:bg-white">
-                          {tags[0]}
-                        </Badge>
-                      )}
-                      <div className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 backdrop-blur-md text-primary shadow-md opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all">
-                        <ArrowUpRight className="h-4 w-4" />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center">
+                        <BookOpen className="h-8 w-8 text-[#d4a843]" aria-hidden="true" />
+                        <span className="line-clamp-3 text-xs font-bold text-white/90">{b.title}</span>
                       </div>
-                    </div>
-                    <CardContent className="p-5">
-                      <h3 className="line-clamp-2 text-[16px] font-bold leading-tight group-hover:text-primary transition-colors">
-                        {p.title}
-                      </h3>
-                      <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-[10px] font-bold">{(p.author ?? "?").slice(0,2).toUpperCase()}</span>
-                        <span className="truncate font-medium">{p.author}</span>
-                        <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-                        <span>{new Date(p.publishedAt).toLocaleDateString("en-IN", { dateStyle: "medium" })}</span>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              );
-            })}
+                    )}
+                    <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-primary opacity-0 shadow-md transition-opacity group-hover:opacity-100" aria-hidden="true">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="p-3">
+                    <p className="line-clamp-2 text-[13px] font-bold leading-snug transition-colors group-hover:text-primary">{b.title}</p>
+                    <p className="mt-1 truncate text-[11px] text-muted-foreground">{b.author || b.subject}</p>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
-          )}
-          {latestPostDate && (
-            <p className="mt-6 text-center text-xs text-muted-foreground">
-              Exam updates published {latestPostDate.toLocaleDateString("en-IN", { dateStyle: "long" })} •{" "}
-              <Link href="/blog" className="font-semibold text-primary hover:underline">All updates</Link>
-            </p>
+        </div>
+      </section>
+      )}
+
+      {/* Events Calendar — ICAR-style date list (upcoming + announcements) */}
+      {events.length > 0 && (
+      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Events Calendar">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.04] to-white" />
+        <div className="container relative mx-auto px-4">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                Events <span className="text-primary">Calendar</span>
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Upcoming live sessions &amp; latest announcements
+              </p>
+            </div>
+            <Link href="/events" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+              View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {events.map((e) => (
+              <Link key={e.id} href={e.href} className="group va-card-hover flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md">
+                <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#0c4a6e] text-white">
+                  <span className="text-lg font-extrabold leading-none">{e.day}</span>
+                  <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d4a843]">{e.mon}</span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span
+                    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      e.kind === "class"
+                        ? "bg-primary/10 text-primary"
+                        : "bg-[#d4a843]/15 text-[#8a6d1b]"
+                    }`}
+                  >
+                    {e.kind === "class" ? "Live Class" : "Announcement"}
+                  </span>
+                  <p className="mt-1 truncate text-sm font-bold transition-colors group-hover:text-primary">{e.title}</p>
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                    {e.kind === "class" ? `${e.badge} · ${e.timeLabel}` : e.timeLabel}
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* Media Gallery — ICAR-style photo strip */}
+      <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Media Gallery">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#d4a843]/[0.05] to-white" />
+        <div className="container relative mx-auto px-4">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+                Media <span className="text-primary">Gallery</span>
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {media.photoCount} photos &middot; {media.videoCount}{" "}
+                {media.videoCount === 1 ? "recorded session" : "recorded sessions"}
+              </p>
+            </div>
+            <Link href="/gallery" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+              View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-6 grid grid-cols-3 gap-3 md:grid-cols-6">
+            {GALLERY_FEATURED.map((p) => (
+              <Link key={p.src} href="/gallery" className="group relative aspect-square overflow-hidden rounded-xl border border-primary/10 bg-[#0c4a6e] shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 33vw, 16vw" loading="lazy" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                <span className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0c4a6e]/75 via-transparent to-transparent p-1.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                  <span className="truncate text-[10px] font-bold text-white">{p.alt}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          {media.videoCount > 0 && (
+            <div className="mt-4 flex justify-center">
+              <Link href="/gallery" className="inline-flex items-center gap-2 rounded-xl border border-primary/15 bg-white px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+                <Play className="h-4 w-4" aria-hidden="true" />
+                Watch {media.videoCount} {media.videoCount === 1 ? "recording" : "recordings"}
+              </Link>
+            </div>
           )}
         </div>
       </section>

@@ -23,10 +23,10 @@ import {
 } from "lucide-react";
 
 const stats = [
-  { value: "4", label: "Programmes Covered", icon: GraduationCap, grad: "from-primary to-emerald-600" },
-  { value: "1000+", label: "Study Chapters", icon: BookOpen, grad: "from-blue-600 to-indigo-600" },
-  { value: "500+", label: "Mock Tests & PYQs", icon: Microscope, grad: "from-purple-600 to-violet-600" },
-  { value: "10K+", label: "Active Learners", icon: Users, grad: "from-amber-600 to-orange-600" },
+  { value: "4", label: "Programmes Covered", icon: GraduationCap, grad: "from-primary to-[#0c4a6e]" },
+  { value: "1000+", label: "Study Chapters", icon: BookOpen, grad: "from-[#0c4a6e] to-[#0369a1]" },
+  { value: "500+", label: "Mock Tests & PYQs", icon: Microscope, grad: "from-[#0369a1] to-[#0284c7]" },
+  { value: "10K+", label: "Active Learners", icon: Users, grad: "from-[#d4a843] to-[#b8862b]" },
 ];
 
 const values = [
@@ -165,9 +165,9 @@ export default function AboutPage() {
                     </div>
                   ))}
                 </div>
-                <div className="rounded-2xl border border-primary/10 bg-gradient-to-br from-amber-50/50 to-orange-50/30 p-4">
+                <div className="rounded-2xl border border-[#d4a843]/40 bg-gradient-to-br from-[#d4a843]/10 to-primary/[0.03] p-4">
                   <p className="text-sm font-semibold mb-2 flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-[#d4a843] text-white"><Award className="h-4 w-4" /></span> Honours &amp; Recognition
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4a843] to-[#b8862b] text-white"><Award className="h-4 w-4" /></span> Honours &amp; Recognition
                   </p>
                   <ul className="text-sm text-muted-foreground space-y-1.5 list-disc list-inside ml-1">
                     <li>Best Extension Officer, RAJUVAS Bikaner (2017)</li>

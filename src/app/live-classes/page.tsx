@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { prisma } from "@/lib/prisma";
 import { decorateLiveClasses } from "@/lib/live-class-status";
+import { EXAM_LABELS } from "@/lib/events";
 import { DecorativePageHeader } from "@/components/decorative/page-header";
 
 export const metadata = {
@@ -16,13 +17,8 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-const EXAM_LABELS: Record<string, string> = {
-  psc: "PSC (VO/LSA)",
-  "icar-entrance": "ICAR Entrance",
-  net: "NET",
-  ars: "ARS",
-  other: "General",
-};
+// Exam vocabulary lives in @/lib/events so the Events Calendar page, the
+// homepage section and this listing can never drift apart.
 
 function formatDt(d: Date) {
   return d.toLocaleString("en-IN", {
@@ -227,7 +223,7 @@ export default async function LiveClassesPage({
                       <span className="h-8 w-8 rounded-xl bg-blue-500/10 flex items-center justify-center"><Calendar className="h-4 w-4 text-blue-600" /></span>
                     )}
                     {sec.icon === "rec" && (
-                      <span className="h-8 w-8 rounded-xl bg-green-500/10 flex items-center justify-center"><Play className="h-4 w-4 text-green-600" /></span>
+                      <span className="h-8 w-8 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><Play className="h-4 w-4 text-[#0c4a6e]" /></span>
                     )}
                     <h2 className="text-xl md:text-2xl font-bold">
                       {sec.title}

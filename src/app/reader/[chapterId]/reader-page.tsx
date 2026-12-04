@@ -121,7 +121,7 @@ export default function ReaderPage({
   const renderMockCard = (test: ChapterMockTest) => (
     <div className="mt-10 rounded-2xl border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-[#d4a843]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0c4a6e] text-white shrink-0">
           <ClipboardList className="h-5 w-5" />
         </span>
         <div>
@@ -249,7 +249,7 @@ export default function ReaderPage({
                     {mock && (
                       <div className="flex items-center justify-between gap-3 border-t border-border/70 bg-muted/30 px-4 py-2.5">
                         <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                          <ClipboardList className="h-3.5 w-3.5 text-emerald-600" />
+                          <ClipboardList className="h-3.5 w-3.5 text-[#0c4a6e]" />
                           Mock Test &middot; {mock.totalMarks ?? 20} MCQs &middot;{" "}
                           {mock.duration ?? 20} min
                         </span>

@@ -72,7 +72,7 @@ export default async function FarmGuidePage({
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-teal-600 opacity-80" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-80" />
           <div className="absolute bottom-0 left-0 p-6 text-white">
             <Badge variant="secondary" className="mb-2 rounded-full bg-white/15 backdrop-blur-md border-white/20 text-white gap-1.5">
               {String(guide.category)}
@@ -84,14 +84,14 @@ export default async function FarmGuidePage({
 
         {guide.summary && (
           <div className="va-glass relative overflow-hidden rounded-[1.5rem] border border-primary/10 shadow-sm p-5 mb-6">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-teal-600 opacity-60" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-60" />
             <p className="text-lg text-muted-foreground leading-relaxed"><FarmText text={String(guide.summary)} lang={lang} /></p>
           </div>
         )}
 
         {guide.content ? (
           <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white shadow-sm hover:shadow-xl">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-[#d4a843] to-teal-600 opacity-60" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-60" />
             <CardContent className="p-6 relative">
               <FarmHtml html={String(guide.content)} lang={lang} />
             </CardContent>

@@ -10,12 +10,17 @@ interface PageHeaderProps {
   variant?: "primary" | "blue" | "emerald" | "purple" | "amber";
 }
 
+// Every hero stays deep-blue dominant so the white badge/h1/description keep
+// their contrast; the variants differ only in direction and end tone, with the
+// brand gold reserved for the "amber" flourish. The keys are the legacy names
+// (blue/emerald/purple/amber) kept for the pages that already pass them — they
+// no longer describe the colour, only which of the five tints a page gets.
 const variants = {
   primary: "from-primary via-[#0284c7] to-[#0c4a6e]",
-  blue: "from-blue-600 via-blue-700 to-indigo-700",
-  emerald: "from-emerald-600 via-teal-600 to-cyan-700",
-  purple: "from-purple-600 via-violet-600 to-indigo-600",
-  amber: "from-amber-600 via-orange-600 to-red-600",
+  blue: "from-[#0c4a6e] via-[#0369a1] to-[#0ea5e9]",
+  emerald: "from-[#075985] via-[#0284c7] to-[#0c4a6e]",
+  purple: "from-[#0e7490] via-[#0369a1] to-[#0c4a6e]",
+  amber: "from-[#0c4a6e] via-[#0369a1] to-[#d4a843]",
 };
 
 export function DecorativePageHeader({ badge, title, titleHighlight, description, actions, variant = "primary" }: PageHeaderProps) {

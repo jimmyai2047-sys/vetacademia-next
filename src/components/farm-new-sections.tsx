@@ -87,7 +87,7 @@ export function FarmBreeding() {
           <ul className="space-y-2.5">
             {AI_TIPS.map((tip, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#0c4a6e]" />
                 <FarmText text={tip} lang={lang} />
               </li>
             ))}
