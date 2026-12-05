@@ -315,7 +315,7 @@ export default function HomePageClient({
   return (
     <div className="flex flex-col">
       {/* Hero Section - Modern Split - Mobile Optimized */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/[0.07] via-white to-blue-50/60">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/[0.07] via-white dark:via-white/5 to-blue-50/60 dark:to-blue-50/5">
         {/* Decorative blobs - smaller on mobile */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-16 -right-16 h-[320px] w-[320px] md:h-[520px] md:w-[520px] rounded-full bg-primary/10 blur-3xl" />
@@ -428,7 +428,7 @@ export default function HomePageClient({
               <HeroCarousel />
 
               {/* Floating card - top - mobile safe */}
-              <div className="absolute left-2 top-3 sm:-left-2 sm:top-4 flex items-center gap-2.5 rounded-xl sm:rounded-2xl border bg-white p-2.5 sm:p-3 shadow-xl md:-left-4 md:top-6 max-w-[165px] sm:max-w-none">
+              <div className="absolute left-2 top-3 sm:-left-2 sm:top-4 flex items-center gap-2.5 rounded-xl sm:rounded-2xl border bg-white p-2.5 sm:p-3 shadow-xl md:-left-4 md:top-6 max-w-[165px] sm:max-w-none dark:text-[#101921]">
                 <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-primary/10 shrink-0">
                   <Users className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                 </div>
@@ -442,7 +442,7 @@ export default function HomePageClient({
               </div>
 
               {/* Floating card - bottom - mobile safe */}
-              <div className="absolute -bottom-2 right-2 sm:-bottom-3 sm:-right-2 md:-bottom-2 md:right-2 rounded-xl sm:rounded-2xl border bg-white p-3 sm:p-4 shadow-xl max-w-[195px] sm:max-w-none">
+              <div className="absolute -bottom-2 right-2 sm:-bottom-3 sm:-right-2 md:-bottom-2 md:right-2 rounded-xl sm:rounded-2xl border bg-white p-3 sm:p-4 shadow-xl max-w-[195px] sm:max-w-none dark:text-[#101921]">
                 <div className="mb-1.5 sm:mb-2 flex items-center gap-2">
                   <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 animate-pulse rounded-full bg-green-500" />
                   <p className="text-[11px] sm:text-xs font-semibold">500+ Mock Tests &amp; PYQs</p>
@@ -493,7 +493,7 @@ export default function HomePageClient({
       </section>
 
       {/* New Flash — ICAR-style notification ticker */}
-      <section aria-label="New flash" className="border-y border-primary/10 bg-white">
+      <section aria-label="New flash" className="border-y border-primary/10 bg-white dark:bg-white/5">
         <div className="container mx-auto flex items-center gap-3 px-4 py-2.5">
           <span className="shrink-0 rounded bg-[#d4a843] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#0c4a6e] shadow-sm">
             New Flash
@@ -556,7 +556,7 @@ export default function HomePageClient({
 
       {/* News & Highlights — ICAR-style dated news list */}
       <section className="relative py-8 md:py-12 overflow-hidden" aria-label="News and highlights">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5" />
         <div className="container relative mx-auto px-4">
           <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
             <div>
@@ -694,7 +694,7 @@ export default function HomePageClient({
           </div>
           {/* Diploma hub — live tracks (AHDP, DVP) first, full-width card */}
           <Link href={DIPLOMA_UMBRELLA.href} className="group mt-10 block">
-            <Card className="va-card-hover overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-2xl hover:border-primary/25 transition-all duration-300">
+            <Card className="va-card-hover overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-2xl hover:border-primary/25 transition-all duration-300 dark:text-[#101921]">
               <div className="relative overflow-hidden">
                 <Image
                   src="/images/ahdp.webp"
@@ -762,7 +762,7 @@ export default function HomePageClient({
           <div className="mt-6 grid md:grid-cols-3 gap-6 md:gap-7">
             {programmeCards.map((programme) => (
               <Link key={programme.name} href={programme.href} className="group">
-                <Card className="va-card-hover h-full overflow-hidden rounded-[1.75rem] border border-primary/5 bg-white p-0 shadow-sm hover:shadow-2xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
+                <Card className="va-card-hover h-full overflow-hidden rounded-[1.75rem] border border-primary/5 bg-white p-0 shadow-sm hover:shadow-2xl hover:border-primary/20 hover:-translate-y-1 transition-all duration-300 dark:text-[#101921]">
                   <div className="relative h-56 overflow-hidden">
                     <Image
                       src={programme.image}
@@ -826,7 +826,7 @@ export default function HomePageClient({
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             <Link href="/examinations/paravet-jobs" className="group">
-              <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all">
+              <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all dark:text-[#101921]">
                 <CardContent className="p-6">
                   <h3 className="font-bold text-[17px] group-hover:text-primary transition-colors">State Paravet Jobs: LSA, VLDA, AVFO &amp; More</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">LSA exam syllabus and paravet posts across 10 states — diploma core plus your state GK, PYQs and timed mocks.</p>
@@ -835,7 +835,7 @@ export default function HomePageClient({
               </Card>
             </Link>
             <Link href="/diplomas" className="group">
-              <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all">
+              <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all dark:text-[#101921]">
                 <CardContent className="p-6">
                   <h3 className="font-bold text-[17px] group-hover:text-primary transition-colors">Diploma Programmes, State by State</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Diploma mock tests with rank analytics and chapter-wise retests — AHDP and DVP tracks live now, more state boards on the way.</p>
@@ -844,7 +844,7 @@ export default function HomePageClient({
               </Card>
             </Link>
             <Link href="/examinations/icar-jrf" className="group">
-              <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all">
+              <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all dark:text-[#101921]">
                 <CardContent className="p-6">
                   <h3 className="font-bold text-[17px] group-hover:text-primary transition-colors">National Exams: ICAR, NET, ARS &amp; VO</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">One structured plan for ICAR AIEEA PG (JRF), SRF, NET/ARS and B.V.Sc-based Veterinary Officer papers — same for every state.</p>
@@ -884,7 +884,7 @@ export default function HomePageClient({
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {breakthroughs.map((b) => (
               <Link key={b.title} href={b.href} className="group">
-                <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl">
+                <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl dark:text-[#101921]">
                   <div className="relative h-48 overflow-hidden">
                     <Image
                       src={b.image}
@@ -917,11 +917,11 @@ export default function HomePageClient({
 
       {/* Important Links - Highly Decorative */}
       <section className="relative py-12 md:py-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.03] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.03] to-white dark:to-white/5" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02]" />
         <div className="container relative mx-auto px-4">
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-[1px] shadow-xl">
-            <div className="rounded-[1.7rem] bg-gradient-to-br from-white via-primary/[0.02] to-blue-50/30 p-6 md:p-8">
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-[1px] shadow-xl dark:text-[#101921]">
+            <div className="rounded-[1.7rem] bg-gradient-to-br from-white dark:from-white/5 via-primary/[0.02] to-blue-50/30 p-6 md:p-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div className="flex items-start gap-4">
                   <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-lg">
@@ -959,7 +959,7 @@ export default function HomePageClient({
 
       {/* Why Choose Us - Highly Decorative */}
       <section className="relative py-8 md:py-12 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.04] via-white to-blue-50/30" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.04] via-white dark:via-white/5 to-blue-50/30" />
         <div className="absolute top-0 right-0 h-[400px] w-[400px] rounded-full bg-primary/5 blur-3xl" />
         <div className="absolute bottom-0 left-0 h-[500px] w-[500px] rounded-full bg-blue-100/40 blur-3xl" />
         <div className="container relative mx-auto px-4">
@@ -983,7 +983,7 @@ export default function HomePageClient({
                   "24/7 access on any device — mobile, tablet, desktop",
                   "Affordable pricing for students — scholarship available",
                 ].map((item, idx) => (
-                  <div key={item} className="group relative flex items-start gap-4 rounded-2xl border border-transparent bg-white p-3.5 shadow-sm hover:border-primary/10 hover:shadow-md transition-all">
+                  <div key={item} className="group relative flex items-start gap-4 rounded-2xl border border-transparent bg-white p-3.5 shadow-sm hover:border-primary/10 hover:shadow-md transition-all dark:text-[#101921]">
                     <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md group-hover:scale-105 transition-transform">
                       <CheckCircle className="h-5 w-5" />
                       <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4a843] text-[10px] font-bold text-white ring-2 ring-white">{idx + 1}</span>
@@ -1005,11 +1005,11 @@ export default function HomePageClient({
                   <Image src="/images/bvsc.webp" alt="Veterinary Education" fill sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c4a6e]/80 via-[#0284c7]/20 to-transparent" />
                   {/* Floating badge */}
-                  <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-white/20 px-3 py-1.5 text-xs font-bold shadow-lg">
+                  <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-white/20 px-3 py-1.5 text-xs font-bold shadow-lg dark:bg-white/5">
                     <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> Live Since 2020
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white/20 p-5 shadow-xl">
+                    <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white/20 p-5 shadow-xl dark:bg-white/5">
                       <div className="flex items-center gap-3">
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">
                           <GraduationCap className="h-6 w-6" />
@@ -1036,7 +1036,7 @@ export default function HomePageClient({
                 </div>
               </div>
               {/* Small floating card */}
-              <div className="absolute -right-2 -bottom-2 md:-right-4 rounded-2xl border bg-white p-3 shadow-xl flex items-center gap-3">
+              <div className="absolute -right-2 -bottom-2 md:-right-4 rounded-2xl border bg-white p-3 shadow-xl flex items-center gap-3 dark:text-[#101921]">
                 <div className="h-10 w-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600"><Users className="h-5 w-5" /></div>
                 <div><p className="text-xs font-bold">Expert Mentors</p><p className="text-xs text-muted-foreground">1:1 Doubt Sessions</p></div>
               </div>
@@ -1046,7 +1046,7 @@ export default function HomePageClient({
       </section>
 
       {/* Trust & Transparency */}
-      <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-muted/40 via-white to-muted/30">
+      <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-muted/40 via-white dark:via-white/5 to-muted/30">
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02]" />
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
@@ -1120,7 +1120,7 @@ export default function HomePageClient({
               },
             ].map((item) => (
               <Link key={item.title} href={item.href} className="group">
-                <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all">
+                <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl hover:border-primary/25 transition-all dark:text-[#101921]">
                   <CardContent className="flex h-full flex-col p-6">
                     <span className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${item.tile} text-white shadow-md group-hover:scale-105 transition-transform`} aria-hidden="true">
                       <item.icon className="h-5 w-5" />
@@ -1183,7 +1183,7 @@ export default function HomePageClient({
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             <Link href="/about" className="group">
-              <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl">
+              <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl dark:text-[#101921]">
                 <div className="relative h-44 overflow-hidden">
                   <Image src="/images/ashok-baindha.webp" alt="Dr. Ashok Baindha, Founder and Director of VetAcademia" fill sizes="(max-width: 768px) 100vw, 25vw" loading="lazy" className="object-cover group-hover:scale-[1.05] transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -1197,7 +1197,7 @@ export default function HomePageClient({
             </Link>
             {experts.slice(0, 3).map((e) => (
               <Link key={e.id} href={`/experts/${e.id}`} className="group">
-                <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl">
+                <Card className="va-card-hover h-full rounded-[1.5rem] border border-primary/10 bg-white p-0 shadow-sm hover:shadow-xl dark:text-[#101921]">
                   <CardContent className="p-5">
                     {e.photoUrl ? (
                       <Image
@@ -1234,7 +1234,7 @@ export default function HomePageClient({
       </section>
 
       {/* Student Success Stories - Decorative */}
-      <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-muted/30 via-white to-muted/20">
+      <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-muted/30 via-white dark:via-white/5 to-muted/20">
         <div className="absolute inset-0 va-pattern-dots" />
         <div className="absolute top-20 left-1/2 -translate-x-1/2 h-px w-24 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
         <div className="container relative mx-auto px-4">
@@ -1250,7 +1250,7 @@ export default function HomePageClient({
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {featured.map((t, i) => (
-              <Card key={t.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm">
+              <Card key={t.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm dark:text-[#101921]">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-primary/5 blur-2xl group-hover:bg-primary/10 transition-colors" />
                 <CardContent className="relative flex flex-1 flex-col p-6">
@@ -1300,7 +1300,7 @@ export default function HomePageClient({
       <section className="relative py-6" aria-label="Pricing">
         <div className="container mx-auto px-4">
           <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/15 bg-gradient-to-r from-primary/[0.08] via-white to-blue-50/50 p-[1px] shadow-lg">
-            <div className="rounded-[1.7rem] bg-gradient-to-r from-primary/[0.06] via-white to-blue-50/30">
+            <div className="rounded-[1.7rem] bg-gradient-to-r from-primary/[0.06] via-white dark:via-white/5 to-blue-50/30">
               <div className="flex flex-col lg:flex-row items-center justify-between gap-5 px-6 py-6 md:px-8 md:py-7">
                 <div className="flex flex-1 items-start gap-4">
                   <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-lg" aria-hidden="true">
@@ -1334,7 +1334,7 @@ export default function HomePageClient({
       {/* Publications — ICAR-style recommended reading grid */}
       {books.length > 0 && (
       <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Publications">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#d4a843]/[0.05] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-[#d4a843]/[0.05] to-white dark:to-white/5" />
         <div className="container relative mx-auto px-4">
           <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
             <div>
@@ -1352,7 +1352,7 @@ export default function HomePageClient({
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             {books.map((b) => (
               <Link key={b.id} href="/books" className="group">
-                <div className="overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md">
+                <div className="overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md dark:text-[#101921]">
                   <div className="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-[#0c4a6e] to-primary">
                     {b.coverImageUrl ? (
                       <Image
@@ -1388,7 +1388,7 @@ export default function HomePageClient({
       {/* Events Calendar — ICAR-style date list (upcoming + announcements) */}
       {events.length > 0 && (
       <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Events Calendar">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.04] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.04] to-white dark:to-white/5" />
         <div className="container relative mx-auto px-4">
           <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
             <div>
@@ -1405,7 +1405,7 @@ export default function HomePageClient({
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {events.map((e) => (
-              <Link key={e.id} href={e.href} className="group va-card-hover flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md">
+              <Link key={e.id} href={e.href} className="group va-card-hover flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md dark:text-[#101921]">
                 <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#0c4a6e] text-white">
                   <span className="text-lg font-extrabold leading-none">{e.day}</span>
                   <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d4a843]">{e.mon}</span>
@@ -1435,7 +1435,7 @@ export default function HomePageClient({
 
       {/* Media Gallery — ICAR-style photo strip */}
       <section className="relative py-8 md:py-12 overflow-hidden" aria-label="Media Gallery">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#d4a843]/[0.05] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-[#d4a843]/[0.05] to-white dark:to-white/5" />
         <div className="container relative mx-auto px-4">
           <div className="flex items-end justify-between gap-4 border-b-2 border-[#d4a843] pb-3">
             <div>
@@ -1531,7 +1531,7 @@ export default function HomePageClient({
       </section>
 
       {/* Visitor Counter - Decorative */}
-      <section className="relative border-t bg-gradient-to-r from-muted/30 via-white to-muted/30">
+      <section className="relative border-t bg-gradient-to-r from-muted/30 via-white dark:via-white/5 to-muted/30">
         <div className="absolute inset-0 va-pattern-dots opacity-30" />
         <div className="container relative mx-auto px-4 py-6 flex flex-col items-center justify-center gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-muted-foreground">

@@ -51,7 +51,7 @@ export default async function VetProformas() {
   return (
     <div className="grid md:grid-cols-2 gap-4">
       {withUrls.map((p) => (
-        <Card key={p.id} className="va-card-hover rounded-[1.5rem] border-primary/10 bg-white overflow-hidden">
+        <Card key={p.id} className="va-card-hover rounded-[1.5rem] border-primary/10 bg-white overflow-hidden dark:text-[#101921]">
           <div className="h-1 bg-gradient-to-r from-[#0c4a6e] via-primary to-[#d4a843]" />
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export default async function VetProformas() {
                   Draft — verify before use
                 </Badge>
               )}
-              <Badge variant="outline" className="rounded-full text-xs ml-auto">{typeLabel(p.type)}</Badge>
+              <Badge variant="outline" className="rounded-full text-xs ml-auto dark:text-[#101921]">{typeLabel(p.type)}</Badge>
             </div>
             {p.description && <p className="text-xs text-muted-foreground mt-1">{p.description}</p>}
           </CardHeader>

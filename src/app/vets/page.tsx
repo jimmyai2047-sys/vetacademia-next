@@ -62,10 +62,10 @@ export default async function VetsPage() {
         />
         {/* Credibility strip */}
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <Badge variant="outline" className="rounded-full bg-white gap-1.5">
+          <Badge variant="outline" className="rounded-full bg-white gap-1.5 dark:text-[#101921]">
             <ShieldCheck className="h-3 w-3 text-primary" /> Evidence-based
           </Badge>
-          <Badge variant="outline" className="rounded-full bg-white gap-1.5">
+          <Badge variant="outline" className="rounded-full bg-white gap-1.5 dark:text-[#101921]">
             <Clock className="h-3 w-3 text-blue-600" /> Updated weekly
           </Badge>
           <span className="text-muted-foreground">• Trusted by 2,000+ field vets</span>

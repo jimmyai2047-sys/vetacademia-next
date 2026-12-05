@@ -88,7 +88,7 @@ export default function VetVaccinationScheduler() {
                   <td className="p-2.5 text-muted-foreground">
                     <div className="flex flex-wrap gap-1.5">
                       {r.vaccines.map((v) => (
-                        <Badge key={v} variant="outline" className="rounded-full text-xs bg-white">
+                        <Badge key={v} variant="outline" className="rounded-full text-xs bg-white dark:text-[#101921]">
                           {v}
                         </Badge>
                       ))}
