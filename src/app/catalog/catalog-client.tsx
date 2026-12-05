@@ -153,7 +153,7 @@ export default function CatalogClient() {
             </>
           }
         />
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/10 bg-white/70 backdrop-blur-xl px-4 py-3 shadow-sm">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/10 bg-white/70 dark:bg-white/5 backdrop-blur-xl px-4 py-3 shadow-sm">
           <span className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
             <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Library className="h-3.5 w-3.5" />
@@ -183,10 +183,10 @@ export default function CatalogClient() {
 
       {/* Search + Filters */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.02] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.02] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4">
-          <div className="mx-auto max-w-6xl rounded-[1.75rem] border border-primary/10 bg-white/70 backdrop-blur-xl shadow-xl overflow-hidden">
+          <div className="mx-auto max-w-6xl rounded-[1.75rem] border border-primary/10 bg-white/70 dark:bg-white/5 backdrop-blur-xl shadow-xl overflow-hidden">
             <div className="h-[3px] w-full bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
             <div className="p-5 md:p-6">
               <div className="mx-auto max-w-[640px]">
@@ -197,7 +197,7 @@ export default function CatalogClient() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search by title, author, or subject…"
                     aria-label="Search by title, author, or subject"
-                    className="pl-11 h-11 rounded-xl border-primary/15 bg-white/90 backdrop-blur shadow-sm focus-visible:ring-primary/20"
+                    className="pl-11 h-11 rounded-xl border-primary/15 bg-white/90 dark:bg-white/5 backdrop-blur shadow-sm focus-visible:ring-primary/20"
                   />
                 </div>
                 <p className="mt-2 text-center text-xs text-muted-foreground">
@@ -302,11 +302,11 @@ export default function CatalogClient() {
 
       {/* Compact Catalog — Accordion (removed overflow-hidden which clipped sticky bar and hid lower subjects) */}
       <section className="relative py-6 md:py-8">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-amber-50/10 to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-amber-50/10 to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-dots opacity-[0.03] pointer-events-none" />
         <div className="container relative mx-auto px-4">
           {/* controls — NOT sticky (sticky was covering drawer headers on scroll — removed to fix cut) */}
-          <div className="mx-4 md:mx-0 rounded-2xl border border-primary/10 bg-white shadow-sm px-4 py-2.5 mb-6">
+          <div className="mx-4 md:mx-0 rounded-2xl border border-primary/10 bg-white shadow-sm px-4 py-2.5 mb-6 dark:text-[#101921]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm">
                 <span className="font-semibold">{visibleSubjects.length}</span> <span className="text-muted-foreground">drawers</span>
@@ -326,7 +326,7 @@ export default function CatalogClient() {
           </div>
 
           {filtered.every((s: any) => !s.show) ? (
-            <Card className="va-card-hover mx-auto max-w-xl rounded-[1.5rem] border-primary/5 bg-white/80 backdrop-blur-xl text-center shadow-xl">
+            <Card className="va-card-hover mx-auto max-w-xl rounded-[1.5rem] border-primary/5 bg-white/80 dark:bg-white/5 backdrop-blur-xl text-center shadow-xl">
               <CardContent className="p-10">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 shadow-inner">
                   <Search className="h-6 w-6" />
@@ -352,7 +352,7 @@ export default function CatalogClient() {
               {filtered.map(
                 (sub: any) =>
                   sub.show && (
-                    <Card key={sub.code} id={`drawer-${sub.code}`} className="overflow-hidden rounded-[1.25rem] border border-primary/10 bg-white/80 backdrop-blur-xl shadow-sm">
+                    <Card key={sub.code} id={`drawer-${sub.code}`} className="overflow-hidden rounded-[1.25rem] border border-primary/10 bg-white/80 dark:bg-white/5 backdrop-blur-xl shadow-sm">
                       {/* Subject header — button */}
                       <button
                         type="button"
@@ -398,7 +398,7 @@ export default function CatalogClient() {
                       </button>
 
                       {expanded.has(sub.code) && (
-                        <div className="border-t border-primary/5 bg-gradient-to-b from-white via-white to-primary/[0.02] px-3 py-4 md:px-4">
+                        <div className="border-t border-primary/5 bg-gradient-to-b from-white via-white to-primary/[0.02] dark:from-white/5 dark:via-white/5 dark:to-white/5 px-3 py-4 md:px-4">
                           {/* Inner level tabs — only one level visible at a time to cut height by ~66% */}
                           {(() => {
                             const availableLevels = (LEVELS as AcademicLevel[]).filter((lv) => {
@@ -450,7 +450,7 @@ export default function CatalogClient() {
                                       <cfg.icon className="h-3 w-3" />
                                     </span>
                                     <span className="text-xs font-bold tracking-widest uppercase">{cfg.label}</span>
-                                    <Badge variant="secondary" className="rounded-full bg-white border text-xs">
+                                    <Badge variant="secondary" className="rounded-full bg-white border text-xs dark:text-[#101921]">
                                       {ld.books.length} books
                                     </Badge>
                                     <Link href={syllabusLink[visibleLevel]} className="ml-auto">
@@ -472,7 +472,7 @@ export default function CatalogClient() {
                                           <span className="text-[11px] font-semibold tracking-widest uppercase text-muted-foreground">
                                             {kind === "Text" ? "Textbook" : "Reference"}
                                           </span>
-                                          <Badge variant="secondary" className="rounded-full text-[11px] bg-white border">
+                                          <Badge variant="secondary" className="rounded-full text-[11px] bg-white border dark:text-[#101921]">
                                             {kindBooks.length}
                                           </Badge>
                                         </div>
@@ -483,12 +483,12 @@ export default function CatalogClient() {
                                             return (
                                               <Card
                                                 key={`${sub.code}-${visibleLevel}-${kind}-${b.t}`}
-                                                className="va-card-hover group relative overflow-hidden rounded-2xl border border-primary/5 bg-white shadow-sm hover:shadow-md flex flex-col"
+                                                className="va-card-hover group relative overflow-hidden rounded-2xl border border-primary/5 bg-white shadow-sm hover:shadow-md flex flex-col dark:text-[#101921]"
                                               >
                                                 <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${gradient} opacity-70 group-hover:opacity-100 transition-opacity`} />
                                                 <div className={`relative h-14 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
                                                   <BookOpen className="h-5 w-5 text-white/90" />
-                                                  <Badge className={`absolute top-1.5 left-1.5 rounded-full text-[10px] px-1.5 py-0.5 border-0 shadow ${isOpen ? "bg-emerald-500 text-white" : "bg-white/95 text-primary"}`}>
+                                                  <Badge className={`absolute top-1.5 left-1.5 rounded-full text-[10px] px-1.5 py-0.5 border-0 shadow ${isOpen ? "bg-emerald-500 text-white" : "bg-white/95 text-primary dark:text-[#101921]"}`}>
                                                     {isOpen ? "Open" : "Ref"}
                                                   </Badge>
                                                 </div>
@@ -534,7 +534,7 @@ export default function CatalogClient() {
 
           {/* Legend */}
           <div className="mx-auto max-w-6xl mt-8">
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white/75 backdrop-blur-xl shadow-xl">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white/75 dark:bg-white/5 backdrop-blur-xl shadow-xl">
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
               <div className="relative p-6 md:p-8 text-center">
                 <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold tracking-widest uppercase text-primary">

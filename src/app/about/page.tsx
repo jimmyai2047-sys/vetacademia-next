@@ -66,7 +66,7 @@ export default function AboutPage() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="container relative mx-auto px-4 max-w-6xl pb-12">
 
           {/* Mission */}

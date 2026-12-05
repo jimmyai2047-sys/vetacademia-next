@@ -75,7 +75,7 @@ export default function AdmissionPage() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4 max-w-5xl pb-12">
           <div className="flex items-center justify-center gap-2 mb-6">
@@ -86,7 +86,7 @@ export default function AdmissionPage() {
 
           <div className="grid lg:grid-cols-[1.6fr_1fr] gap-6 items-start">
             {/* Form */}
-            <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white shadow-xl">
+            <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-70" />
               <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
               <CardContent className="p-6 md:p-8 relative">
@@ -102,7 +102,7 @@ export default function AdmissionPage() {
 
             {/* Side panel */}
             <div className="space-y-6">
-              <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-blue-50/30 shadow-sm">
+              <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-blue-50/30 shadow-sm dark:bg-white dark:text-[#101921]">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
                 <CardContent className="p-6 relative">
                   <h2 className="font-semibold mb-1 flex items-center gap-2">
@@ -126,7 +126,7 @@ export default function AdmissionPage() {
                 </CardContent>
               </Card>
 
-              <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+              <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-[#d4a843] to-amber-500 opacity-60" />
                 <CardContent className="p-6 relative">
                   <h2 className="font-semibold mb-1 flex items-center gap-2">
@@ -135,7 +135,7 @@ export default function AdmissionPage() {
                   <div className="h-0.5 w-10 rounded-full bg-gradient-to-r from-amber-500 to-[#d4a843] mb-4" />
                   <ul className="space-y-3">
                     {benefits.map((b) => (
-                      <li key={b.title} className="flex gap-3 bg-muted/30 rounded-xl px-3 py-2.5 border border-primary/5">
+                      <li key={b.title} className="flex gap-3 bg-muted/30 dark:bg-transparent rounded-xl px-3 py-2.5 border border-primary/5">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><b.icon className="h-4 w-4" /></span>
                         <div>
                           <p className="font-medium leading-tight text-sm">{b.title}</p>
