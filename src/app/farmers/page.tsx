@@ -262,7 +262,7 @@ export default async function FarmersPage({
 
         {/* Vaccination Schedule — dedicated section */}
         <Section id="vaccination" title={t.vaccTitle} desc={t.vaccDesc}>
-          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-60" />
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -307,7 +307,7 @@ export default async function FarmersPage({
 
         {/* Deworming Schedule — dedicated section */}
         <Section id="deworming" title={t.dewTitle} desc={t.dewDesc}>
-          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0369a1] via-[#d4a843] to-[#0c4a6e] opacity-60" />
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -433,7 +433,7 @@ function Stat({
   label: string;
 }) {
   return (
-    <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+    <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-0 group-hover:opacity-100 transition-opacity" />
       <CardContent className="p-4">
         <div className="flex items-center gap-3">

@@ -14,7 +14,7 @@ import { FARM_CALENDAR } from "@/data/farm-calendar";
 
 function TableCard({ children }: { children: React.ReactNode }) {
   return (
-    <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+    <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
       <CardContent className="p-0">
         <div className="overflow-x-auto">{children}</div>
       </CardContent>
@@ -136,7 +136,7 @@ export function FarmCalendar() {
         </thead>
         <tbody>
           {FARM_CALENDAR.map((m, i) => (
-            <tr key={m.month} className={`border-b last:border-0 hover:bg-accent/50 align-top ${i % 2 ? "bg-muted/20" : ""}`}>
+            <tr key={m.month} className={`border-b last:border-0 hover:bg-accent/50 align-top ${i % 2 ? "bg-muted/20 dark:bg-transparent" : ""}`}>
               <td className="p-4">
                 <Badge variant="secondary" className="rounded-full whitespace-nowrap">
                   <FarmText text={m.month} lang={lang} />

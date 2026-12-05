@@ -157,7 +157,7 @@ export default async function PricingPage({
           <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-primary/10 bg-white px-4 py-3 shadow-sm max-w-3xl">
             <ListFilter className="h-4 w-4 mt-0.5 text-primary shrink-0" />
             <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">Three steps:</span>{" "}
+              <span className="font-semibold text-foreground dark:text-[#101921]">Three steps:</span>{" "}
               choose your programme, choose the year or subject, then the validity.
               Only the matching plans are listed — no endless wall of options.
             </p>

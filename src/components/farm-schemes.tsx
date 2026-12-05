@@ -55,14 +55,14 @@ export default function FarmSchemes({ schemes }: { schemes: SchemeItem[] }) {
         const open = expanded.has(s.id);
         const cat = CATEGORY_LABEL[s.category] ?? CATEGORY_LABEL.OTHER;
         return (
-          <Card key={s.id} className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 bg-white shadow-sm">
+          <Card key={s.id} className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#d4a843] via-[#b8862b] to-[#d4a843] opacity-70" />
             <CardHeader className="pb-2">
               <div className="flex flex-wrap gap-1.5 mb-2">
                 <Badge variant="secondary" className="rounded-full gap-1">
                   <span>{cat.icon}</span> <FarmText text={cat.label} lang={lang} />
                 </Badge>
-                <Badge variant="outline" className="rounded-full">
+                <Badge variant="outline" className="rounded-full dark:text-[#101921]">
                   <FarmText text={LEVEL_LABEL[s.level] ?? s.level} lang={lang} />
                 </Badge>
                 {s.lastDate && (
@@ -76,7 +76,7 @@ export default function FarmSchemes({ schemes }: { schemes: SchemeItem[] }) {
                 <FarmText text={s.title} lang={lang} />
               </CardTitle>
               {s.summary && (
-                <p className="text-sm font-medium text-[#0c4a6e] dark:text-[#7dd3fc]">
+                <p className="text-sm font-medium text-[#0c4a6e]">
                   <FarmText text={s.summary} lang={lang} />
                 </p>
               )}

@@ -27,7 +27,7 @@ export default function CommunityQaBadges({
     },
   ];
   return (
-    <div className="rounded-[1.25rem] border border-[#0c4a6e]/15 dark:border-white/10 bg-gradient-to-r from-[#0c4a6e]/[0.06] via-white to-[#0284c7]/[0.04] p-4">
+    <div className="rounded-[1.25rem] border border-[#0c4a6e]/15 dark:border-white/10 bg-gradient-to-r from-[#0c4a6e]/[0.06] via-white dark:via-white/5 to-[#0284c7]/[0.04] p-4">
       <div className="flex items-center gap-2 mb-3">
         <MessageCircle className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" />
         <span className="text-sm font-bold">Community Q&A</span>
@@ -35,7 +35,7 @@ export default function CommunityQaBadges({
       </div>
       <div className="grid grid-cols-3 gap-3">
         {stats.map((s) => (
-          <div key={s.label} className={`rounded-xl ${s.bg} border p-3 text-center`}>
+          <div key={s.label} className={`rounded-xl ${s.bg} border p-3 text-center dark:text-[#101921]`}>
             <div className={`mx-auto flex h-8 w-8 items-center justify-center rounded-lg bg-white ${s.color}`}>
               <s.icon className="h-4 w-4" />
             </div>

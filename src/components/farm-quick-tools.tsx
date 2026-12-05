@@ -102,7 +102,7 @@ export default function FarmQuickTools() {
               <Input type="number" value={milk} onChange={(e) => setMilk(e.target.value)} className="h-9 rounded-xl" />
             </div>
           </div>
-          <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1 text-xs">
+          <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1 text-xs dark:text-[#101921]">
             <div className="flex justify-between">
               <span>{t.dry}</span>
               <span className="font-bold">{dry.toFixed(1)} {t.perDay}</span>
@@ -140,7 +140,7 @@ export default function FarmQuickTools() {
               <button
                 key={s}
                 onClick={() => setSymptoms((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]))}
-                className={`px-2.5 py-1 rounded-full text-xs border ${symptoms.includes(s) ? "bg-red-600 text-white border-red-600" : "bg-white hover:bg-muted"}`}
+                className={`px-2.5 py-1 rounded-full text-xs border ${symptoms.includes(s) ? "bg-red-600 text-white border-red-600" : "bg-white hover:bg-muted dark:text-[#101921]"}`}
               >
                 {SYMPTOM_DICT_KEY[s] ? t[SYMPTOM_DICT_KEY[s]] : s}
               </button>

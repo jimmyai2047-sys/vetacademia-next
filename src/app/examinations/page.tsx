@@ -354,7 +354,7 @@ export default function ExaminationsPage() {
                           </Badge>
                         </div>
                         <div className="absolute left-3 top-3">
-                          <Badge className="rounded-full bg-white/90 text-foreground text-[10px] border-0 shadow">
+                          <Badge className="rounded-full bg-white/90 text-foreground text-[10px] border-0 shadow dark:text-[#101921]">
                             {exam.group}
                           </Badge>
                         </div>
