@@ -178,7 +178,7 @@ export default async function FarmersPage({
         {/* Quick Tools */}
         <div className="mt-6">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5">
+            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/40 gap-1.5">
               <Sparkles className="h-3.5 w-3.5" /> {t.quickTools}
             </Badge>
             <span className="text-xs text-muted-foreground">{t.quickToolsSub}</span>
@@ -236,7 +236,7 @@ export default async function FarmersPage({
         {/* Farm guides (filtered) — legacy static project reports removed, use Generated Report builder above */}
         <div id="guides-reports" className="scroll-mt-20">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t.curated}</Badge>
+            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/40 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t.curated}</Badge>
             <span className="text-xs text-muted-foreground">{t.filterHint}</span>
           </div>
           <FarmersExplorer

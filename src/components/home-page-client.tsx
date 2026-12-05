@@ -1145,13 +1145,13 @@ export default function HomePageClient({
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6d1b]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6d1b] dark:text-[#e6c76a]">
                   Transparency note
                 </p>
-                <p className="mt-1 text-[15px] font-bold text-[#0f2942]">
+                <p className="mt-1 text-[15px] font-bold text-[#0f2942] dark:text-[#cbd5e1]">
                   An educational platform — not a university or awarding body.
                 </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-slate-700">
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
                   VetAcademia prepares students for programmes and examinations conducted by recognised universities,
                   VCI, ICAR and state commissions. Our certificates are course-completion records only — they do not
                   confer any degree, diploma or recognition from those bodies.

@@ -77,7 +77,7 @@ export default async function TestimonialsPage() {
       {/* Stats strip - decorative */}
       <div className="container mx-auto px-4 mt-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center overflow-hidden relative">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center overflow-hidden relative">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-400 opacity-60" />
             <CardContent className="p-5">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-100 text-yellow-600"><Star className="h-5 w-5 fill-yellow-500" /></div>
@@ -85,7 +85,7 @@ export default async function TestimonialsPage() {
               <div className="text-xs uppercase tracking-widest text-muted-foreground font-medium">Average Rating</div>
             </CardContent>
           </Card>
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center relative overflow-hidden">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
             <CardContent className="p-5">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Users className="h-5 w-5" /></div>
@@ -93,7 +93,7 @@ export default async function TestimonialsPage() {
               <div className="text-xs uppercase tracking-widest text-muted-foreground font-medium">Happy Students</div>
             </CardContent>
           </Card>
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center relative overflow-hidden">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-[#d4a843] to-amber-500 opacity-60" />
             <CardContent className="p-5">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600"><Trophy className="h-5 w-5" /></div>
@@ -101,7 +101,7 @@ export default async function TestimonialsPage() {
               <div className="text-xs uppercase tracking-widest text-muted-foreground font-medium">Govt Selections</div>
             </CardContent>
           </Card>
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center relative overflow-hidden">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#0284c7] to-[#0c4a6e] opacity-60" />
             <CardContent className="p-5">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600"><GraduationCap className="h-5 w-5" /></div>
@@ -115,7 +115,7 @@ export default async function TestimonialsPage() {
 
       {/* Testimonials Grid */}
       <section className="relative overflow-hidden py-10 md:py-16">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center mb-10">

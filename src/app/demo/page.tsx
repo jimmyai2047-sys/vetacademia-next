@@ -247,7 +247,7 @@ export default async function DemoPage() {
       {demoChapters.length > 0 && (
         <section className="mb-12">
           <div className="flex items-center gap-3 mb-6">
-            <span className="h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e]" /></span>
+            <span className="h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></span>
             <h2 className="text-2xl font-bold">Free Chapters</h2>
             <Badge className="bg-[#0c4a6e] hover:bg-[#082f49] rounded-full">No login needed</Badge>
             <span className="h-px flex-1 bg-gradient-to-r from-[#0c4a6e]/10 to-transparent ml-2 hidden sm:block" />

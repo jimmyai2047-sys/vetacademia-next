@@ -115,7 +115,7 @@ export default function ParavetJobsPage() {
                   <span>Exam: {j.postShort} • {j.recruitingBody} • {j.gkPaper}</span>
                 </p>
                 {j.note && (
-                  <p className="rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
+                  <p className="rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942] dark:text-[#cbd5e1]">
                     {j.note}
                   </p>
                 )}

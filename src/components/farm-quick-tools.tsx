@@ -128,7 +128,7 @@ export default function FarmQuickTools() {
         <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-sm">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e] dark:text-[#7dd3fc]">
               <Stethoscope className="h-4 w-4" />
             </span>
             {t.symTitle}
@@ -171,7 +171,7 @@ export default function FarmQuickTools() {
         <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-sm">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e] dark:text-[#7dd3fc]">
               <Calculator className="h-4 w-4" />
             </span>
             {t.profitTitle}
@@ -182,7 +182,7 @@ export default function FarmQuickTools() {
             <Label className="text-xs">{t.investment}</Label>
             <Input type="number" value={invest} onChange={(e) => setInvest(e.target.value)} className="h-9 rounded-xl" />
           </div>
-          <div className="rounded-xl bg-[#0c4a6e]/[0.05] border border-[#0c4a6e]/20 p-3 space-y-1 text-xs">
+          <div className="rounded-xl bg-[#0c4a6e]/[0.05] border border-[#0c4a6e]/20 dark:border-white/10 p-3 space-y-1 text-xs">
             <div className="flex justify-between">
               <span>{t.monthlyProfit}</span>
               <span className="font-bold flex items-center gap-1">
@@ -191,7 +191,7 @@ export default function FarmQuickTools() {
             </div>
             <div className="flex justify-between">
               <span>{t.annualRoi}</span>
-              <span className="font-bold text-[#0c4a6e]">{roi.toFixed(1)}%</span>
+              <span className="font-bold text-[#0c4a6e] dark:text-[#7dd3fc]">{roi.toFixed(1)}%</span>
             </div>
             <div className="flex justify-between">
               <span>{t.breakeven}</span>

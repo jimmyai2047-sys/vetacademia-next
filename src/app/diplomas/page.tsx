@@ -278,7 +278,7 @@ export default function DiplomasPage() {
                   <span className="font-semibold text-foreground">Careers:</span> {d.careers.join(" • ")}
                 </p>
                 {d.jobNote && (
-                  <p className="mt-2 rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
+                  <p className="mt-2 rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942] dark:text-[#cbd5e1]">
                     {d.jobNote}
                   </p>
                 )}

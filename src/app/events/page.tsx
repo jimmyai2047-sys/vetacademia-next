@@ -305,7 +305,7 @@ export default async function EventsPage() {
         >
           <div className="mb-4 flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0c4a6e]/10">
-              <Megaphone className="h-4 w-4 text-[#0c4a6e]" aria-hidden="true" />
+              <Megaphone className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" aria-hidden="true" />
             </span>
             <h2 id="past-heading" className="text-xl font-bold md:text-2xl">
               Past Sessions &amp; Announcements
@@ -323,7 +323,7 @@ export default async function EventsPage() {
                     className="h-2.5 w-2.5 rounded-full bg-[#d4a843] ring-4 ring-[#d4a843]/15"
                     aria-hidden="true"
                   />
-                  <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0c4a6e]">
+                  <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0c4a6e] dark:text-[#7dd3fc]">
                     {monthLabel(key)}
                   </h3>
                   <span

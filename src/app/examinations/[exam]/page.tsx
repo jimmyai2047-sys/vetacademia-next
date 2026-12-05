@@ -509,7 +509,7 @@ export default async function ExamPage({
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                      <FileText className="h-5 w-5 text-[#0c4a6e]" />
+                      <FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">Previous Year Papers — V.O.</CardTitle>
@@ -532,7 +532,7 @@ export default async function ExamPage({
                   <CardHeader>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                        <FileText className="h-5 w-5 text-[#0c4a6e]" />
+                        <FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                       </div>
                       <div>
                         <CardTitle className="text-base">Prev. Papers as Mock — V.O.</CardTitle>
@@ -565,7 +565,7 @@ export default async function ExamPage({
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                      <BookOpen className="h-5 w-5 text-[#0c4a6e]" />
+                      <BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">Study Materials — V.O.</CardTitle>
@@ -621,7 +621,7 @@ export default async function ExamPage({
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                      <Brain className="h-5 w-5 text-[#0c4a6e]" />
+                      <Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">Mock & Adaptive — V.O.</CardTitle>
@@ -674,10 +674,10 @@ export default async function ExamPage({
               )}
 
               {/* VO Subjects */}
-              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15">
+              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15 dark:border-white/10">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Subjects — V.O. / V.S. (B.V.Sc & A.H.)</CardTitle><CardDescription>B.V.Sc programme + General Knowledge</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -765,7 +765,7 @@ export default async function ExamPage({
               <Card className="rounded-[1.25rem]">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Previous Year Papers — L.S.A.</CardTitle><CardDescription>Diploma level actual papers (LSA track)</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -778,7 +778,7 @@ export default async function ExamPage({
                 <Card className="rounded-[1.25rem]">
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e]" /></div>
+                      <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                       <div><CardTitle className="text-base">Prev. Papers as Mock — L.S.A.</CardTitle><CardDescription>Timed mock • LSA track</CardDescription></div>
                     </div>
                   </CardHeader>
@@ -802,7 +802,7 @@ export default async function ExamPage({
               <Card className="rounded-[1.25rem]">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Study Materials — L.S.A.</CardTitle><CardDescription>PPT • PDF • Video • Audio (LSA / Diploma)</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -852,7 +852,7 @@ export default async function ExamPage({
               <Card className="rounded-[1.25rem]">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><Brain className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Mock & Adaptive — L.S.A.</CardTitle><CardDescription>Diploma level timed tests</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -899,10 +899,10 @@ export default async function ExamPage({
                 </Card>
               )}
 
-              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15">
+              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15 dark:border-white/10">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><ShieldCheck className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><ShieldCheck className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Subjects — L.S.A. (Diploma)</CardTitle><CardDescription>Diploma programme + Rajasthan GK</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -1085,8 +1085,8 @@ export default async function ExamPage({
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-70" />
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0c4a6e]/10 border border-[#0c4a6e]/15 flex items-center justify-center shadow-sm">
-                <BookOpen className="h-5 w-5 text-[#0c4a6e]" />
+              <div className="w-10 h-10 rounded-xl bg-[#0c4a6e]/10 border border-[#0c4a6e]/15 dark:border-white/10 flex items-center justify-center shadow-sm">
+                <BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
               </div>
               <div>
                 <CardTitle className="tracking-tight">Study Material</CardTitle>
@@ -1222,7 +1222,7 @@ export default async function ExamPage({
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                  <FileText className="h-5 w-5 text-[#0c4a6e]" />
+                  <FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 </div>
                 <div>
                   <CardTitle>
@@ -1273,7 +1273,7 @@ export default async function ExamPage({
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                  <Brain className="h-5 w-5 text-[#0c4a6e]" />
+                  <Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 </div>
                 <div>
                   <CardTitle>
