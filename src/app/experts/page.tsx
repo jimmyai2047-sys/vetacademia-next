@@ -126,7 +126,7 @@ export default async function ExpertsPage({
               <div className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-blue-700">
                 <Sparkles className="h-3.5 w-3.5" /> Trusted Mentorship
               </div>
-              <p className="mt-1 text-sm font-semibold text-foreground">1:1 doubt sessions • Career guidance • Case discussions</p>
+              <p className="mt-1 text-sm font-semibold text-foreground dark:text-[#101921]">1:1 doubt sessions • Career guidance • Case discussions</p>
               <p className="text-xs text-muted-foreground">Rated 4.8/5 by 2k+ students — structured, exam-focused and effective</p>
             </div>
           </div>
@@ -135,10 +135,10 @@ export default async function ExpertsPage({
 
       {/* How counts, verification and reviews work — shown next to the
           directory so the public expert number is always explained. */}
-      <div className="mt-4 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/60 p-4 text-sm">
+      <div className="mt-4 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/60 dark:bg-blue-50 p-4 text-sm">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-        <p className="text-muted-foreground leading-relaxed">
-          <span className="font-semibold text-foreground">How this directory works:</span>{" "}
+        <p className="text-muted-foreground leading-relaxed dark:text-[#101921]">
+          <span className="font-semibold text-foreground dark:text-[#101921]">How this directory works:</span>{" "}
           the header badge counts every published profile on this page — the same
           number used across the site. Each profile is verified by our admin team
           (designation, qualifications and present posting) before it goes live.
@@ -193,7 +193,7 @@ export default async function ExpertsPage({
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cards.map((expert) => (
-            <Card key={expert.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card key={expert.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-primary/5 blur-2xl group-hover:bg-primary/10 transition-colors" />
               <CardHeader className="relative">
@@ -251,7 +251,7 @@ export default async function ExpertsPage({
               </CardHeader>
               <CardContent className="flex-1 relative space-y-2">
                 {expert.fieldCategory && (
-                  <Badge variant="outline" className="rounded-full text-xs">{expert.fieldCategory}</Badge>
+                  <Badge variant="outline" className="rounded-full text-xs dark:text-[#101921]">{expert.fieldCategory}</Badge>
                 )}
                 {expert.qualificationLine && (
                   <p className="flex items-start gap-1.5 text-xs text-muted-foreground">

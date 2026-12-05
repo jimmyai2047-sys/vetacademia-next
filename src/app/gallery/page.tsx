@@ -81,7 +81,7 @@ export default async function GalleryPage() {
       {/* Albums + videos */}
       <section className="py-6 md:py-7" aria-label="Media gallery">
         <div className="container mx-auto max-w-7xl px-4">
-          <div className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white p-4 shadow-sm md:p-5">
+          <div className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white p-4 shadow-sm md:p-5 dark:text-[#101921]">
             <div
               className="-mx-5 -mt-5 mb-5 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-40 md:-mx-6 md:-mt-6 rounded-t-[1.5rem]"
               aria-hidden="true"

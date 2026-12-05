@@ -262,7 +262,7 @@ export default async function ExamSubjectPage({
                         <Link
                           key={c.id}
                           href={`/syllabus/${discipline.programmeSlug}/${sec.subjectId}/${c.id}`}
-                          className="px-3 py-2 rounded-xl border border-primary/10 bg-white text-sm hover:border-primary/20 hover:shadow-sm hover:bg-primary/5 transition-all"
+                          className="px-3 py-2 rounded-xl border border-primary/10 bg-white text-sm hover:border-primary/20 hover:shadow-sm hover:bg-primary/5 transition-all dark:text-[#101921]"
                         >
                           {c.title}
                         </Link>

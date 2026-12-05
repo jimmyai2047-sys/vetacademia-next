@@ -144,7 +144,7 @@ export default async function TestimonialsPage() {
               {testimonials.map((t, i) => (
                 <Card
                   key={t.id}
-                  className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl"
+                  className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]"
                 >
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity" />
                   <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-primary/5 blur-2xl group-hover:bg-primary/10 transition-colors pointer-events-none" />
@@ -187,7 +187,7 @@ export default async function TestimonialsPage() {
                       &ldquo;{t.quote}&rdquo;
                     </p>
                     {t.intakeYear && (
-                      <p className="text-xs text-muted-foreground/70 mt-3 flex items-center gap-1">
+                      <p className="text-xs text-muted-foreground/70 mt-3 flex items-center gap-1 dark:text-[#101921]/70">
                         <span className="h-1 w-1 rounded-full bg-primary" /> Batch {t.intakeYear}
                       </p>
                     )}

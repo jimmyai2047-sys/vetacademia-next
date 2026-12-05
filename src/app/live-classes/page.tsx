@@ -167,7 +167,7 @@ export default async function LiveClassesPage({
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
               !activeExam
                 ? "bg-primary text-white shadow"
-                : "border border-primary/15 bg-white hover:bg-primary/5"
+                : "border border-primary/15 bg-white hover:bg-primary/5 dark:text-[#101921]"
             }`}
           >
             All
@@ -180,7 +180,7 @@ export default async function LiveClassesPage({
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 activeExam === key
                   ? "bg-primary text-white shadow"
-                  : "border border-primary/15 bg-white hover:bg-primary/5"
+                  : "border border-primary/15 bg-white hover:bg-primary/5 dark:text-[#101921]"
               }`}
             >
               {label}
@@ -201,7 +201,7 @@ export default async function LiveClassesPage({
       <section className="py-6 md:py-7">
         <div className="container mx-auto px-4 max-w-7xl space-y-6">
           {classes.length === 0 ? (
-            <div className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white shadow-sm p-5 text-center">
+            <div className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white shadow-sm p-5 text-center dark:text-[#101921]">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 mb-3">
                 <Radio className="h-6 w-6 text-primary" />
               </div>
@@ -213,7 +213,7 @@ export default async function LiveClassesPage({
           ) : (
             sections.map((sec) =>
               sec.items.length === 0 ? null : (
-                <div key={sec.title} className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white p-4 md:p-5 shadow-sm">
+                <div key={sec.title} className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white p-4 md:p-5 shadow-sm dark:text-[#101921]">
                   <div className="h-1 -mx-5 -mt-5 md:-mx-6 md:-mt-6 mb-5 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-40 rounded-t-[1.5rem]" />
                   <div className="flex items-center gap-2 mb-4">
                     {sec.icon === "live" && (

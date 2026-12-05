@@ -151,7 +151,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
           <button
             key={r.value}
             onClick={() => pickRole(r)}
-            className={`text-left rounded-2xl border-2 p-4 transition ${role === r.value ? "border-[#0c4a6e] bg-[#0c4a6e]/[0.06]" : "border-border bg-white hover:border-[#0c4a6e]/40"}`}
+            className={`text-left rounded-2xl border-2 p-4 transition ${role === r.value ? "border-[#0c4a6e] bg-[#0c4a6e]/[0.06]" : "border-border bg-white hover:border-[#0c4a6e]/40 dark:text-[#101921]"}`}
           >
             <div className="flex items-center gap-2">
               <r.icon className="h-5 w-5 text-[#0c4a6e]" />

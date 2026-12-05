@@ -107,7 +107,7 @@ export default function HelpPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {helpTopics.map((topic) => (
               <Link key={topic.title} href={topic.href} className="group">
-                <Card className="va-card-hover relative h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10">
+                <Card className="va-card-hover relative h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10 dark:text-[#101921]">
                   <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${topic.grad} opacity-60 group-hover:opacity-100 transition-opacity`} />
                   <div className="absolute -right-6 -top-6 h-16 w-16 rounded-full bg-primary/5 blur-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                   <CardHeader className="pb-2 relative">
@@ -130,7 +130,7 @@ export default function HelpPage() {
           <div className="va-divider-dots my-8"><span /></div>
 
           <div className="relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-gradient-to-r from-primary/[0.06] via-white to-blue-50/30 p-[1px] shadow-lg">
-            <div className="rounded-[1.45rem] bg-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
+            <div className="rounded-[1.45rem] bg-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden dark:text-[#101921]">
               <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
               <div className="flex items-center gap-3 relative">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md">

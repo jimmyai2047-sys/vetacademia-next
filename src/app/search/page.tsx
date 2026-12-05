@@ -68,7 +68,7 @@ export default async function SearchPage({
             name="q"
             placeholder="Search subjects..."
             aria-label="Search subjects"
-            className="flex-1 h-10 bg-transparent text-sm focus:outline-none placeholder:text-muted-foreground"
+            className="flex-1 h-10 bg-transparent text-sm focus:outline-none placeholder:text-muted-foreground dark:text-[#101921]"
           />
           <button type="submit" className="rounded-xl bg-gradient-to-r from-primary to-[#0284c7] px-5 py-2 text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all">
             Search
@@ -140,7 +140,7 @@ export default async function SearchPage({
             </p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {["Anatomy", "Physiology", "Pathology"].map((s) => (
-                <Link key={s} href={`/search?q=${s}`} className="rounded-full border border-primary/10 bg-white px-3 py-1 text-xs hover:border-primary/20 hover:text-primary transition-colors">
+                <Link key={s} href={`/search?q=${s}`} className="rounded-full border border-primary/10 bg-white px-3 py-1 text-xs hover:border-primary/20 hover:text-primary transition-colors dark:text-[#101921]">
                   {s}
                 </Link>
               ))}
