@@ -199,7 +199,7 @@ export default async function EventsPage() {
         </div>
 
         {upcoming.length === 0 ? (
-          <div className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white p-5 text-center shadow-sm">
+          <div className="va-card-hover rounded-[1.5rem] border border-primary/5 bg-white p-5 text-center shadow-sm dark:text-[#101921]">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
               <CalendarDays className="h-6 w-6 text-primary" aria-hidden="true" />
             </div>
@@ -234,7 +234,7 @@ export default async function EventsPage() {
                 <Link
                   key={c.id}
                   href={`/examinations/${c.exam}/live/${c.id}`}
-                  className="group va-card-hover relative overflow-hidden rounded-[1.25rem] border border-primary/10 bg-white shadow-sm transition-all hover:border-primary/20 hover:shadow-lg"
+                  className="group va-card-hover relative overflow-hidden rounded-[1.25rem] border border-primary/10 bg-white shadow-sm transition-all hover:border-primary/20 hover:shadow-lg dark:text-[#101921]"
                 >
                   <div
                     className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-40"
@@ -305,7 +305,7 @@ export default async function EventsPage() {
         >
           <div className="mb-4 flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0c4a6e]/10">
-              <Megaphone className="h-4 w-4 text-[#0c4a6e]" aria-hidden="true" />
+              <Megaphone className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" aria-hidden="true" />
             </span>
             <h2 id="past-heading" className="text-xl font-bold md:text-2xl">
               Past Sessions &amp; Announcements
@@ -323,7 +323,7 @@ export default async function EventsPage() {
                     className="h-2.5 w-2.5 rounded-full bg-[#d4a843] ring-4 ring-[#d4a843]/15"
                     aria-hidden="true"
                   />
-                  <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0c4a6e]">
+                  <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0c4a6e] dark:text-[#7dd3fc]">
                     {monthLabel(key)}
                   </h3>
                   <span
@@ -342,7 +342,7 @@ export default async function EventsPage() {
                       <Link
                         key={row.key}
                         href={row.href}
-                        className="group flex items-start gap-3 rounded-xl border border-primary/5 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md"
+                        className="group flex items-start gap-3 rounded-xl border border-primary/5 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md dark:text-[#101921]"
                       >
                         <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-[#0c4a6e]/10 bg-[#0c4a6e]/5">
                           <span className="text-sm font-extrabold leading-none text-[#0c4a6e]">

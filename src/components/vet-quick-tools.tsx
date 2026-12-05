@@ -120,7 +120,7 @@ export default function VetQuickTools() {
           <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-base">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e] dark:text-[#7dd3fc]">
                 <Calculator className="h-4 w-4" />
               </span>
               Dose Calculator
@@ -207,23 +207,23 @@ export default function VetQuickTools() {
             </div>
             <div
               className={`rounded-xl border p-3 flex items-center justify-between ${
-                canCalculate ? "bg-[#0c4a6e]/[0.05] border-[#0c4a6e]/20" : "bg-muted/40 border-border"
+                canCalculate ? "bg-[#0c4a6e]/[0.05] border-[#0c4a6e]/20 dark:border-white/10" : "bg-muted/40 border-border"
               }`}
             >
               <div className="min-w-0">
-                <div className="text-xs text-[#0c4a6e] font-medium">Total dose</div>
-                <div className="text-lg font-extrabold text-[#082f49]">
+                <div className="text-xs text-[#0c4a6e] font-medium dark:text-[#7dd3fc]">Total dose</div>
+                <div className="text-lg font-extrabold text-[#082f49] dark:text-[#cbd5e1]">
                   {canCalculate ? `${totalMg.toFixed(1)} mg` : "—"}
                   {totalMl != null && (
-                    <span className="text-sm font-normal text-[#0c4a6e]"> / {totalMl.toFixed(2)} mL</span>
+                    <span className="text-sm font-normal text-[#0c4a6e] dark:text-[#7dd3fc]"> / {totalMl.toFixed(2)} mL</span>
                   )}
                 </div>
-                <div className="text-xs text-[#0c4a6e]/80">
+                <div className="text-xs text-[#0c4a6e]/80 dark:text-[#7dd3fc]/80">
                   {selectedDrug.name} • {selectedDrug.dose} {selectedDrug.unit} • {concVal || "—"} mg/mL •{" "}
                   {wt || "—"} kg • {selectedSpecies.label}
                 </div>
               </div>
-              <Syringe className="h-8 w-8 text-[#0c4a6e]/25 shrink-0" />
+              <Syringe className="h-8 w-8 text-[#0c4a6e]/25 dark:text-[#7dd3fc]/25 shrink-0" />
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
               <p className="flex items-center gap-1.5 font-bold">

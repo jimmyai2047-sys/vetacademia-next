@@ -101,7 +101,7 @@ export default async function PapersPage() {
                     <section key={year} id={`year-${year}`} className="scroll-mt-20">
                       <div className="sticky top-[72px] z-10 -mx-4 px-4 py-2 bg-white/80 backdrop-blur-md border-y border-primary/5 flex items-center gap-3 mb-4">
                         <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white text-sm font-bold shadow-sm">{year.slice(-2)}</span>
-                        <h2 className="text-lg font-bold">{year}</h2>
+                        <h2 className="text-lg font-bold dark:text-[#101921]">{year}</h2>
                         <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">{yearPapers.length} papers</span>
                         <div className="ml-auto h-px flex-1 bg-gradient-to-r from-primary/10 to-transparent hidden sm:block" />
                       </div>

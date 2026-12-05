@@ -380,10 +380,10 @@ export default async function SubjectPage({
                         </div>
                       )}
                       {Object.entries(bucket.units).map(([unit, chapters]) => (
-                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
+                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white dark:text-[#101921]">
                       <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent px-4 py-2.5 border-b border-primary/10">
                         <h3 className="text-base font-bold flex items-center gap-2.5">
-                          <Badge variant="outline" className="text-xs font-bold px-2.5 py-0.5">{unit}</Badge>
+                          <Badge variant="outline" className="text-xs font-bold px-2.5 py-0.5 dark:text-[#101921]">{unit}</Badge>
                         </h3>
                       </div>
                       <Accordion className="px-6">
@@ -445,10 +445,10 @@ export default async function SubjectPage({
                         </div>
                       )}
                       {Object.entries(bucket.units).map(([unit, chapters]) => (
-                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
+                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white dark:text-[#101921]">
                         <div className="bg-gradient-to-r from-[#d4a843]/10 via-primary/5 to-transparent px-6 py-3 border-b border-primary/10">
                           <h3 className="text-base font-semibold flex items-center gap-2">
-                            <Badge variant="outline">{unit}</Badge>
+                            <Badge variant="outline" className="dark:text-[#101921]">{unit}</Badge>
                           </h3>
                         </div>
                         <Accordion className="px-6">

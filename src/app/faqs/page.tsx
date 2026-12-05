@@ -109,7 +109,7 @@ export default function FaqsPage() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4 max-w-3xl pb-12">
 
@@ -121,7 +121,7 @@ export default function FaqsPage() {
 
           <div className="space-y-4">
             {faqs.map((item, i) => (
-              <Card key={i} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-lg hover:border-primary/10">
+              <Card key={i} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-lg hover:border-primary/10 dark:text-[#101921]">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute -right-6 -top-6 h-16 w-16 rounded-full bg-primary/5 blur-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 <CardHeader className="pb-2 relative">
@@ -140,7 +140,7 @@ export default function FaqsPage() {
           <div className="va-divider-dots my-8"><span /></div>
 
           <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-[1px] shadow-xl">
-            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-6 text-center relative overflow-hidden">
+            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-6 text-center relative overflow-hidden dark:text-[#101921]">
               <div className="absolute inset-0 va-pattern-grid opacity-[0.03] pointer-events-none" />
               <div className="relative">
                 <Badge className="rounded-full bg-primary/10 text-primary border-primary/15 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Still stuck?</Badge>

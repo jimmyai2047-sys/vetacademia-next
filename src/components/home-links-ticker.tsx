@@ -28,6 +28,7 @@ export default function HomeLinksTicker({ links }: { links: HomeLink[] }) {
               logo={link.logo}
               short={link.short}
               color={link.color}
+              duplicate={i >= links.length}
             />
           ))}
         </div>

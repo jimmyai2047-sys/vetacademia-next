@@ -79,7 +79,7 @@ export default async function ExpertDetailPage({
         </Button>
       </Link>
 
-      <Card className="va-card-hover group relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm mb-5">
+      <Card className="va-card-hover group relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm mb-5 dark:text-[#101921]">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
         <div className="absolute inset-0 va-pattern-dots pointer-events-none" />
@@ -107,7 +107,7 @@ export default async function ExpertDetailPage({
                 <div className="min-w-0">
                   <CardTitle className="text-2xl tracking-tight">{expert.user.name}</CardTitle>
                   {expert.designation && (
-                    <p className="mt-0.5 font-medium text-foreground/80">{expert.designation}</p>
+                    <p className="mt-0.5 font-medium text-foreground/80 dark:text-[#101921]">{expert.designation}</p>
                   )}
                   <p className="text-muted-foreground mt-1">{expert.specialization}</p>
                   {(expert.fieldCategory || expert.gender) && (
@@ -296,7 +296,7 @@ export default async function ExpertDetailPage({
       <div className="va-divider-dots my-6"><span /></div>
 
       {recentConsultations.length > 0 && (
-        <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm">
+        <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
           <CardHeader className="relative">
             <CardTitle className="text-lg">Recent Reviews</CardTitle>

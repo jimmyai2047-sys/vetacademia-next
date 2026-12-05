@@ -278,12 +278,12 @@ export default function PricingExplorer({
     return `rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
       active
         ? "border-primary bg-primary text-white shadow-sm"
-        : "border-primary/15 bg-white text-foreground hover:border-primary/40 hover:bg-primary/5"
+        : "border-primary/15 bg-white text-foreground dark:text-[#101921] hover:border-primary/40 hover:bg-primary/5"
     }`;
   }
 
   return (
-    <div className="rounded-[1.75rem] border border-primary/10 bg-white/80 backdrop-blur-sm p-4 sm:p-6 shadow-sm">
+    <div className="rounded-[1.75rem] border border-primary/10 bg-white/80 dark:bg-white/5 backdrop-blur-sm p-4 sm:p-6 shadow-sm">
       {/* Step 1 — programme */}
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -321,7 +321,7 @@ export default function PricingExplorer({
 
       {/* Step 3 — year / subject / validity */}
       <div className="mt-5 flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e]">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0c4a6e]/10 text-[#0c4a6e] dark:text-[#7dd3fc]">
           <Search className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
@@ -436,7 +436,7 @@ export default function PricingExplorer({
             return (
               <Card
                 key={plan.slug}
-                className={`va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10 ${isHighlight ? "ring-2 ring-primary ring-offset-2" : ""}`}
+                className={`va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10 dark:text-[#101921] ${isHighlight ? "ring-2 ring-primary ring-offset-2" : ""}`}
               >
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity z-10" />
                 {isHighlight && (

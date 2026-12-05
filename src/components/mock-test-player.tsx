@@ -147,7 +147,7 @@ function QuestionText({ text }: { text: string }) {
       }
       flushTable();
       els.push(
-        <div key={`${keyPrefix}-ln-${els.length}`} className="leading-[1.85] text-justify hyphens-auto text-[15px] text-foreground/90">
+        <div key={`${keyPrefix}-ln-${els.length}`} className="leading-[1.85] text-justify hyphens-auto text-[15px] text-foreground/90 dark:text-[#101921]">
           {line}
         </div>
       );
@@ -487,7 +487,7 @@ export default function MockTestPlayer({
       </div>
 
       {submitted && (
-        <Card className="mb-6 overflow-hidden border-primary/10 shadow-lg bg-gradient-to-br from-white to-primary/[0.04]">
+        <Card className="mb-6 overflow-hidden border-primary/10 shadow-lg bg-gradient-to-br from-white to-primary/[0.04] dark:text-[#101921]">
           <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
           <CardContent className="p-6 text-center">
             <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#0284c7] text-white shadow-md mb-2">
@@ -534,7 +534,7 @@ export default function MockTestPlayer({
               const optLetters = ["A", "B", "C", "D", "E", "F"];
               const shortOpts = q.options.every((o) => o.length <= 45) && q.options.length === 4;
               return (
-                <Card key={q.id} className="overflow-hidden rounded-[1.4rem] border-primary/10 shadow-sm hover:shadow-md transition-shadow bg-white">
+                <Card key={q.id} className="overflow-hidden rounded-[1.4rem] border-primary/10 shadow-sm hover:shadow-md transition-shadow bg-white dark:text-[#101921]">
                   <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
                   <CardHeader className="pb-3">
                     <CardTitle className="flex gap-3 items-start leading-relaxed text-[15px]">
@@ -607,7 +607,7 @@ export default function MockTestPlayer({
                         <div className="flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase text-amber-700 mb-1">
                           <Sparkles className="h-3.5 w-3.5" /> Explanation
                         </div>
-                        <p className="text-sm leading-relaxed text-justify text-foreground/80">{explanationOf(q)}</p>
+                        <p className="text-sm leading-relaxed text-justify text-foreground/80 dark:text-[#101921]">{explanationOf(q)}</p>
                       </div>
                     )}
                   </CardContent>
@@ -710,7 +710,7 @@ function AdaptiveQuestion({
   const optLetters = ["A", "B", "C", "D", "E", "F"];
   const shortOpts = q.options.every((o) => o.length <= 45) && q.options.length === 4;
   return (
-    <Card className="overflow-hidden rounded-[1.4rem] border-primary/10 shadow-md bg-white">
+    <Card className="overflow-hidden rounded-[1.4rem] border-primary/10 shadow-md bg-white dark:text-[#101921]">
       <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">

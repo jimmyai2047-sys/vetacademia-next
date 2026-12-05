@@ -279,7 +279,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full">
       {/* Ornamental top gradient */}
       <div className="h-[3px] w-full bg-gradient-to-r from-primary via-[#d4a843] to-primary va-gradient-animate" />
-      <div className="border-b bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 shadow-[0_4px_30px_rgba(2,132,199,0.07)]">
+      <div className="border-b bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:bg-white/5 dark:supports-[backdrop-filter]:bg-white/5 shadow-[0_4px_30px_rgba(2,132,199,0.07)]">
         <div className="absolute inset-0 va-pattern-dots pointer-events-none" />
         <div className="container relative mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:px-4">
           {/* Brand row — logo + organisation name (ICAR-style letterhead) */}
@@ -302,7 +302,7 @@ export default function Navbar() {
                 mobile too (ICAR keeps the name on the letterhead row); the
                 truncating lines keep it from crowding the menu trigger. */}
             <div className="min-w-0 border-l border-primary/10 pl-2 sm:pl-3">
-              <p className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-[#0c4a6e]">
+              <p className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-[#0c4a6e] dark:text-[#7dd3fc]">
                 VetAcademia
               </p>
               <p className="truncate text-[11px] leading-tight text-muted-foreground">
@@ -378,10 +378,10 @@ export default function Navbar() {
           >
             <Menu className="h-5 w-5" />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[88vw] max-w-[360px] p-0 overflow-y-auto bg-gradient-to-b from-white via-white to-muted/10 [&>button:first-of-type]:hidden">
+          <SheetContent side="right" className="w-[88vw] max-w-[360px] p-0 overflow-y-auto bg-gradient-to-b from-white via-white to-muted/10 dark:from-white/5 dark:via-white/5 [&>button:first-of-type]:hidden">
             <div className="flex flex-col min-h-full">
               {/* Sticky Header */}
-              <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-xl border-b border-primary/5">
+              <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-xl dark:bg-white/5 border-b border-primary/5">
                 <div className="h-[3px] w-full bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
                 <div className="flex items-center justify-between p-4">
                   <div className="flex items-center gap-3">
@@ -405,7 +405,7 @@ export default function Navbar() {
 
               {/* Sticky Search — offset matches the sticky header height above
                   (3px gradient + 72px header row) so the two never overlap. */}
-              <div className="sticky top-[75px] z-10 bg-white/95 backdrop-blur-xl p-3 border-b border-primary/5">
+              <div className="sticky top-[75px] z-10 bg-white/95 backdrop-blur-xl dark:bg-white/5 p-3 border-b border-primary/5">
                 <form onSubmit={handleSearch} className="relative">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <input
@@ -413,7 +413,7 @@ export default function Navbar() {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search subjects..."
                     aria-label="Search subjects"
-                    className="w-full pl-10 pr-4 h-11 rounded-xl border border-primary/10 bg-gradient-to-r from-muted/30 to-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/20 shadow-sm"
+                    className="w-full pl-10 pr-4 h-11 rounded-xl border border-primary/10 bg-gradient-to-r from-muted/30 to-white dark:to-white/5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/20 shadow-sm"
                   />
                 </form>
               </div>
@@ -625,7 +625,7 @@ export default function Navbar() {
                       className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent"
                       onClick={() => setIsOpen(false)}
                     >
-                      <c.icon className="h-4 w-4 text-[#0c4a6e] mt-0.5 shrink-0" />
+                      <c.icon className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc] mt-0.5 shrink-0" />
                       <span>
                         <span className="block">{c.name}</span>
                         <span className="block text-xs text-muted-foreground">
@@ -752,7 +752,7 @@ export default function Navbar() {
                 </div>
               </div>
 
-              <div className="sticky bottom-0 mt-auto border-t bg-white/98 backdrop-blur-xl p-4 space-y-3 shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
+              <div className="sticky bottom-0 mt-auto border-t bg-white/98 dark:bg-white/5 backdrop-blur-xl p-4 space-y-3 shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
                 {isAuthed ? (
                   <>
                     <Link
@@ -891,7 +891,7 @@ export default function Navbar() {
                 Student Corner
               </Button>
               <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[560px] max-w-[calc(100vw-2rem)] transition-all duration-300 ease-out ${openMenus["programmes"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
-                <div className="rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden">
+                <div className="rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden dark:text-[#101921]">
                 <div className="absolute top-3 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
                 <div className="absolute inset-0 top-3 opacity-[0.02]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, #0284c7 1px, transparent 0)`, backgroundSize: "16px 16px" }} />
                 <div className="relative bg-gradient-to-br from-primary/[0.07] via-white to-blue-50/30 p-4 border-b border-primary/5 mt-3">
@@ -1014,7 +1014,7 @@ export default function Navbar() {
                 <HeartPulse className="h-4 w-4" />
                 Vet Corner
               </Button>
-              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[400px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["vetcorner"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[400px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden dark:text-[#101921] transition-all duration-300 ease-out ${openMenus["vetcorner"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
                 <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
                   <div className="flex items-center gap-2.5">
@@ -1074,7 +1074,7 @@ export default function Navbar() {
                 <FileCheck className="h-4 w-4" />
                 Examination
               </Button>
-              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[660px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["examination"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[660px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden dark:text-[#101921] transition-all duration-300 ease-out ${openMenus["examination"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
                 {/* Header */}
                 <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
@@ -1195,7 +1195,7 @@ export default function Navbar() {
                 <Users className="h-4 w-4" />
                 Resources
               </Button>
-              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[420px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["resources"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+              <div onClick={closeAllMenus} className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[420px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden dark:text-[#101921] transition-all duration-300 ease-out ${openMenus["resources"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
                 <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-primary/[0.02] p-4 border-b border-primary/5">
                   <div className="flex items-center gap-2.5">
@@ -1270,7 +1270,7 @@ export default function Navbar() {
                 <Info className="h-4 w-4" />
                 About
               </Button>
-              <div onClick={closeAllMenus} className={`absolute right-0 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["about"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
+              <div onClick={closeAllMenus} className={`absolute right-0 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden dark:text-[#101921] transition-all duration-300 ease-out ${openMenus["about"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}>
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
                 <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-[#d4a843]/10 p-4 border-b border-primary/5">
                   <div className="flex items-center gap-2.5">
@@ -1335,7 +1335,7 @@ export default function Navbar() {
               </Button>
               <div
                 onClick={closeAllMenus}
-                className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden transition-all duration-300 ease-out ${openMenus["more"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}
+                className={`absolute left-1/2 -translate-x-1/2 top-full z-50 pt-3 w-[340px] max-w-[calc(100vw-2rem)] rounded-[1.25rem] border border-primary/10 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(2,132,199,0.3)] overflow-hidden dark:text-[#101921] transition-all duration-300 ease-out ${openMenus["more"] ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}
               >
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-[#d4a843] to-blue-600" />
                 <div className="relative bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-4 border-b border-primary/5">
@@ -1392,7 +1392,7 @@ export default function Navbar() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search..."
               aria-label="Search subjects"
-              className="h-9 w-40 rounded-l-md rounded-r-none border border-input border-r-0 bg-white pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#d4a843] 2xl:w-56"
+              className="h-9 w-40 rounded-l-md rounded-r-none border border-input border-r-0 bg-white dark:bg-white/5 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#d4a843] 2xl:w-56"
             />
             <button
               type="submit"

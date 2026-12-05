@@ -84,7 +84,7 @@ export default function JoinCommunity() {
           {channels.map((c) => (
             <Card
               key={c.name}
-              className="va-card-hover group relative h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm hover:shadow-xl"
+              className="va-card-hover group relative h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white dark:text-[#101921] p-0 shadow-sm hover:shadow-xl"
             >
               <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${c.bar} opacity-70 group-hover:opacity-100 transition-opacity`} />
               <CardContent className="flex h-full flex-col items-center p-6 text-center">

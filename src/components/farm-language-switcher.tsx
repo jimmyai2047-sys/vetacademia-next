@@ -37,7 +37,7 @@ export default function FarmLanguageSwitcher({
           className={
             tone === "dark"
               ? "h-9 gap-1.5 rounded-full border-white/25 bg-white/15 text-white backdrop-blur hover:bg-white/25 focus-visible:border-white/40 focus-visible:ring-white/30 [&_svg]:text-white/80"
-              : "h-9 gap-1.5 rounded-full border-[#0c4a6e]/25 bg-[#0c4a6e]/[0.06] text-[#0c4a6e] hover:bg-[#0c4a6e]/10"
+              : "h-9 gap-1.5 rounded-full border-[#0c4a6e]/25 dark:border-white/10 bg-[#0c4a6e]/[0.06] text-[#0c4a6e] dark:text-[#7dd3fc] hover:bg-[#0c4a6e]/10"
           }
         >
           {switching ? (
@@ -51,7 +51,7 @@ export default function FarmLanguageSwitcher({
           {FARMER_LANGS.map((l) => (
             <SelectItem key={l.code} value={l.code}>
               <span className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#0c4a6e]/10 text-xs font-bold text-[#0c4a6e]">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#0c4a6e]/10 text-xs font-bold text-[#0c4a6e] dark:text-[#7dd3fc]">
                   {l.short}
                 </span>
                 {l.label}

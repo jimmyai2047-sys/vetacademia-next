@@ -60,7 +60,7 @@ export default function CommunityQa({
   }
 
   return (
-    <div className="rounded-[1.25rem] border border-[#0c4a6e]/15 bg-white p-4 shadow-sm">
+    <div className="rounded-[1.25rem] border border-[#0c4a6e]/15 bg-white p-4 shadow-sm dark:text-[#101921]">
       <div className="flex items-center gap-2 mb-3">
         <MessageCircle className="h-4 w-4 text-[#0c4a6e]" />
         <span className="text-sm font-bold">Community Q&amp;A</span>
@@ -111,7 +111,7 @@ export default function CommunityQa({
                     <CheckCircle2 className="h-3.5 w-3.5" /> Answered
                   </Badge>
                 ) : (
-                  <Badge variant="outline" className="shrink-0">
+                  <Badge variant="outline" className="shrink-0 dark:text-[#101921]">
                     Open
                   </Badge>
                 )}
@@ -124,7 +124,7 @@ export default function CommunityQa({
                   {d.answer}
                 </p>
               )}
-              <p className="mt-1 text-[11px] text-muted-foreground/70">
+              <p className="mt-1 text-[11px] text-muted-foreground/70 dark:text-[#101921]/70">
                 {d.user?.name || "Member"} ·{" "}
                 {new Date(d.createdAt).toLocaleDateString("en-IN")}
               </p>

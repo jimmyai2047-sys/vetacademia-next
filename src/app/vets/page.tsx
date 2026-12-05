@@ -62,10 +62,10 @@ export default async function VetsPage() {
         />
         {/* Credibility strip */}
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <Badge variant="outline" className="rounded-full bg-white gap-1.5">
+          <Badge variant="outline" className="rounded-full bg-white gap-1.5 dark:text-[#101921]">
             <ShieldCheck className="h-3 w-3 text-primary" /> Evidence-based
           </Badge>
-          <Badge variant="outline" className="rounded-full bg-white gap-1.5">
+          <Badge variant="outline" className="rounded-full bg-white gap-1.5 dark:text-[#101921]">
             <Clock className="h-3 w-3 text-blue-600" /> Updated weekly
           </Badge>
           <span className="text-muted-foreground">• Trusted by 2,000+ field vets</span>
@@ -75,23 +75,23 @@ export default async function VetsPage() {
       {/* Decorative stats strip */}
       <div className="container mx-auto px-4 mt-6">
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center">
             <CardContent className="p-3 sm:p-4">
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#0c4a6e]/10 text-[#0c4a6e]"><Stethoscope className="h-5 w-5" /></div>
+              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#0c4a6e]/10 text-[#0c4a6e] dark:text-[#7dd3fc]"><Stethoscope className="h-5 w-5" /></div>
               <div className="mt-2 text-base sm:text-lg font-extrabold">Clinical</div>
               <div className="text-xs text-muted-foreground">References</div>
             </CardContent>
           </Card>
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center">
             <CardContent className="p-3 sm:p-4">
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#0284c7]/10 text-[#0284c7]"><BookOpen className="h-5 w-5" /></div>
+              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#0284c7]/10 text-[#0284c7] dark:text-[#38bdf8]"><BookOpen className="h-5 w-5" /></div>
               <div className="mt-2 text-base sm:text-lg font-extrabold">Evidence</div>
               <div className="text-xs text-muted-foreground">Based Care</div>
             </CardContent>
           </Card>
-          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center">
+          <Card className="va-card-hover rounded-[1.25rem] border-primary/5 bg-white/70 dark:bg-white/5 backdrop-blur shadow-sm text-center">
             <CardContent className="p-3 sm:p-4">
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#d4a843]/20 text-[#8a6d1b]"><Sparkles className="h-5 w-5" /></div>
+              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#d4a843]/20 text-[#8a6d1b] dark:text-[#e6c76a]"><Sparkles className="h-5 w-5" /></div>
               <div className="mt-2 text-base sm:text-lg font-extrabold">24/7</div>
               <div className="text-xs text-muted-foreground">Access</div>
             </CardContent>
@@ -121,7 +121,7 @@ export default async function VetsPage() {
       {/* Quick Access Tools */}
       <div className="container mx-auto px-4 mt-6 scroll-mt-32" id="quick-tools">
         <div className="flex items-center gap-2 mb-3">
-          <Badge className="rounded-full bg-[#0c4a6e] gap-1.5">
+          <Badge className="rounded-full bg-[#0c4a6e] dark:text-white gap-1.5">
             <Sparkles className="h-3 w-3" /> Quick Tools
           </Badge>
           <span className="text-xs text-muted-foreground">For on-field use — calculator, protocols, vitals</span>
@@ -131,12 +131,12 @@ export default async function VetsPage() {
           <VetContraDrugs />
         </div>
         {/* Drug Guide plate */}
-        <Link href="/drug-guide" className="group mt-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-[1.25rem] border border-[#0c4a6e]/20 bg-gradient-to-r from-[#0c4a6e]/[0.07] via-white to-[#d4a843]/10 p-5 shadow-sm transition hover:shadow-md">
+        <Link href="/drug-guide" className="group mt-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-[1.25rem] border border-[#0c4a6e]/20 dark:border-white/10 bg-gradient-to-r from-[#0c4a6e]/[0.07] via-white dark:via-white/5 to-[#d4a843]/10 p-5 shadow-sm transition hover:shadow-md">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow"><Pill className="h-6 w-6" /></span>
           <span className="flex-1">
             <span className="flex flex-wrap items-center gap-2">
-              <Badge className="rounded-full bg-[#0c4a6e] border-0 px-2.5 py-0.5 text-[11px] font-bold uppercase">Vet Drug Guide</Badge>
-              <Badge className="rounded-full bg-[#d4a843]/20 text-[#8a6d1b] border-[#d4a843]/40 px-2.5 py-0.5 text-[11px]">New</Badge>
+              <Badge className="rounded-full bg-[#0c4a6e] dark:text-white border-0 px-2.5 py-0.5 text-[11px] font-bold uppercase">Vet Drug Guide</Badge>
+              <Badge className="rounded-full bg-[#d4a843]/20 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/40 px-2.5 py-0.5 text-[11px]">New</Badge>
             </span>
             <span className="mt-1 block font-bold text-[16px]">170+ drugs — dose calculator, withdrawal, interactions <ArrowRight className="inline h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
             <span className="block text-xs text-muted-foreground">Dose rate, route, milk/meat withdrawal, contraindications, drugs-of-choice & banned list</span>
@@ -159,7 +159,7 @@ export default async function VetsPage() {
       {/* Clinical Calculators: Fluid therapy + Gestation due date */}
       <div className="container mx-auto px-4 mt-6 scroll-mt-32" id="calculators">
         <div className="flex items-center gap-2 mb-3">
-          <Badge className="rounded-full bg-[#0c4a6e] gap-1.5">
+          <Badge className="rounded-full bg-[#0c4a6e] dark:text-white gap-1.5">
             <Calculator className="h-3 w-3" /> Calculators
           </Badge>
           <span className="text-xs text-muted-foreground">Fluid plan • Gestation due date — on-field, offline-friendly</span>
@@ -178,7 +178,7 @@ export default async function VetsPage() {
       {/* Proformas — Post Mortem, Health Certificates, Valuation, Insurance (Word + PDF) */}
       <div className="container mx-auto px-4 mt-6 scroll-mt-32" id="proformas">
         <div className="flex items-center gap-2 mb-3">
-          <Badge className="rounded-full bg-[#0c4a6e] gap-1.5"><FileText className="h-3 w-3" /> Proformas</Badge>
+          <Badge className="rounded-full bg-[#0c4a6e] dark:text-white gap-1.5"><FileText className="h-3 w-3" /> Proformas</Badge>
           <span className="text-xs text-muted-foreground">Post Mortem • Health Certificates • Valuation • Insurance — Word & PDF</span>
         </div>
         <h2 className="text-2xl font-bold tracking-tight">Proformas for <span className="va-gradient-text">Veterinarians</span></h2>
@@ -201,7 +201,7 @@ export default async function VetsPage() {
       {/* Articles with Filters + Search */}
       <div id="articles" className="container mx-auto px-4 py-8 md:py-12 scroll-mt-32">
         <div className="flex items-center gap-3 mb-2">
-          <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5">
+          <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/40 gap-1.5">
             <Sparkles className="h-3.5 w-3.5" /> Curated
           </Badge>
           <span className="text-xs text-muted-foreground">{vetPosts.length} resources</span>

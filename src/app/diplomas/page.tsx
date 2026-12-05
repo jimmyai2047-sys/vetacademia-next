@@ -90,7 +90,7 @@ export default function DiplomasPage() {
             key={d.slug}
             href={`#diploma-${d.slug}`}
             title={`${d.state} — ${d.fullName}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white px-3 py-1.5 text-xs font-bold hover:border-primary/40 hover:bg-primary hover:text-white transition-all"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white px-3 py-1.5 text-xs font-bold hover:border-primary/40 hover:bg-primary hover:text-white transition-all dark:text-[#101921]"
           >
             {d.short} • {d.stateCode}
             {d.status === "live" ? (
@@ -278,7 +278,7 @@ export default function DiplomasPage() {
                   <span className="font-semibold text-foreground">Careers:</span> {d.careers.join(" • ")}
                 </p>
                 {d.jobNote && (
-                  <p className="mt-2 rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
+                  <p className="mt-2 rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942] dark:text-[#cbd5e1]">
                     {d.jobNote}
                   </p>
                 )}
@@ -321,7 +321,7 @@ export default function DiplomasPage() {
             <Link
               key={l.href}
               href={l.href}
-              className="group flex items-center gap-3 rounded-2xl border border-primary/10 bg-white p-4 hover:border-primary/25 hover:shadow-md transition-all"
+              className="group flex items-center gap-3 rounded-2xl border border-primary/10 bg-white p-4 hover:border-primary/25 hover:shadow-md transition-all dark:text-[#101921]"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                 <l.icon className="h-5 w-5" />
