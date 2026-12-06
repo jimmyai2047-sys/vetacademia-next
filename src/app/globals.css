@@ -624,6 +624,14 @@ html.va-admin body * {
   outline-offset: 2px;
 }
 
+/* ── ICAR-style letterhead ────────────────────────────────────────────────
+   White logo block laid over the navy header band, cut with ICAR's diagonal
+   right edge. It stays white in both themes so the dark crest always has
+   contrast (it used to sink into the dark band in dark mode). */
+.va-letterhead {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+
 /* ── Highly Decorative Utilities ─────────────────────────────────────── */
 @keyframes va-float {
   0%, 100% { transform: translateY(0px); }

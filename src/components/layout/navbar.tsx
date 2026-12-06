@@ -15,6 +15,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import ThemeToggle from "@/components/theme-toggle";
 import { isExpertRole } from "@/lib/roles";
 import { DIPLOMA_TRACKS, DIPLOMA_UMBRELLA, getDiploma } from "@/lib/diplomas";
 import {
@@ -279,17 +280,19 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full">
       {/* Ornamental top gradient */}
       <div className="h-[3px] w-full bg-gradient-to-r from-primary via-[#d4a843] to-primary va-gradient-animate" />
-      <div className="border-b bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 dark:bg-white/5 dark:supports-[backdrop-filter]:bg-white/5 shadow-[0_4px_30px_rgba(2,132,199,0.07)]">
+      <div className="border-b border-white/10 bg-[#0c4a6e] shadow-[0_4px_30px_rgba(2,132,199,0.07)]">
         <div className="absolute inset-0 va-pattern-dots pointer-events-none" />
-        <div className="container relative mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:px-4">
-          {/* Brand row — logo + organisation name (ICAR-style letterhead) */}
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="container relative mx-auto flex h-16 items-center justify-end gap-2 px-3 sm:px-4">
+          {/* ICAR-style letterhead — white logo block, full-bleed left with a
+              diagonal right edge cut into the navy band. It stays white in
+              BOTH themes so the dark crest always keeps its contrast. */}
+          <div className="va-letterhead absolute inset-y-0 left-0 flex max-w-[64%] items-center gap-3 bg-white pl-3 pr-12 sm:pl-4">
           <Link href="/" className="relative flex items-center group shrink-0">
             <div className="absolute -inset-1 rounded-xl bg-gradient-to-br from-primary/5 to-blue-500/5 blur-lg opacity-0 group-hover:opacity-100 transition-opacity" />
             <Image
               src={logoSrc}
               alt="VetAcademia - Veterinary Education Platform"
-              className="relative h-10 xl:h-12 w-auto object-contain object-left"
+              className="relative h-11 sm:h-12 xl:h-14 w-auto object-contain object-left"
               width={160}
               height={56}
               priority
@@ -302,17 +305,19 @@ export default function Navbar() {
                 mobile too (ICAR keeps the name on the letterhead row); the
                 truncating lines keep it from crowding the menu trigger. */}
             <div className="min-w-0 border-l border-primary/10 pl-2 sm:pl-3">
-              <p className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-[#0c4a6e] dark:text-[#7dd3fc]">
+              <p className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-[#0c4a6e]">
                 VetAcademia
               </p>
-              <p className="truncate text-[11px] leading-tight text-muted-foreground">
+              <p className="truncate text-[11px] leading-tight text-muted-foreground dark:text-[#64748b]">
                 Veterinary Education &amp; Exam Preparation
               </p>
             </div>
           </div>
 
-          {/* Right cluster: Admission + account + menu trigger */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          {/* Right cluster: Admission + account + theme + menu trigger.
+              It sits on the navy band in both themes, so ghost controls
+              carry explicit white text. */}
+          <div className="relative flex shrink-0 items-center gap-1.5">
             <Link href="/admission" className="hidden sm:inline-flex">
               <Button>Admission</Button>
             </Link>
@@ -321,7 +326,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-1.5 shrink-0">
           {isAuthed ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent outline-none">
+              <DropdownMenuTrigger className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-white hover:bg-white/10 outline-none">
                 <Avatar className="h-7 w-7">
                   <AvatarFallback className="text-xs">
                     {initials}
@@ -361,7 +366,7 @@ export default function Navbar() {
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" className="px-2 text-sm">Sign in</Button>
+                <Button variant="ghost" className="px-2 text-sm text-white hover:bg-white/10 hover:text-white">Sign in</Button>
               </Link>
               <Link href="/signup">
                 <Button>Sign up</Button>
@@ -369,6 +374,10 @@ export default function Navbar() {
             </>
           )}
         </div>
+
+        {/* Light/Dark switch — sticky header, so the control is reachable on
+            every route (it used to live only on /syllabus/[programme]). */}
+        <ThemeToggle tone="navy" />
 
         {/* Mobile Menu - Enhanced for Mobile */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -397,9 +406,12 @@ export default function Navbar() {
                       <p className="text-xs text-muted-foreground">Veterinary Education Hub</p>
                     </div>
                   </div>
-                  <button onClick={() => setIsOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors">
-                    <X className="h-5 w-5" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <ThemeToggle tone="surface" />
+                    <button onClick={() => setIsOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors">
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
                 </div>
               </div>
 
