@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
@@ -179,6 +179,40 @@ export default function Navbar() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- menus are cleared in response to navigation
     closeAllMenus();
   }, [pathname]);
+
+  // Auto-hiding header: while the user drags the page down, the navbar
+  // releases from the top and scrolls away with the page; scrolling back up
+  // (or returning to the very top) brings it back. It never hides while a
+  // dropdown or the mobile sheet is open, so menus can't vanish mid-use.
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        const last = lastScrollY.current;
+        lastScrollY.current = y;
+        if (y <= 8 || y < last) {
+          // Scrolling up or back at the page top → show the navbar.
+          setHeaderHidden(false);
+          return;
+        }
+        if (y - last < 2) return; // ignore scroll jitter (trackpad wobble)
+        if (isOpen || Object.values(openMenus).some(Boolean)) return;
+        // Release only after the gold strip has scrolled off, so the
+        // header doesn't flicker in the first few pixels of a drag.
+        if (y > 120) setHeaderHidden(true);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [isOpen, openMenus]);
   const { data: session, status } = useSession();
 
   const isAuthed = status === "authenticated" && !!session?.user;
@@ -277,7 +311,14 @@ export default function Navbar() {
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header
+      className={`sticky top-0 z-50 w-full transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
+        headerHidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+      // Keyboard users reveal the navbar by tabbing into it even while it's
+      // scrolled out of view.
+      onFocus={() => setHeaderHidden(false)}
+    >
       {/* Ornamental top gradient */}
       <div className="h-[3px] w-full bg-gradient-to-r from-primary via-[#d4a843] to-primary va-gradient-animate" />
       <div className="border-b border-white/10 bg-[#0c4a6e] shadow-[0_4px_30px_rgba(2,132,199,0.07)]">
