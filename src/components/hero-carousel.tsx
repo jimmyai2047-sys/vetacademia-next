@@ -2,16 +2,18 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-// Kept to 6 slides: fewer downloads on mobile data, fewer dots to tab
-// through, same visual variety. Only the first slide is priority/eager —
-// the rest lazy-load on demand.
+// One slide per animal class the site teaches: domestic, birds, wild,
+// aquatic, carnivores, herbivores (+ penguins as a bonus). Only the
+// active + next slide mount at any time, so extra slides cost no extra
+// downloads on mobile data — only the first is priority/eager.
 const slides = [
-  { src: "/images/hero-vet-v2.webp", alt: "Veterinarian caring for cattle on a farm" },
-  { src: "/images/hero-zebu.webp", alt: "Zebu cattle in a field" },
-  { src: "/images/hero-goat.webp", alt: "Goat on a farm" },
-  { src: "/images/hero-cow.webp", alt: "Dairy cow in a green field" },
-  { src: "/images/hero-buffalo.webp", alt: "Water buffalo" },
-  { src: "/images/hero-dog.webp", alt: "Pet dog with veterinarian" },
+  { src: "/images/hero-domestic-goats.webp", alt: "Domestic goats — dairy goat herd on a hillside" },
+  { src: "/images/hero-birds-toucan.webp", alt: "Birds — mountain toucan perched beside orchids" },
+  { src: "/images/hero-wild-zebra.webp", alt: "Wild animals — zebra at sunset on the savanna" },
+  { src: "/images/hero-aquatic-jellyfish.webp", alt: "Aquatic animals — moon jellyfish drifting in the deep sea" },
+  { src: "/images/hero-carnivore-polar-bears.webp", alt: "Carnivorous animals — polar bear cubs on the sea ice" },
+  { src: "/images/hero-herbivore-elephant.webp", alt: "Herbivorous animals — elephant grazing on grass" },
+  { src: "/images/hero-penguins.webp", alt: "Adélie penguins diving from an iceberg in Antarctica" },
 ];
 
 export default function HeroCarousel() {
