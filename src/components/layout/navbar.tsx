@@ -335,7 +335,7 @@ export default function Navbar() {
             <Image
               src={logoSrc}
               alt="VetAcademia - Veterinary Education Platform"
-              className="relative h-11 sm:h-12 xl:h-16 2xl:h-[76px] w-auto object-contain object-left"
+              className="relative h-12 sm:h-14 xl:h-[84px] 2xl:h-[96px] w-auto object-contain object-left"
               width={160}
               height={56}
               priority
@@ -348,10 +348,10 @@ export default function Navbar() {
                 mobile too (ICAR keeps the name on the letterhead row); the
                 truncating lines keep it from crowding the menu trigger. */}
             <div className="min-w-0 border-l border-primary/10 pl-2 sm:pl-3">
-              <p className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-[#0c4a6e] xl:text-[24px] 2xl:text-[27px]">
+              <p className="truncate text-[18px] font-extrabold leading-tight tracking-tight text-[#0c4a6e] xl:text-[28px] 2xl:text-[32px]">
                 VetAcademia
               </p>
-              <p className="truncate text-[11px] leading-tight text-muted-foreground dark:text-[#64748b] xl:text-[13px] 2xl:text-[14px]">
+              <p className="truncate text-[12px] leading-tight text-muted-foreground dark:text-[#64748b] xl:text-[15px] 2xl:text-[16px]">
                 Veterinary Education &amp; Exam Preparation
               </p>
             </div>
