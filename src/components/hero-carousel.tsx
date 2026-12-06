@@ -2,10 +2,11 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-// One slide per animal class the site teaches: domestic, birds, wild,
-// aquatic, carnivores, herbivores (+ penguins as a bonus). Only the
-// active + next slide mount at any time, so extra slides cost no extra
-// downloads on mobile data — only the first is priority/eager.
+// One slide per animal class the site teaches: domestic, pets, poultry,
+// birds, wild (herbivores + carnivores), reptiles, aquatic (+ penguins
+// as a bonus). Only the active + next slide mount at any time, so extra
+// slides cost no extra downloads on mobile data — only the first is
+// priority/eager.
 const slides = [
   { src: "/images/hero-domestic-goats.webp", alt: "Domestic goats — dairy goat herd on a hillside" },
   { src: "/images/hero-birds-toucan.webp", alt: "Birds — mountain toucan perched beside orchids" },
@@ -13,6 +14,11 @@ const slides = [
   { src: "/images/hero-aquatic-jellyfish.webp", alt: "Aquatic animals — moon jellyfish drifting in the deep sea" },
   { src: "/images/hero-carnivore-polar-bears.webp", alt: "Carnivorous animals — polar bear cubs on the sea ice" },
   { src: "/images/hero-herbivore-elephant.webp", alt: "Herbivorous animals — elephant grazing on grass" },
+  { src: "/images/hero-pet-cat.webp", alt: "Pets — tabby cat with green eyes in close-up" },
+  { src: "/images/hero-poultry-rooster.webp", alt: "Poultry — rooster in close-up profile" },
+  { src: "/images/hero-reptile-chameleon.webp", alt: "Reptiles — panther chameleon on a branch" },
+  { src: "/images/hero-wild-lion.webp", alt: "Wild carnivorous animals — male lion at rest" },
+  { src: "/images/hero-birds-peacock.webp", alt: "Birds — peacock displaying its tail feathers" },
   { src: "/images/hero-penguins.webp", alt: "Adélie penguins diving from an iceberg in Antarctica" },
 ];
 
