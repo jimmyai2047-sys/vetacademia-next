@@ -352,7 +352,7 @@ export default async function ProgrammePage({
       }
     }
     return (
-      <Card key={subject.id} className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm hover:shadow-xl group flex flex-col">
+      <Card key={subject.id} className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white p-0 shadow-sm hover:shadow-xl group flex flex-col dark:text-[#101921]">
         <Link href={`/syllabus/${slug}/${subject.id}`} className="block relative h-48 overflow-hidden">
           <Image
             src={imageUrl}
@@ -387,9 +387,9 @@ export default async function ProgrammePage({
         </Link>
         <CardContent className="p-4 flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2 flex-wrap">
-            {subject.semester && <Badge variant="outline" className="text-xs">{subject.semester}</Badge>}
-            {subject.paper && <Badge variant="outline" className="text-xs">{subject.paper}</Badge>}
-            {subject.year && <Badge variant="outline" className="text-xs">{subject.year}</Badge>}
+            {subject.semester && <Badge variant="outline" className="text-xs dark:text-[#101921]">{subject.semester}</Badge>}
+            {subject.paper && <Badge variant="outline" className="text-xs dark:text-[#101921]">{subject.paper}</Badge>}
+            {subject.year && <Badge variant="outline" className="text-xs dark:text-[#101921]">{subject.year}</Badge>}
             {unlocked && <Badge className="bg-emerald-600 text-xs">Owned</Badge>}
             <SyllabusBookmarkButton subjectId={subject.id} />
           </div>
@@ -509,7 +509,7 @@ export default async function ProgrammePage({
               </p>
               <div className="space-y-4">
                 {Array.from(glanceGroups.entries()).map(([group, subs]) => (
-                  <div key={group} className="rounded-xl border border-primary/10 overflow-hidden bg-white">
+                  <div key={group} className="rounded-xl border border-primary/10 overflow-hidden bg-white dark:text-[#101921]">
                     <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent px-4 py-2.5 border-b border-primary/10">
                       <span className="font-semibold text-sm">{group}</span>
                       <span className="ml-2 text-xs text-muted-foreground">

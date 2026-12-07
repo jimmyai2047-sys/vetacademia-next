@@ -151,7 +151,7 @@ export default async function DemoPage() {
             const hasPreview =
               notes.length > 0 || mock.length > 0 || adaptive.length > 0 || pyq.length > 0 || flashCount > 0;
             return (
-              <Card key={p.slug} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white">
+              <Card key={p.slug} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white dark:text-[#101921]">
                 <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity" />
                 <CardHeader>
                   <div className="flex items-center gap-2">
@@ -165,7 +165,7 @@ export default async function DemoPage() {
                   {!hasPreview && (
                     <div className="rounded-xl border border-dashed border-primary/20 bg-muted/20 p-4 text-center">
                       <p className="text-sm font-medium">Free preview coming soon</p>
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground dark:text-[#101921]">
                         Sample content for this programme is being prepared — enroll now to get full access at launch.
                       </p>
                     </div>
@@ -178,7 +178,7 @@ export default async function DemoPage() {
                       </div>
                       <p className="text-sm font-medium">{n.title}</p>
                       {n.content ? (
-                        <div className="mt-1 text-xs text-muted-foreground">
+                        <div className="mt-1 text-xs text-muted-foreground dark:text-[#101921]">
                           <ProtectedHtml html={n.content} />
                         </div>
                       ) : null}
@@ -187,7 +187,7 @@ export default async function DemoPage() {
                           href={noteAsset.get(n.id) as string}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors dark:text-[#101921]"
                         >
                           <Download className="h-3.5 w-3.5" /> Open file
                         </a>
@@ -233,6 +233,7 @@ export default async function DemoPage() {
                     planSlug={p.slug}
                     title={`Unlock all ${p.label} content`}
                     message="Enroll to access the complete syllabus, all mock & adaptive tests, papers and flashcards."
+                    className="dark:text-[#101921]"
                   />
                 </div>
               </Card>
@@ -247,9 +248,9 @@ export default async function DemoPage() {
       {demoChapters.length > 0 && (
         <section className="mb-12">
           <div className="flex items-center gap-3 mb-6">
-            <span className="h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e]" /></span>
+            <span className="h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></span>
             <h2 className="text-2xl font-bold">Free Chapters</h2>
-            <Badge className="bg-[#0c4a6e] hover:bg-[#082f49] rounded-full">No login needed</Badge>
+            <Badge className="bg-[#0c4a6e] hover:bg-[#082f49] rounded-full text-white">No login needed</Badge>
             <span className="h-px flex-1 bg-gradient-to-r from-[#0c4a6e]/10 to-transparent ml-2 hidden sm:block" />
           </div>
           <div className="grid md:grid-cols-2 gap-4">
@@ -257,7 +258,7 @@ export default async function DemoPage() {
               <Link
                 key={c.id}
                 href={`/reader/${c.id}`}
-                className="group flex items-center gap-3 rounded-[1.25rem] border border-primary/10 bg-white p-4 shadow-sm hover:shadow-md hover:border-primary/30 transition-all"
+                className="group flex items-center gap-3 rounded-[1.25rem] border border-primary/10 bg-white p-4 shadow-sm hover:shadow-md hover:border-primary/30 transition-all dark:text-[#101921]"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0c4a6e] to-[#0284c7] text-white shadow-sm">
                   <BookOpen className="h-5 w-5" />
@@ -293,7 +294,7 @@ export default async function DemoPage() {
             const pyq = mockTests.filter((t) => t.track === e.track && t.kind === "PREVIOUS_YEAR");
             const hasPreview = mats.length > 0 || mock.length > 0 || pyq.length > 0;
             return (
-              <Card key={e.slug} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white">
+              <Card key={e.slug} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white dark:text-[#101921]">
                 <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity" />
                 <CardHeader>
                   <Badge variant="secondary" className="rounded-full w-fit gap-1"><Star className="h-3 w-3 text-[#d4a843]" /> Exam</Badge>
@@ -305,7 +306,7 @@ export default async function DemoPage() {
                   {!hasPreview && (
                     <div className="rounded-xl border border-dashed border-primary/20 bg-muted/20 p-4 text-center">
                       <p className="text-sm font-medium">Free preview coming soon</p>
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground dark:text-[#101921]">
                         Sample content for this exam is being prepared — enroll now for full access.
                       </p>
                     </div>
@@ -323,7 +324,7 @@ export default async function DemoPage() {
                         {m.title.replace(/^\[DEMO\]\s*/i, "")}
                       </p>
                       {m.description && (
-                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2 dark:text-[#101921]">
                           {m.description}
                         </p>
                       )}
@@ -337,7 +338,7 @@ export default async function DemoPage() {
                           href={(examAsset.get(m.id) || m.externalUrl) as string}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors dark:text-[#101921]"
                         >
                           <Download className="h-3.5 w-3.5" />
                           Open {m.externalUrl && !m.fileUrl ? "link" : m.type}
@@ -369,6 +370,7 @@ export default async function DemoPage() {
                     }
                     title={`Unlock all ${e.label} preparation`}
                     message="Enroll to access the full exam library, mock tests and previous year papers."
+                    className="dark:text-[#101921]"
                   />
                 </div>
               </Card>

@@ -31,7 +31,7 @@ export default function ExamCountdown() {
       {exams.map((e) => {
         const d = daysLeft(e.date);
         return (
-          <Card key={e.id} className="rounded-[1.25rem] border-primary/5 bg-white shadow-sm text-center overflow-hidden">
+          <Card key={e.id} className="rounded-[1.25rem] border-primary/5 bg-white shadow-sm text-center overflow-hidden dark:text-[#101921]">
             <div className="h-1 bg-gradient-to-r from-primary to-blue-500" />
             <CardContent className="p-4">
               <div className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
@@ -41,7 +41,7 @@ export default function ExamCountdown() {
               <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
                 <Clock className="h-3.5 w-3.5" /> {d} days left
               </div>
-              <Badge variant="outline" className="mt-2 rounded-full text-[10px]">{d < 30 ? "Upcoming" : d < 90 ? "Prepare" : "Plan"}</Badge>
+              <Badge variant="outline" className="mt-2 rounded-full text-[10px] dark:text-[#101921]">{d < 30 ? "Upcoming" : d < 90 ? "Prepare" : "Plan"}</Badge>
             </CardContent>
           </Card>
         );

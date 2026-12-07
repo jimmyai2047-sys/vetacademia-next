@@ -88,7 +88,7 @@ export default function SavedPage() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4 pb-12 max-w-3xl">
           <div className="flex items-center justify-center gap-2 mb-6">

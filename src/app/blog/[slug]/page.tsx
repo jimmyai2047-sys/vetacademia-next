@@ -105,11 +105,11 @@ export default async function BlogPostPage({
           </span>
         </div>
 
-        <div className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm">
+        <div className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm dark:text-[#101921]">
           <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
           <div className="p-6 md:p-8">
             <SanitizedHtml
-              className="prose prose-sm md:prose-base max-w-none text-foreground/90 leading-relaxed"
+              className="prose prose-sm md:prose-base max-w-none text-foreground/90 leading-relaxed dark:text-[#101921]"
               html={post.content ?? ""}
             />
           </div>

@@ -465,7 +465,7 @@ export default async function ExamPage({
         {/* ========== VETERINARY OFFICER / SURGEON — Section ========== */}
         <section
           id="veterinary-officer"
-          className="scroll-mt-24 rounded-[1.75rem] border border-[#0c4a6e]/15 bg-gradient-to-br from-[#0c4a6e]/[0.05] via-white to-white shadow-sm overflow-hidden mb-10"
+          className="scroll-mt-24 rounded-[1.75rem] border border-[#0c4a6e]/15 bg-gradient-to-br from-[#0c4a6e]/[0.05] via-white dark:via-white/5 to-white dark:to-white/5 shadow-sm overflow-hidden mb-10"
         >
           <div className="h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0c4a6e]" />
           <div className="p-6 md:p-8">
@@ -475,9 +475,9 @@ export default async function ExamPage({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h2 className="text-2xl font-extrabold text-[#082f49]">Veterinary Officer / Veterinary Surgeon</h2>
+                  <h2 className="text-2xl font-extrabold text-[#082f49] dark:text-[#cbd5e1]">Veterinary Officer / Veterinary Surgeon</h2>
                   <Badge className="bg-[#0c4a6e] text-white border-0 rounded-full">V.O. / V.S. - B.V.Sc</Badge>
-                  <Badge variant="outline" className="rounded-full border-[#0c4a6e]/25 text-[#0c4a6e]">PSC</Badge>
+                  <Badge variant="outline" className="rounded-full border-[#0c4a6e]/25 text-[#0c4a6e] dark:text-[#7dd3fc]">PSC</Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   B.V.Sc & A.H. syllabus पर आधारित — State & Central PSC के लिए। General Knowledge के साथ-साथ सभी veterinary subjects।
@@ -509,7 +509,7 @@ export default async function ExamPage({
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                      <FileText className="h-5 w-5 text-[#0c4a6e]" />
+                      <FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">Previous Year Papers — V.O.</CardTitle>
@@ -532,7 +532,7 @@ export default async function ExamPage({
                   <CardHeader>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                        <FileText className="h-5 w-5 text-[#0c4a6e]" />
+                        <FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                       </div>
                       <div>
                         <CardTitle className="text-base">Prev. Papers as Mock — V.O.</CardTitle>
@@ -565,7 +565,7 @@ export default async function ExamPage({
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                      <BookOpen className="h-5 w-5 text-[#0c4a6e]" />
+                      <BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">Study Materials — V.O.</CardTitle>
@@ -581,7 +581,7 @@ export default async function ExamPage({
                   ) : (
                     <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
                       {voMaterials.map((m) => (
-                        <div key={m.id} className="p-3 rounded-xl border bg-white space-y-2">
+                        <div key={m.id} className="p-3 rounded-xl border bg-white space-y-2 dark:text-[#101921]">
                           <div>
                             <div className="font-semibold text-sm">{m.title}</div>
                             <div className="text-xs text-muted-foreground">{m.type}{m.subject ? ` · ${m.subject}` : ""}{m.topic ? ` → ${m.topic}` : ""}</div>
@@ -621,7 +621,7 @@ export default async function ExamPage({
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                      <Brain className="h-5 w-5 text-[#0c4a6e]" />
+                      <Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">Mock & Adaptive — V.O.</CardTitle>
@@ -674,17 +674,17 @@ export default async function ExamPage({
               )}
 
               {/* VO Subjects */}
-              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15">
+              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15 dark:border-white/10">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Subjects — V.O. / V.S. (B.V.Sc & A.H.)</CardTitle><CardDescription>B.V.Sc programme + General Knowledge</CardDescription></div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {voSubjects.map((d) => (
-                      <Link key={d.slug} href={`/examinations/${exam}/${d.slug}`} className="px-3 py-1.5 rounded-xl border bg-white text-sm hover:bg-[#0c4a6e]/5 hover:border-[#0c4a6e]/20 transition-colors">
+                      <Link key={d.slug} href={`/examinations/${exam}/${d.slug}`} className="px-3 py-1.5 rounded-xl border bg-white text-sm hover:bg-[#0c4a6e]/5 hover:border-[#0c4a6e]/20 transition-colors dark:text-[#101921]">
                         {d.name}
                       </Link>
                     ))}
@@ -699,7 +699,7 @@ export default async function ExamPage({
         {/* ========== LIVESTOCK ASSISTANT — Section ========== */}
         <section
           id="livestock-assistant"
-          className="scroll-mt-24 rounded-[1.75rem] border border-[#0c4a6e]/15 bg-gradient-to-br from-[#0c4a6e]/[0.05] via-white to-white shadow-sm overflow-hidden mb-10"
+          className="scroll-mt-24 rounded-[1.75rem] border border-[#0c4a6e]/15 bg-gradient-to-br from-[#0c4a6e]/[0.05] via-white dark:via-white/5 to-white dark:to-white/5 shadow-sm overflow-hidden mb-10"
         >
           <div className="h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7]" />
           <div className="p-6 md:p-8">
@@ -709,13 +709,13 @@ export default async function ExamPage({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h2 className="text-2xl font-extrabold text-[#082f49]">Livestock Assistant</h2>
+                  <h2 className="text-2xl font-extrabold text-[#082f49] dark:text-[#cbd5e1]">Livestock Assistant</h2>
                   <Badge className="bg-[#0c4a6e] text-white border-0 rounded-full">L.S.A. — Diploma</Badge>
-                  <Badge variant="outline" className="rounded-full border-[#0c4a6e]/25 text-[#0c4a6e]">RSSB</Badge>
+                  <Badge variant="outline" className="rounded-full border-[#0c4a6e]/25 text-[#0c4a6e] dark:text-[#7dd3fc]">RSSB</Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Rajasthan LSA — AHDP core (RAJUVAS) + Rajasthan GK, RSSB pattern.{" "}
-                  <Link href="/examinations/paravet-jobs" className="font-bold text-[#0c4a6e] hover:underline">
+                  <Link href="/examinations/paravet-jobs" className="font-bold text-[#0c4a6e] hover:underline dark:text-[#7dd3fc]">
                     Other states (VLDA • AVFO • Pharmacist • VFA) →
                   </Link>
                 </p>
@@ -740,9 +740,9 @@ export default async function ExamPage({
             </div>
 
             <div className="grid lg:grid-cols-2 gap-6">
-              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15 bg-gradient-to-r from-[#0c4a6e]/[0.05] via-white to-[#0284c7]/[0.04]">
+              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15 bg-gradient-to-r from-[#0c4a6e]/[0.05] via-white dark:via-white/5 to-[#0284c7]/[0.04]">
                 <CardContent className="p-4 md:p-5">
-                  <p className="text-sm font-bold text-[#082f49]">
+                  <p className="text-sm font-bold text-[#082f49] dark:text-[#cbd5e1]">
                     Other states? Same core, different post —{" "}
                     <Link href="/examinations/paravet-jobs" className="underline hover:text-[#0c4a6e]">
                       open the Paravet State Jobs hub →
@@ -753,7 +753,7 @@ export default async function ExamPage({
                       <Link
                         key={j.slug}
                         href={`/examinations/paravet-jobs#${j.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-1.5 text-xs font-bold hover:border-[#0c4a6e] hover:bg-[#0c4a6e] hover:text-white transition-all"
+                        className="inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-1.5 text-xs font-bold hover:border-[#0c4a6e] hover:bg-[#0c4a6e] hover:text-white transition-all dark:text-[#101921]"
                       >
                         {j.stateCode} • {j.postShort}
                         <span className="font-normal opacity-70">{j.recruitingBody}</span>
@@ -765,7 +765,7 @@ export default async function ExamPage({
               <Card className="rounded-[1.25rem]">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Previous Year Papers — L.S.A.</CardTitle><CardDescription>Diploma level actual papers (LSA track)</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -778,7 +778,7 @@ export default async function ExamPage({
                 <Card className="rounded-[1.25rem]">
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e]" /></div>
+                      <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                       <div><CardTitle className="text-base">Prev. Papers as Mock — L.S.A.</CardTitle><CardDescription>Timed mock • LSA track</CardDescription></div>
                     </div>
                   </CardHeader>
@@ -802,7 +802,7 @@ export default async function ExamPage({
               <Card className="rounded-[1.25rem]">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Study Materials — L.S.A.</CardTitle><CardDescription>PPT • PDF • Video • Audio (LSA / Diploma)</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -814,7 +814,7 @@ export default async function ExamPage({
                   ) : (
                     <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
                       {lsaMaterials.map((m) => (
-                        <div key={m.id} className="p-3 rounded-xl border bg-white space-y-2">
+                        <div key={m.id} className="p-3 rounded-xl border bg-white space-y-2 dark:text-[#101921]">
                           <div>
                             <div className="font-semibold text-sm">{m.title}</div>
                             <div className="text-xs text-muted-foreground">{m.type}{m.subject ? ` · ${m.subject}` : ""}{m.topic ? ` → ${m.topic}` : ""}</div>
@@ -852,7 +852,7 @@ export default async function ExamPage({
               <Card className="rounded-[1.25rem]">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><Brain className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Mock & Adaptive — L.S.A.</CardTitle><CardDescription>Diploma level timed tests</CardDescription></div>
                   </div>
                 </CardHeader>
@@ -899,17 +899,17 @@ export default async function ExamPage({
                 </Card>
               )}
 
-              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15">
+              <Card className="rounded-[1.25rem] lg:col-span-2 border-[#0c4a6e]/15 dark:border-white/10">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><ShieldCheck className="h-5 w-5 text-[#0c4a6e]" /></div>
+                    <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center"><ShieldCheck className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" /></div>
                     <div><CardTitle className="text-base">Subjects — L.S.A. (Diploma)</CardTitle><CardDescription>Diploma programme + Rajasthan GK</CardDescription></div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {lsaSubjects.map((d) => (
-                      <Link key={d.slug} href={`/examinations/${exam}/${d.slug}`} className="px-3 py-1.5 rounded-xl border bg-white text-sm hover:bg-[#0c4a6e]/5 hover:border-[#0c4a6e]/20 transition-colors">
+                      <Link key={d.slug} href={`/examinations/${exam}/${d.slug}`} className="px-3 py-1.5 rounded-xl border bg-white text-sm hover:bg-[#0c4a6e]/5 hover:border-[#0c4a6e]/20 transition-colors dark:text-[#101921]">
                         {d.name}
                       </Link>
                     ))}
@@ -1085,8 +1085,8 @@ export default async function ExamPage({
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-70" />
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0c4a6e]/10 border border-[#0c4a6e]/15 flex items-center justify-center shadow-sm">
-                <BookOpen className="h-5 w-5 text-[#0c4a6e]" />
+              <div className="w-10 h-10 rounded-xl bg-[#0c4a6e]/10 border border-[#0c4a6e]/15 dark:border-white/10 flex items-center justify-center shadow-sm">
+                <BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
               </div>
               <div>
                 <CardTitle className="tracking-tight">Study Material</CardTitle>
@@ -1222,7 +1222,7 @@ export default async function ExamPage({
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                  <FileText className="h-5 w-5 text-[#0c4a6e]" />
+                  <FileText className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 </div>
                 <div>
                   <CardTitle>
@@ -1273,7 +1273,7 @@ export default async function ExamPage({
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                  <Brain className="h-5 w-5 text-[#0c4a6e]" />
+                  <Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 </div>
                 <div>
                   <CardTitle>

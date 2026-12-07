@@ -6,6 +6,7 @@ import Providers from "@/components/providers";
 import SiteLanguageProvider from "@/components/site-language-context";
 import Navbar from "@/components/layout/navbar";
 import UtilityBar from "@/components/layout/utility-bar";
+import { ThemeInit } from "@/components/theme-toggle";
 import FooterSwitch from "@/components/layout/footer-switch";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
 import PwaRegister from "@/components/pwa-register";
@@ -164,6 +165,7 @@ export default function RootLayout({
         <TooltipProvider>
           <Providers>
             <SiteLanguageProvider>
+              <ThemeInit />
               <a
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-primary focus:outline-none"

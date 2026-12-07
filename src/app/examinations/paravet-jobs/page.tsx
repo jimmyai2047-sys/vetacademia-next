@@ -37,7 +37,7 @@ export default function ParavetJobsPage() {
       {/* How it works */}
       <div className="mt-6 grid md:grid-cols-2 gap-4">
         <div className="rounded-[1.5rem] border border-primary/20 bg-gradient-to-br from-primary/[0.07] via-white to-[#d4a843]/10 p-5">
-          <p className="flex items-center gap-2 text-sm font-extrabold text-[#0c4a6e]">
+          <p className="flex items-center gap-2 text-sm font-extrabold text-[#0c4a6e] dark:text-[#7dd3fc]">
             <BookOpen className="h-4 w-4" /> Step 1 — Common core (live now, all states)
           </p>
           <p className="mt-1.5 text-[13px] text-muted-foreground">
@@ -65,7 +65,7 @@ export default function ParavetJobsPage() {
           <a
             key={j.slug}
             href={`#${j.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white px-3 py-1.5 text-xs font-bold hover:border-primary/40 hover:bg-primary hover:text-white transition-all"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white px-3 py-1.5 text-xs font-bold hover:border-primary/40 hover:bg-primary hover:text-white transition-all dark:text-[#101921]"
           >
             {j.stateCode} • {j.postShort}
           </a>
@@ -115,7 +115,7 @@ export default function ParavetJobsPage() {
                   <span>Exam: {j.postShort} • {j.recruitingBody} • {j.gkPaper}</span>
                 </p>
                 {j.note && (
-                  <p className="rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
+                  <p className="rounded-lg bg-primary/[0.05] border border-primary/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942] dark:text-[#cbd5e1]">
                     {j.note}
                   </p>
                 )}
@@ -128,7 +128,7 @@ export default function ParavetJobsPage() {
                   </Button>
                 </Link>
                 <Link href={j.prepHref ?? `/prepare?tab=LSA&state=${j.slug}`}>
-                  <Button size="sm" className="w-full text-[11px] px-1 bg-[#0c4a6e] hover:bg-[#082f49]">
+                  <Button size="sm" className="w-full text-[11px] px-1 bg-[#0c4a6e] hover:bg-[#082f49] text-white">
                     Prepare <ChevronRight className="h-3 w-3 ml-0.5" />
                   </Button>
                 </Link>

@@ -151,13 +151,13 @@ export default async function PricingPage({
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.02] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.02] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4 py-8">
           <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-primary/10 bg-white px-4 py-3 shadow-sm max-w-3xl">
             <ListFilter className="h-4 w-4 mt-0.5 text-primary shrink-0" />
             <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">Three steps:</span>{" "}
+              <span className="font-semibold text-foreground dark:text-[#101921]">Three steps:</span>{" "}
               choose your programme, choose the year or subject, then the validity.
               Only the matching plans are listed — no endless wall of options.
             </p>

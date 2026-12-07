@@ -624,6 +624,14 @@ html.va-admin body * {
   outline-offset: 2px;
 }
 
+/* ── ICAR-style letterhead ────────────────────────────────────────────────
+   White logo block laid over the navy header band, cut with ICAR's diagonal
+   right edge. It stays white in both themes so the dark crest always has
+   contrast (it used to sink into the dark band in dark mode). */
+.va-letterhead {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 0 100%);
+}
+
 /* ── Highly Decorative Utilities ─────────────────────────────────────── */
 @keyframes va-float {
   0%, 100% { transform: translateY(0px); }
@@ -747,6 +755,41 @@ html.va-admin body * {
 }
 /* Highlighted callouts authored as blockquote + strong lead-in */
 .chapter-content blockquote p { margin: 0.3em 0; }
+
+/* Chapter content rendered on solid-white cards: --foreground flips light in
+   dark mode but the surface stays white — pin the text back to ink. Boxes
+   carrying their own flipped background (figcaption/blockquote/pre/code) keep
+   their original light colors. */
+.dark .bg-white .chapter-content,
+.dark .dark\:bg-white .chapter-content,
+.dark .bg-white .chapter-content h3,
+.dark .dark\:bg-white .chapter-content h3,
+.dark .bg-white .chapter-content h4,
+.dark .dark\:bg-white .chapter-content h4,
+.dark .bg-white .chapter-content strong,
+.dark .dark\:bg-white .chapter-content strong,
+.dark .bg-white .chapter-content b,
+.dark .dark\:bg-white .chapter-content b,
+.dark .bg-white .chapter-content th,
+.dark .dark\:bg-white .chapter-content th,
+.dark .bg-white .chapter-content td,
+.dark .dark\:bg-white .chapter-content td {
+  color: #101921;
+}
+.dark .bg-white .chapter-content figcaption strong,
+.dark .dark\:bg-white .chapter-content figcaption strong,
+.dark .bg-white .chapter-content figcaption b,
+.dark .dark\:bg-white .chapter-content figcaption b,
+.dark .bg-white .chapter-content blockquote strong,
+.dark .dark\:bg-white .chapter-content blockquote strong,
+.dark .bg-white .chapter-content blockquote b,
+.dark .dark\:bg-white .chapter-content blockquote b,
+.dark .bg-white .chapter-content pre,
+.dark .dark\:bg-white .chapter-content pre,
+.dark .bg-white .chapter-content code,
+.dark .dark\:bg-white .chapter-content code {
+  color: var(--foreground);
+}
 
 /* ── Mobile UX Enhancements ─────────────────────────────────────────── */
 @media (max-width: 640px) {

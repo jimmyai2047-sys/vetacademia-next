@@ -153,7 +153,7 @@ export default async function BooksPage({
       </div>
 
       <section className="relative overflow-hidden py-8 md:py-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.02] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.02] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4">
           {/* Level filter - decorative pill bar */}

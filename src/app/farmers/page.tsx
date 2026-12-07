@@ -178,7 +178,7 @@ export default async function FarmersPage({
         {/* Quick Tools */}
         <div className="mt-6">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5">
+            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/40 gap-1.5">
               <Sparkles className="h-3.5 w-3.5" /> {t.quickTools}
             </Badge>
             <span className="text-xs text-muted-foreground">{t.quickToolsSub}</span>
@@ -236,7 +236,7 @@ export default async function FarmersPage({
         {/* Farm guides (filtered) — legacy static project reports removed, use Generated Report builder above */}
         <div id="guides-reports" className="scroll-mt-20">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] border-[#d4a843]/40 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t.curated}</Badge>
+            <Badge variant="secondary" className="rounded-full bg-[#d4a843]/15 text-[#8a6d1b] dark:text-[#e6c76a] border-[#d4a843]/40 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t.curated}</Badge>
             <span className="text-xs text-muted-foreground">{t.filterHint}</span>
           </div>
           <FarmersExplorer
@@ -262,7 +262,7 @@ export default async function FarmersPage({
 
         {/* Vaccination Schedule — dedicated section */}
         <Section id="vaccination" title={t.vaccTitle} desc={t.vaccDesc}>
-          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-60" />
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -307,7 +307,7 @@ export default async function FarmersPage({
 
         {/* Deworming Schedule — dedicated section */}
         <Section id="deworming" title={t.dewTitle} desc={t.dewDesc}>
-          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0369a1] via-[#d4a843] to-[#0c4a6e] opacity-60" />
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -433,7 +433,7 @@ function Stat({
   label: string;
 }) {
   return (
-    <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+    <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-0 group-hover:opacity-100 transition-opacity" />
       <CardContent className="p-4">
         <div className="flex items-center gap-3">

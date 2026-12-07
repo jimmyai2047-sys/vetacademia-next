@@ -1,24 +1,27 @@
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default function EnrollCta({
   planSlug,
   title = "Premium Content",
   message,
   to = "pricing",
+  className,
 }: {
   planSlug: string;
   title?: string;
   message?: string;
   to?: "pricing" | "checkout";
+  className?: string;
 }) {
   const href =
     to === "checkout"
       ? `/checkout?plan=${encodeURIComponent(planSlug)}`
       : `/pricing?plan=${encodeURIComponent(planSlug)}`;
   return (
-    <Card className="border-primary/30 bg-primary/5">
+    <Card className={cn("border-primary/30 bg-primary/5", className)}>
       <CardContent className="p-8 text-center space-y-4">
         <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
           <Lock className="h-6 w-6 text-primary" />

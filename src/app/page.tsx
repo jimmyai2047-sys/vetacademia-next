@@ -69,37 +69,6 @@ const programmes = [
   },
 ];
 
-const features = [
-  {
-    icon: "Brain",
-    title: "Mock Tests",
-    description: "500+ mock tests with rank analytics, timed PYQs and adaptive retests",
-    href: "/mock-tests",
-    image: "/images/features-mocktest.webp",
-  },
-  {
-    icon: "FileText",
-    title: "Study Materials",
-    description: "Syllabus-mapped notes, PDFs and video lessons — EN + हिंदी, offline-ready",
-    href: "/study-materials",
-    image: "/images/features-study.webp",
-  },
-  {
-    icon: "Users",
-    title: "Expert Consultation",
-    description: "1:1 doubt sessions with verified vets — qualifications listed up front",
-    href: "/experts",
-    image: "/images/features-experts.webp",
-  },
-  {
-    icon: "BookOpen",
-    title: "Syllabus",
-    description: "Chapter-wise AHDP, B.V.Sc, M.V.Sc & Ph.D curriculum mapped to VCI & ICAR",
-    href: "/syllabus",
-    image: "/images/bvsc.webp",
-  },
-];
-
 const FALLBACK_TESTIMONIALS = [
   {
     id: "fallback-1",
@@ -168,6 +137,29 @@ const getHomeTestimonials = unstable_cache(
   },
   ["home-testimonials"],
   { revalidate: 120 }
+);
+
+// Real average rating from approved testimonials — the homepage previously
+// hardcoded 4.8 while /testimonials computed the true average (4.9), so the
+// two pages disagreed. Fallback matches the testimonials page's fallback.
+const getHomeRating = unstable_cache(
+  async () => {
+    try {
+      const r = await prisma.testimonial.aggregate({
+        where: { isApproved: true },
+        _avg: { rating: true },
+        _count: true,
+      });
+      return {
+        avg: r._count > 0 && r._avg.rating != null ? r._avg.rating.toFixed(1) : "4.8",
+        count: r._count,
+      };
+    } catch {
+      return { avg: "4.8", count: 0 };
+    }
+  },
+  ["home-rating"],
+  { revalidate: 3600 }
 );
 
 const getHomePosts = unstable_cache(
@@ -374,7 +366,7 @@ const getHomeExperts = unstable_cache(
 );
 
 export default async function HomePage() {
-  const [testimonials, posts, liveStats, cheapest, experts, books, events, videoCount] =
+  const [testimonials, posts, liveStats, cheapest, experts, books, events, videoCount, rating] =
     await Promise.all([
       getHomeTestimonials(),
       getHomePosts(),
@@ -384,6 +376,7 @@ export default async function HomePage() {
       getHomeBooks(),
       getHomeEvents(),
       getHomeVideoCount(),
+      getHomeRating(),
     ]);
 
   const featured = testimonials.length > 0 ? testimonials : FALLBACK_TESTIMONIALS;
@@ -432,7 +425,6 @@ export default async function HomePage() {
   return (
     <HomePageClient
       programmes={programmes}
-      features={features}
       liveStats={liveStats}
       cheapest={cheapest}
       experts={clientExperts}
@@ -443,6 +435,7 @@ export default async function HomePage() {
       books={books}
       events={events}
       media={{ photoCount: GALLERY_PHOTO_COUNT, videoCount }}
+      rating={rating}
       EXPERT_COUNT_SOURCE_NOTE={EXPERT_COUNT_SOURCE_NOTE}
     />
   );

@@ -88,7 +88,7 @@ export default async function StudyMaterialsPage() {
           <Card key={s.label} className="va-card-hover rounded-[1.2rem] border-primary/5 bg-white/70 backdrop-blur shadow-sm text-center">
             <CardContent className="p-3">
               <div className="text-lg font-extrabold text-primary">{s.value}</div>
-              <div className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{s.label}</div>
+              <div className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground dark:text-[#101921]">{s.label}</div>
             </CardContent>
           </Card>
         ))}

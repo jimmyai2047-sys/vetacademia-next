@@ -2,16 +2,24 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-// Kept to 6 slides: fewer downloads on mobile data, fewer dots to tab
-// through, same visual variety. Only the first slide is priority/eager —
-// the rest lazy-load on demand.
+// One slide per animal class the site teaches: domestic, pets, poultry,
+// birds, wild (herbivores + carnivores), reptiles, aquatic (+ penguins
+// as a bonus). Only the active + next slide mount at any time, so extra
+// slides cost no extra downloads on mobile data — only the first is
+// priority/eager.
 const slides = [
-  { src: "/images/hero-vet-v2.webp", alt: "Veterinarian caring for cattle on a farm" },
-  { src: "/images/hero-zebu.webp", alt: "Zebu cattle in a field" },
-  { src: "/images/hero-goat.webp", alt: "Goat on a farm" },
-  { src: "/images/hero-cow.webp", alt: "Dairy cow in a green field" },
-  { src: "/images/hero-buffalo.webp", alt: "Water buffalo" },
-  { src: "/images/hero-dog.webp", alt: "Pet dog with veterinarian" },
+  { src: "/images/hero-domestic-goats.webp", alt: "Domestic goats — dairy goat herd on a hillside" },
+  { src: "/images/hero-birds-toucan.webp", alt: "Birds — mountain toucan perched beside orchids" },
+  { src: "/images/hero-wild-zebra.webp", alt: "Wild animals — zebra at sunset on the savanna" },
+  { src: "/images/hero-aquatic-jellyfish.webp", alt: "Aquatic animals — moon jellyfish drifting in the deep sea" },
+  { src: "/images/hero-carnivore-polar-bears.webp", alt: "Carnivorous animals — polar bear cubs on the sea ice" },
+  { src: "/images/hero-herbivore-elephant.webp", alt: "Herbivorous animals — elephant grazing on grass" },
+  { src: "/images/hero-pet-cat.webp", alt: "Pets — tabby cat with green eyes in close-up" },
+  { src: "/images/hero-poultry-rooster.webp", alt: "Poultry — rooster in close-up profile" },
+  { src: "/images/hero-reptile-chameleon.webp", alt: "Reptiles — panther chameleon on a branch" },
+  { src: "/images/hero-wild-lion.webp", alt: "Wild carnivorous animals — male lion at rest" },
+  { src: "/images/hero-birds-peacock.webp", alt: "Birds — peacock displaying its tail feathers" },
+  { src: "/images/hero-penguins.webp", alt: "Adélie penguins diving from an iceberg in Antarctica" },
 ];
 
 export default function HeroCarousel() {
@@ -51,13 +59,12 @@ export default function HeroCarousel() {
         );
       })}
       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/5 to-transparent pointer-events-none" />
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1" role="tablist" aria-label="Hero images">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1" role="group" aria-label="Hero images">
         {slides.map((s, i) => (
           <button
             key={s.src}
             type="button"
-            role="tab"
-            aria-selected={i === idx}
+            aria-current={i === idx}
             aria-label={`Show image ${i + 1} of ${slides.length}: ${s.alt}`}
             onClick={() => setIdx(i)}
             className="flex items-center justify-center p-2 -m-0.5"

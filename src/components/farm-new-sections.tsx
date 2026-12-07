@@ -14,7 +14,7 @@ import { FARM_CALENDAR } from "@/data/farm-calendar";
 
 function TableCard({ children }: { children: React.ReactNode }) {
   return (
-    <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white">
+    <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm bg-white dark:text-[#101921]">
       <CardContent className="p-0">
         <div className="overflow-x-auto">{children}</div>
       </CardContent>
@@ -81,13 +81,13 @@ export function FarmBreeding() {
           </tbody>
         </table>
       </TableCard>
-      <Card className="rounded-[1.5rem] border-amber-200 bg-amber-50/60 shadow-sm">
+      <Card className="rounded-[1.5rem] border-amber-200 bg-amber-50/60 dark:bg-white/5 shadow-sm">
         <CardContent className="p-5">
           <h3 className="font-bold text-sm mb-3">{t.aiTipsTitle}</h3>
           <ul className="space-y-2.5">
             {AI_TIPS.map((tip, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#0c4a6e]" />
+                <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 <FarmText text={tip} lang={lang} />
               </li>
             ))}
@@ -103,7 +103,7 @@ export function FarmEmergency() {
   return (
     <div className="grid md:grid-cols-3 gap-4">
       {EMERGENCY_CONTACTS.map((c) => (
-        <Card key={c.number} className="rounded-[1.5rem] border-red-200 bg-red-50/60 shadow-sm overflow-hidden">
+        <Card key={c.number} className="rounded-[1.5rem] border-red-200 bg-red-50/60 dark:bg-white/5 shadow-sm overflow-hidden">
           <CardContent className="p-5 text-center">
             <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white shadow">
               <Phone className="h-5 w-5" />
@@ -136,7 +136,7 @@ export function FarmCalendar() {
         </thead>
         <tbody>
           {FARM_CALENDAR.map((m, i) => (
-            <tr key={m.month} className={`border-b last:border-0 hover:bg-accent/50 align-top ${i % 2 ? "bg-muted/20" : ""}`}>
+            <tr key={m.month} className={`border-b last:border-0 hover:bg-accent/50 align-top ${i % 2 ? "bg-muted/20 dark:bg-transparent" : ""}`}>
               <td className="p-4">
                 <Badge variant="secondary" className="rounded-full whitespace-nowrap">
                   <FarmText text={m.month} lang={lang} />

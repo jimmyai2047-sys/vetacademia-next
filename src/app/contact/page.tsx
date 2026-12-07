@@ -40,12 +40,12 @@ export default function ContactPage() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4 max-w-7xl pb-8">
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#0369a1] to-[#0c4a6e] opacity-60 group-hover:opacity-100 transition-opacity" />
               <CardContent className="p-6 flex items-start gap-4 relative">
                 <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-[#0c4a6e]/10 blur-2xl opacity-60 pointer-events-none" />
@@ -64,7 +64,7 @@ export default function ContactPage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#0284c7] opacity-60 group-hover:opacity-100 transition-opacity" />
               <CardContent className="p-6 flex items-start gap-4 relative">
                 <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-[#0284c7]/10 blur-2xl opacity-60 pointer-events-none" />
@@ -83,7 +83,7 @@ export default function ContactPage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#d4a843] via-[#b8862b] to-[#d4a843] opacity-60 group-hover:opacity-100 transition-opacity" />
               <CardContent className="p-6 flex items-start gap-4 relative">
                 <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-[#d4a843]/15 blur-2xl opacity-60 pointer-events-none" />
@@ -105,7 +105,7 @@ export default function ContactPage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0e7490] via-[#0369a1] to-[#0e7490] opacity-60 group-hover:opacity-100 transition-opacity" />
               <CardContent className="p-6 flex items-start gap-4 relative">
                 <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-[#0e7490]/10 blur-2xl opacity-60 pointer-events-none" />
@@ -125,7 +125,7 @@ export default function ContactPage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60 group-hover:opacity-100 transition-opacity" />
               <CardContent className="p-6 flex items-start gap-4 relative">
                 <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
@@ -150,7 +150,7 @@ export default function ContactPage() {
 
           {/* Social connect */}
           <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-[1px] shadow-xl">
-            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-6 text-center relative overflow-hidden">
+            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-6 text-center relative overflow-hidden dark:text-[#101921]">
               <div className="absolute inset-0 va-pattern-grid opacity-[0.03] pointer-events-none" />
               <div className="relative">
                 <Badge className="rounded-full bg-primary/10 text-primary border-primary/15 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Connect with us</Badge>
@@ -201,7 +201,7 @@ export default function ContactPage() {
           <div className="va-divider-dots my-8"><span /></div>
 
           <div className="relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-[1px] shadow-xl">
-            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-6 text-center relative overflow-hidden">
+            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-6 text-center relative overflow-hidden dark:text-[#101921]">
               <div className="absolute inset-0 va-pattern-grid opacity-[0.03] pointer-events-none" />
               <div className="relative">
                 <Badge className="rounded-full bg-primary/10 text-primary border-primary/15 gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Need quick help?</Badge>
