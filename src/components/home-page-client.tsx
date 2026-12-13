@@ -97,7 +97,7 @@ export interface HomePageClientProps {
     status: "live" | "coming-soon";
     jobShort: string;
   }[];
-  latestPostDate: Date | null;
+  lastUpdated: Date | null;
   posts: {
     id: string;
     title: string;
@@ -291,7 +291,7 @@ export default function HomePageClient({
   experts,
   featured,
   sortedTracks,
-  latestPostDate,
+  lastUpdated,
   posts,
   books,
   events,
@@ -626,9 +626,9 @@ export default function HomePageClient({
             </ul>
           )}
 
-          {latestPostDate && (
+          {lastUpdated && (
             <p className="mt-5 text-center text-xs text-muted-foreground">
-              Last updated {latestPostDate.toLocaleDateString("en-IN", { dateStyle: "long" })} •{" "}
+              Last updated {lastUpdated.toLocaleDateString("en-IN", { dateStyle: "long" })} •{" "}
               <Link href="/blog" className="font-semibold text-primary hover:underline">
                 all updates
               </Link>
@@ -951,7 +951,7 @@ export default function HomePageClient({
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-primary/20" aria-hidden="true" />
             Trusted Government Sources • Links verified{" "}
             regularly
-            {" "}• Blog updated {latestPostDate ? latestPostDate.toLocaleDateString("en-IN", { dateStyle: "medium" }) : "weekly"}
+            {" "}• Site updated {lastUpdated ? lastUpdated.toLocaleDateString("en-IN", { dateStyle: "medium" }) : "weekly"}
             <div className="h-px w-12 bg-gradient-to-r from-primary/20 to-transparent" aria-hidden="true" />
           </div>
         </div>
