@@ -168,7 +168,7 @@ export default function VetReference() {
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#0c4a6e]/10 flex items-center justify-center">
-                  <Activity className="h-5 w-5 text-[#0c4a6e]" />
+                  <Activity className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground">Rumen Motility</div>
@@ -181,7 +181,7 @@ export default function VetReference() {
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#d4a843]/15 flex items-center justify-center">
-                  <Droplets className="h-5 w-5 text-[#8a6d1b]" />
+                  <Droplets className="h-5 w-5 text-[#8a6d1b] dark:text-[#e6c76a]" />
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground">CRT</div>

@@ -249,7 +249,7 @@ export default function ReaderPage({
                     {mock && (
                       <div className="flex items-center justify-between gap-3 border-t border-border/70 bg-muted/30 px-4 py-2.5">
                         <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                          <ClipboardList className="h-3.5 w-3.5 text-[#0c4a6e]" />
+                          <ClipboardList className="h-3.5 w-3.5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                           Mock Test &middot; {mock.totalMarks ?? 20} MCQs &middot;{" "}
                           {mock.duration ?? 20} min
                         </span>

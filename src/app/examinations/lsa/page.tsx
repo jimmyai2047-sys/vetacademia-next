@@ -52,7 +52,7 @@ export default function LsaLandingPage() {
       />
 
       <div className="mt-8 grid gap-5 md:grid-cols-3">
-        <Card className="rounded-[1.5rem] border-primary/10 bg-white shadow-sm">
+        <Card className="rounded-[1.5rem] border-primary/10 bg-white shadow-sm dark:text-[#101921]">
           <CardContent className="p-6">
             <BookOpen className="h-6 w-6 text-primary" aria-hidden="true" />
             <h2 className="mt-3 font-bold text-lg">LSA exam syllabus</h2>
@@ -68,7 +68,7 @@ export default function LsaLandingPage() {
             </Link>
           </CardContent>
         </Card>
-        <Card className="rounded-[1.5rem] border-primary/10 bg-white shadow-sm">
+        <Card className="rounded-[1.5rem] border-primary/10 bg-white shadow-sm dark:text-[#101921]">
           <CardContent className="p-6">
             <FileText className="h-6 w-6 text-primary" aria-hidden="true" />
             <h2 className="mt-3 font-bold text-lg">PYQs &amp; papers</h2>
@@ -80,7 +80,7 @@ export default function LsaLandingPage() {
             </Link>
           </CardContent>
         </Card>
-        <Card className="rounded-[1.5rem] border-primary/10 bg-white shadow-sm">
+        <Card className="rounded-[1.5rem] border-primary/10 bg-white shadow-sm dark:text-[#101921]">
           <CardContent className="p-6">
             <Brain className="h-6 w-6 text-primary" aria-hidden="true" />
             <h2 className="mt-3 font-bold text-lg">AHDP mock tests</h2>

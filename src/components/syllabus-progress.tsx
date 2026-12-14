@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export default function SyllabusProgress({ total, completed, lastSubject }: { total: number; completed: number; lastSubject?: { id: string; name: string; programme: string } | null }) {
   const pct = total ? Math.round((completed / total) * 100) : 0;
   return (
-    <Card className="rounded-[1.25rem] border-primary/10 bg-white shadow-sm overflow-hidden">
+    <Card className="rounded-[1.25rem] border-primary/10 bg-white shadow-sm overflow-hidden dark:text-[#101921]">
       <div className="h-1 bg-gradient-to-r from-primary to-blue-600" />
       <CardContent className="p-5 space-y-4">
         <div className="flex items-center justify-between">

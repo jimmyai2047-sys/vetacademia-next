@@ -100,14 +100,14 @@ export default function CurriculumSidebar({
 
       <aside
         className={`
-          fixed top-0 left-0 z-40 h-full w-[330px] bg-white/95 backdrop-blur-xl border-r border-border shadow-[4px_0_32px_rgba(0,0,0,0.08)]
+          fixed top-0 left-0 z-40 h-full w-[330px] bg-white/95 backdrop-blur-xl border-r border-border shadow-[4px_0_32px_rgba(0,0,0,0.08)] dark:bg-white/5
           transform transition-transform duration-300 flex flex-col
           lg:sticky lg:top-[52px] lg:h-[calc(100vh-52px)] lg:transform-none lg:z-0
           ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
         `}
       >
         {/* Head — programme/subject context + search */}
-        <div className="px-4 py-4 border-b bg-gradient-to-b from-white to-muted/20 sticky top-0 z-10">
+        <div className="px-4 py-4 border-b bg-gradient-to-b from-white to-muted/20 sticky top-0 z-10 dark:from-white/5">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-[#0284c7] flex items-center justify-center text-white font-extrabold text-sm shadow-md">
               VA
@@ -217,7 +217,7 @@ export default function CurriculumSidebar({
                                 className={`w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm border transition-all duration-200 ${
                                   isActive
                                     ? "bg-gradient-to-r from-primary to-[#0284c7] text-white border-primary shadow-md translate-x-1"
-                                    : "bg-white/70 hover:bg-white border-transparent hover:border-border hover:shadow-sm text-muted-foreground hover:text-foreground"
+                                    : "bg-white/70 hover:bg-white border-transparent hover:border-border hover:shadow-sm text-muted-foreground hover:text-foreground dark:bg-white/5 dark:hover:bg-white/10"
                                 }`}
                               >
                                 <span

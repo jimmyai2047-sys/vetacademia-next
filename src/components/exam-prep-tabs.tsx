@@ -271,8 +271,8 @@ export default function ExamPrepTabs({
       {cat.key === "LSA" && cat.lsaSubjects && (
         <>
           {stateJob ? (
-            <div className="mb-5 rounded-2xl border border-[#0c4a6e]/20 bg-gradient-to-r from-[#0c4a6e]/[0.07] via-white to-[#0284c7]/[0.05] p-4">
-              <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#082f49]">
+            <div className="mb-5 rounded-2xl border border-[#0c4a6e]/20 dark:border-white/10 bg-gradient-to-r from-[#0c4a6e]/[0.07] via-white to-[#0284c7]/[0.05] p-4">
+              <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#082f49] dark:text-[#cbd5e1]">
                 <MapPin className="h-4 w-4" /> Preparing for {stateJob.state}: {stateJob.post}
                 <Badge className="rounded-full bg-[#0c4a6e] text-white border-0 text-[10px]">{stateJob.recruitingBody}</Badge>
                 <Badge variant="outline" className="rounded-full text-[10px]">{stateJob.gkPaper}</Badge>
@@ -280,15 +280,15 @@ export default function ExamPrepTabs({
               <p className="mt-1.5 text-xs text-muted-foreground">
                 Below is the shared core ({stateJob.diplomaShort} syllabus — counts for ~80%). {stateJob.gkPaper} +{" "}
                 {stateJob.postShort} pattern unlock per state.{" "}
-                <Link href={`/examinations/paravet-jobs#${stateJob.slug}`} className="font-bold text-[#0c4a6e] hover:underline">
+                <Link href={`/examinations/paravet-jobs#${stateJob.slug}`} className="font-bold text-[#0c4a6e] dark:text-[#7dd3fc] hover:underline">
                   {stateJob.state} job details →
                 </Link>{" "}
-                <Link href={`/diplomas#diploma-${stateJob.diplomaSlug}`} className="font-bold text-[#0c4a6e] hover:underline">
+                <Link href={`/diplomas#diploma-${stateJob.diplomaSlug}`} className="font-bold text-[#0c4a6e] dark:text-[#7dd3fc] hover:underline">
                   {stateJob.diplomaShort} course →
                 </Link>
               </p>
               {stateJob.note && (
-                <p className="mt-2 rounded-lg bg-[#0c4a6e]/[0.05] border border-[#0c4a6e]/15 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942]">
+                <p className="mt-2 rounded-lg bg-[#0c4a6e]/[0.05] border border-[#0c4a6e]/15 dark:border-white/10 px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0f2942] dark:text-[#cbd5e1]">
                   {stateJob.note}
                 </p>
               )}
@@ -382,17 +382,17 @@ export default function ExamPrepTabs({
       {cat.key === "UP_PHARMACIST" && cat.dvpSubjects && (
         <>
           <div className="mb-5 rounded-2xl border border-[#d4a843]/40 bg-gradient-to-r from-[#d4a843]/10 via-white to-[#d4a843]/[0.06] p-4">
-            <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#8a6d1b]">
+            <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#8a6d1b] dark:text-[#e6c76a]">
               <MapPin className="h-4 w-4" /> Preparing for Uttar Pradesh: Veterinary Pharmacist
               <Badge className="rounded-full bg-[#b8862b] text-white border-0 text-[10px]">UPSSSC</Badge>
               <Badge variant="outline" className="rounded-full text-[10px]">UP GK</Badge>
             </p>
             <p className="mt-1.5 text-xs text-muted-foreground">
               Below are the 24 DVP (DUVASU Mathura) subjects with theory + practical topics.{" "}
-              <Link href="/examinations/up-pharmacist" className="font-bold text-[#8a6d1b] hover:underline">
+              <Link href="/examinations/up-pharmacist" className="font-bold text-[#8a6d1b] dark:text-[#e6c76a] hover:underline">
                 UP Pharmacist plate →
               </Link>{" "}
-              <Link href="/syllabus/dvp" className="font-bold text-[#8a6d1b] hover:underline">
+              <Link href="/syllabus/dvp" className="font-bold text-[#8a6d1b] dark:text-[#e6c76a] hover:underline">
                 Full DVP syllabus →
               </Link>
             </p>

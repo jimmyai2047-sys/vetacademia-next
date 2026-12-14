@@ -12,7 +12,7 @@ export default function PostList({ posts, lang }: { posts: PublicPost[]; lang?: 
   return (
     <div className="space-y-4">
       {posts.map((p) => (
-        <Card key={p.id} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 bg-white shadow-sm hover:shadow-lg">
+        <Card key={p.id} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border-primary/5 bg-white shadow-sm hover:shadow-lg dark:text-[#101921]">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="absolute -right-6 -top-6 h-16 w-16 rounded-full bg-primary/[0.04] blur-2xl group-hover:bg-primary/10 transition-colors" />
           <CardHeader className="relative pb-2">

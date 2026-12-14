@@ -29,7 +29,7 @@ export type SiteDict = {
   colStudy: string;
   colCommunity: string;
   colUseful: string;
-  copyright: string;
+  copyright: (year: number) => string;
   allSystems: string;
   photoCredit: string;
 };
@@ -53,7 +53,9 @@ const en: SiteDict = {
   colStudy: "Study & Examinations",
   colCommunity: "Community & Support",
   colUseful: "Useful Links",
-  copyright: "© 2018 VetAcademia — founded 2018, serving students since 2020.",
+  // Year is passed at render so the copyright rolls over automatically
+  // (2026 → 2027) — never hardcode it. "founded 2018" is history, stays fixed.
+  copyright: (y: number) => `© ${y} VetAcademia — founded 2018, serving students since 2020.`,
   allSystems: "All systems operational • Made in India",
   photoCredit:
     "Photos: Unsplash & Wikimedia Commons contributors • Institutional logos belong to their respective organisations",
@@ -78,7 +80,7 @@ const hi: Partial<SiteDict> = {
   colStudy: "अध्ययन एवं परीक्षाएं",
   colCommunity: "समुदाय एवं सहायता",
   colUseful: "उपयोगी लिंक",
-  copyright: "© 2018 VetAcademia — 2018 में स्थापित, 2020 से विद्यार्थियों की सेवा में।",
+  copyright: (y: number) => `© ${y} VetAcademia — 2018 में स्थापित, 2020 से विद्यार्थियों की सेवा में।`,
   allSystems: "सभी सिस्टम सामान्य • भारत में निर्मित",
   photoCredit:
     "फोटो: Unsplash और Wikimedia Commons योगदानकर्ता • संस्थागत लोगो उनके संबंधित संस्थाओं के हैं",

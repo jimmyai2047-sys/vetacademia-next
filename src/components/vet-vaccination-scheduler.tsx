@@ -50,11 +50,11 @@ export default function VetVaccinationScheduler() {
   const rows = schedules[species] || schedules["Cattle"];
 
   return (
-    <Card className="rounded-[1.25rem] border-[#0c4a6e]/15 shadow-sm overflow-hidden">
+    <Card className="rounded-[1.25rem] border-[#0c4a6e]/15 dark:border-white/10 shadow-sm overflow-hidden">
       <div className="h-1 bg-gradient-to-r from-[#0c4a6e] to-[#0284c7]" />
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Syringe className="h-4 w-4 text-[#0c4a6e]" /> Vaccination Scheduler
+          <Syringe className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" /> Vaccination Scheduler
           <Badge variant="outline" className="ml-auto rounded-full text-xs gap-1">
             <ShieldCheck className="h-3 w-3" /> Age-wise
           </Badge>
@@ -88,7 +88,7 @@ export default function VetVaccinationScheduler() {
                   <td className="p-2.5 text-muted-foreground">
                     <div className="flex flex-wrap gap-1.5">
                       {r.vaccines.map((v) => (
-                        <Badge key={v} variant="outline" className="rounded-full text-xs bg-white">
+                        <Badge key={v} variant="outline" className="rounded-full text-xs bg-white dark:text-[#101921]">
                           {v}
                         </Badge>
                       ))}

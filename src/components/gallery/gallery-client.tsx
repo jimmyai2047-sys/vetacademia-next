@@ -89,7 +89,7 @@ export default function GalleryClient({
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition-colors ${
               tab === t.key
                 ? "bg-primary text-white shadow"
-                : "border border-primary/15 bg-white text-foreground hover:bg-primary/5"
+                : "border border-primary/15 bg-white text-foreground hover:bg-primary/5 dark:text-[#101921]"
             }`}
           >
             <t.Icon className="h-4 w-4" aria-hidden="true" />

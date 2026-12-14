@@ -58,7 +58,7 @@ export default function VetInteractionChecker() {
           <div className="rounded-xl bg-muted p-3 text-xs text-muted-foreground text-center">Select two different drugs</div>
         ) : result ? (
           <div
-            className={`rounded-xl p-3 flex items-start gap-3 border ${
+            className={`rounded-xl p-3 flex items-start gap-3 border dark:text-[#101921] ${
               result.level === "major" ? "bg-red-50 border-red-200" : result.level === "moderate" ? "bg-amber-50 border-amber-200" : "bg-blue-50 border-blue-200"
             }`}
           >

@@ -76,7 +76,7 @@ export default function VetArticleFilters({ posts }: { posts: PublicPost[] }) {
 
       {/* Results header */}
       <div className="flex items-center gap-3 mb-2">
-        <Badge variant="secondary" className="rounded-full bg-[#0c4a6e]/10 text-[#0c4a6e] border-[#0c4a6e]/20 gap-1.5">
+        <Badge variant="secondary" className="rounded-full bg-[#0c4a6e]/10 text-[#0c4a6e] dark:text-[#7dd3fc] border-[#0c4a6e]/20 dark:border-white/10 gap-1.5">
           <Sparkles className="h-3.5 w-3.5" /> Curated
         </Badge>
         <span className="text-xs text-muted-foreground">{filtered.length} resources</span>

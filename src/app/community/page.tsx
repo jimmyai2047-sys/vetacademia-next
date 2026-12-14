@@ -138,14 +138,14 @@ export default async function CommunityPage() {
                 {Array.from(refMap.entries()).map(([key, pair]) => {
                   const ref = key.split("::")[0];
                   return (
-                    <div key={key} className="rounded-[1.5rem] border border-primary/5 bg-white p-3 shadow-sm">
+                    <div key={key} className="rounded-[1.5rem] border border-primary/5 bg-white p-3 shadow-sm dark:text-[#101921]">
                       <div className="flex items-center gap-2 mb-3">
                         <span className="text-sm font-bold">{pair.title}</span>
-                        <Badge variant="outline" className="rounded-full text-[11px]">{refLabel(category, ref)}</Badge>
+                        <Badge variant="outline" className="rounded-full text-[11px] dark:text-[#101921]">{refLabel(category, ref)}</Badge>
                       </div>
                       <div className="grid md:grid-cols-2 gap-3">
                         {pair.telegram ? (
-                          <Card className="va-card-hover group relative overflow-hidden rounded-[1.25rem] border-primary/5 bg-sky-50/50 shadow-sm">
+                          <Card className="va-card-hover group relative overflow-hidden rounded-[1.25rem] border-primary/5 bg-sky-50/50 shadow-sm dark:text-[#101921]">
                             <CardHeader className="pb-2">
                               <CardTitle className="text-sm flex items-center gap-2">
                                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-100 text-sky-600">
@@ -171,7 +171,7 @@ export default async function CommunityPage() {
                           <div className="rounded-[1.25rem] border border-dashed p-4 text-center text-xs text-muted-foreground">No Telegram group</div>
                         )}
                         {pair.whatsapp ? (
-                          <Card className="va-card-hover group relative overflow-hidden rounded-[1.25rem] border-primary/5 bg-green-50/50 shadow-sm">
+                          <Card className="va-card-hover group relative overflow-hidden rounded-[1.25rem] border-primary/5 bg-green-50/50 shadow-sm dark:text-[#101921]">
                             <CardHeader className="pb-2">
                               <CardTitle className="text-sm flex items-center gap-2">
                                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-100 text-green-600">

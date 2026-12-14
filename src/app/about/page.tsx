@@ -66,11 +66,11 @@ export default function AboutPage() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.015] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.015] to-white dark:to-white/5 pointer-events-none" />
         <div className="container relative mx-auto px-4 max-w-6xl pb-12">
 
           {/* Mission */}
-          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-blue-50/30 shadow-sm mb-8">
+          <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-blue-50/30 shadow-sm mb-8 dark:from-white/5 dark:via-white/5 dark:to-white/5">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
             <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
             <CardContent className="p-8 relative">
@@ -93,7 +93,7 @@ export default function AboutPage() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {stats.map((s) => (
-              <Card key={s.label} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl text-center">
+              <Card key={s.label} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl text-center dark:text-[#101921]">
                 <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${s.grad} opacity-60 group-hover:opacity-100 transition-opacity`} />
                 <CardContent className="p-6">
                   <div className={`mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${s.grad} text-white shadow-md group-hover:scale-105 transition-transform`}>
@@ -112,7 +112,7 @@ export default function AboutPage() {
           {/* Director */}
           <div className="grid md:grid-cols-[280px_1fr] gap-6 items-start mb-10">
             <div className="space-y-4">
-              <Card className="va-card-hover overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white shadow-sm p-2">
+              <Card className="va-card-hover overflow-hidden rounded-[1.5rem] border border-primary/10 bg-white shadow-sm p-2 dark:text-[#101921]">
                 <div className="relative aspect-square rounded-[1.2rem] overflow-hidden bg-muted">
                   <Image
                     src="/images/ashok-baindha.webp"
@@ -139,7 +139,7 @@ export default function AboutPage() {
                 </div>
               </Card>
             </div>
-            <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+            <Card className="va-card-hover relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-60" />
               <CardContent className="p-6 md:p-8 space-y-4 relative">
                 <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
@@ -158,7 +158,7 @@ export default function AboutPage() {
                   ].map((item) => (
                     <div
                       key={item}
-                      className="flex items-start gap-2 text-sm text-muted-foreground bg-muted/40 rounded-xl px-3 py-2 border border-primary/5"
+                      className="flex items-start gap-2 text-sm text-muted-foreground bg-muted/40 rounded-xl px-3 py-2 border border-primary/5 dark:text-[#101921]"
                     >
                       <Award className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                       <span>{item}</span>
@@ -190,7 +190,7 @@ export default function AboutPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {values.map((v, idx) => (
-              <Card key={v.title} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl">
+              <Card key={v.title} className="va-card-hover group relative overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl dark:text-[#101921]">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                 <CardContent className="p-6 relative">
                   <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-primary/5 blur-xl group-hover:bg-primary/10 transition-colors pointer-events-none" />
@@ -208,7 +208,7 @@ export default function AboutPage() {
 
           {/* CTA */}
           <div className="mt-10 relative overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white p-[1px] shadow-xl">
-            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-8 text-center relative overflow-hidden">
+            <div className="rounded-[1.7rem] bg-gradient-to-br from-primary/[0.06] via-white to-blue-50/30 p-8 text-center relative overflow-hidden dark:text-[#101921]">
               <div className="absolute inset-0 va-pattern-grid opacity-[0.03] pointer-events-none" />
               <div className="relative">
                 <Badge className="rounded-full bg-[#d4a843] text-white border-0 gap-1.5"><Quote className="h-3.5 w-3.5" /> Join Us</Badge>

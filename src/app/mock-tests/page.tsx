@@ -219,7 +219,7 @@ export default async function MockTestsPage() {
               <a
                 key={cat.key}
                 href={`#${cat.anchor}`}
-                className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white px-4 py-2 text-sm font-medium shadow-sm hover:bg-primary/5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white px-4 py-2 text-sm font-medium shadow-sm hover:bg-primary/5 dark:text-[#101921] transition-colors"
               >
                 <span className={`h-2 w-2 rounded-full bg-gradient-to-r ${cat.gradient}`} />
                 {cat.label}
@@ -231,7 +231,7 @@ export default async function MockTestsPage() {
             {otherTests.length > 0 && (
               <a
                 href="#other"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white px-4 py-2 text-sm font-medium shadow-sm hover:bg-primary/5"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white px-4 py-2 text-sm font-medium shadow-sm hover:bg-primary/5 dark:text-[#101921]"
               >
                 Other <Badge variant="secondary" className="rounded-full text-xs px-1.5 py-0">{otherTests.length}</Badge>
               </a>
@@ -260,13 +260,13 @@ export default async function MockTestsPage() {
                 </div>
 
                 {cat.tests.length === 0 ? (
-                  <div className="mt-4 rounded-[1.25rem] border border-dashed border-primary/15 bg-white/60 p-5 text-center text-sm text-muted-foreground">
+                  <div className="mt-4 rounded-[1.25rem] border border-dashed border-primary/15 bg-white/60 p-5 text-center text-sm text-muted-foreground dark:bg-white/5">
                     इस श्रेणी में अभी कोई paper नहीं है ।
                   </div>
                 ) : (
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
                     {cat.tests.map((test) => (
-                      <Card key={test.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white">
+                      <Card key={test.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white dark:text-[#101921]">
                         <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                         <CardHeader>
                           <div className="flex items-start justify-between gap-2">
@@ -287,7 +287,7 @@ export default async function MockTestsPage() {
                           <CardDescription className="flex flex-wrap items-center gap-2 mt-1">
                             <span className="inline-flex items-center gap-1"><Sparkles className="h-3 w-3 text-[#d4a843]" /> {test.description || "Mock test"}</span>
                             {test.year && (
-                              <Badge variant="outline" className="rounded-full text-xs border-primary/15 bg-primary/5">{test.year}</Badge>
+                              <Badge variant="outline" className="rounded-full text-xs border-primary/15 bg-primary/5 dark:text-[#101921]">{test.year}</Badge>
                             )}
                           </CardDescription>
                         </CardHeader>
@@ -326,7 +326,7 @@ export default async function MockTestsPage() {
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
                   {otherTests.map((test) => (
-                    <Card key={test.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white">
+                    <Card key={test.id} className="va-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] border-primary/5 shadow-sm hover:shadow-xl bg-white dark:text-[#101921]">
                       <div className="h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                       <CardHeader>
                         <div className="flex items-start justify-between gap-2">

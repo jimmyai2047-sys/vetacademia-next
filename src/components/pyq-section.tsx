@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, ShieldCheck, ChevronDown } from "lucide-react";
@@ -33,6 +33,16 @@ function viewerSrcFor(pdfUrl: string): string {
  */
 export default function PyqSection({ papers }: { papers: PyqPaper[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const viewerRef = useRef<HTMLDivElement>(null);
+
+  // The viewer renders after the whole year list, so opening a paper used to
+  // happen off-screen — the click looked like nothing happened. Scroll the
+  // viewer into view as soon as a paper is opened.
+  useEffect(() => {
+    if (openId) {
+      viewerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [openId]);
 
   if (papers.length === 0) return null;
 
@@ -117,7 +127,10 @@ export default function PyqSection({ papers }: { papers: PyqPaper[] }) {
         ))}
 
         {open && (
-          <div className="rounded-[1.5rem] overflow-hidden border border-primary/10 shadow-xl bg-white">
+          <div
+            ref={viewerRef}
+            className="rounded-[1.5rem] overflow-hidden border border-primary/10 shadow-xl bg-white"
+          >
             <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-primary/10 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent">
               <span className="text-sm font-semibold truncate">{open.title}</span>
               <button

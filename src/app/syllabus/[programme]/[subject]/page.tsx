@@ -5,9 +5,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
+import { slugify } from "@/lib/exam-subjects";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -30,6 +31,32 @@ import { getCurriculumSidebar } from "@/lib/curriculum-sidebar";
 import PyqSection from "@/components/pyq-section";
 
 
+
+// The [subject] segment is the Subject id in every internal link, but typed,
+// bookmarked and shared URLs use the readable form (/syllabus/bvsc/
+// veterinary-microbiology) or the subject code (/syllabus/bvsc/BVSC-VMI-201).
+// Resolve those to the canonical id so they redirect instead of 404ing.
+// Subject has no slug column, so match the slugified name inside the programme
+// the URL names (name collisions across programmes — e.g. Veterinary
+// Microbiology in bvsc/mvsc/phd — are excluded by the programme filter).
+async function subjectIdBySlugOrCode(progSlug: string, segment: string): Promise<string | null> {
+  const needle = segment.trim().toLowerCase();
+  if (!needle) return null;
+  const programmes = await prisma.programme.findMany({ select: { id: true, name: true } });
+  const programmeIds = programmes
+    .filter((p) => programmeNameToSlug(p.name) === progSlug)
+    .map((p) => p.id);
+  if (!programmeIds.length) return null;
+  const subjects = await prisma.subject.findMany({
+    where: { programmeId: { in: programmeIds } },
+    orderBy: [{ name: "asc" }, { id: "asc" }],
+    select: { id: true, name: true, code: true },
+  });
+  const hit = subjects.find(
+    (s) => slugify(s.name) === needle || (s.code ?? "").toLowerCase() === needle
+  );
+  return hit?.id ?? null;
+}
 
 export default async function SubjectPage({
   params,
@@ -67,7 +94,13 @@ export default async function SubjectPage({
     { revalidate: 120 }
   )();
 
-  if (!subject) notFound();
+  if (!subject) {
+    // Readable URL → canonical id URL (308). Falls through to notFound() when
+    // the segment matches no subject in this programme.
+    const canonicalId = await subjectIdBySlugOrCode(progSlug, subjectId);
+    if (canonicalId) permanentRedirect(`/syllabus/${progSlug}/${canonicalId}`);
+    notFound();
+  }
 
   if (programmeNameToSlug(subject.programme.name) !== progSlug) notFound();
 
@@ -380,10 +413,10 @@ export default async function SubjectPage({
                         </div>
                       )}
                       {Object.entries(bucket.units).map(([unit, chapters]) => (
-                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
+                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white dark:text-[#101921]">
                       <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent px-4 py-2.5 border-b border-primary/10">
                         <h3 className="text-base font-bold flex items-center gap-2.5">
-                          <Badge variant="outline" className="text-xs font-bold px-2.5 py-0.5">{unit}</Badge>
+                          <Badge variant="outline" className="text-xs font-bold px-2.5 py-0.5 dark:text-[#101921]">{unit}</Badge>
                         </h3>
                       </div>
                       <Accordion className="px-6">
@@ -445,10 +478,10 @@ export default async function SubjectPage({
                         </div>
                       )}
                       {Object.entries(bucket.units).map(([unit, chapters]) => (
-                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white">
+                      <div key={unit} className="va-card-hover border border-primary/10 rounded-[1.5rem] overflow-hidden mb-4 shadow-sm bg-white dark:text-[#101921]">
                         <div className="bg-gradient-to-r from-[#d4a843]/10 via-primary/5 to-transparent px-6 py-3 border-b border-primary/10">
                           <h3 className="text-base font-semibold flex items-center gap-2">
-                            <Badge variant="outline">{unit}</Badge>
+                            <Badge variant="outline" className="dark:text-[#101921]">{unit}</Badge>
                           </h3>
                         </div>
                         <Accordion className="px-6">

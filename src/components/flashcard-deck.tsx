@@ -146,7 +146,7 @@ export default function FlashcardDeck({
             </span>
           )}
           {card.mockTestTitle && (
-            <Badge variant="outline">{card.mockTestTitle}</Badge>
+            <Badge variant="outline" className="dark:text-[#101921]">{card.mockTestTitle}</Badge>
           )}
         </div>
 
@@ -230,7 +230,7 @@ export default function FlashcardDeck({
           </CardFooter>
         </Card>
 
-        <div className="flex items-center justify-between mt-4">
+        <div className="flex items-center justify-between mt-4 dark:text-[#101921]">
           <Button variant="outline" onClick={() => go(-1)}>
             <ChevronLeft className="h-4 w-4 mr-2" /> Previous
           </Button>

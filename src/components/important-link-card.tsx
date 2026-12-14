@@ -8,12 +8,16 @@ export default function ImportantLinkCard({
   logo,
   short,
   color,
+  duplicate = false,
 }: {
   name: string;
   href: string;
   logo: string;
   short: string;
   color: string;
+  /** Second copy of a marquee loop — hidden from assistive tech and removed
+   *  from the tab order so each link is announced/reached only once. */
+  duplicate?: boolean;
 }) {
   const [errored, setErrored] = useState(false);
   return (
@@ -22,6 +26,8 @@ export default function ImportantLinkCard({
       target="_blank"
       rel="noopener noreferrer"
       title={`Visit ${name}`}
+      aria-hidden={duplicate || undefined}
+      tabIndex={duplicate ? -1 : undefined}
       className="flex flex-col items-center gap-2 rounded-xl border bg-background p-4 text-center hover:border-primary hover:shadow-md transition-all shrink-0 w-28 md:w-32"
     >
       {logo && !errored ? (

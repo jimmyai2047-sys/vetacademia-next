@@ -69,7 +69,7 @@ function BookForm() {
     const search = params.toString();
     const redirect = `/consultations/book${search ? `?${search}` : ""}`;
     return (
-      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm">
+      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
         <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
         <CardHeader className="relative">
@@ -89,7 +89,7 @@ function BookForm() {
 
   if (status === "authenticated" && !expertId) {
     return (
-      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm">
+      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
         <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
         <CardHeader className="relative">
@@ -152,7 +152,7 @@ function BookForm() {
 
   if (done) {
     return (
-      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm">
+      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
         <CardContent className="p-8 text-center text-muted-foreground">
           Redirecting to your consultations…
@@ -162,7 +162,7 @@ function BookForm() {
   }
 
   return (
-    <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm">
+    <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary" />
       <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
       <CardHeader className="relative">
@@ -178,7 +178,7 @@ function BookForm() {
             <Label htmlFor="expert">Expert</Label>
             <Input id="expert" value={expertName || expertId} readOnly disabled />
             <p className="text-xs text-muted-foreground">
-              Consultation fee: <span className="font-semibold text-foreground">{EXPERT_CONSULTATION_FEE_LABEL}</span> — same for every expert.
+              Consultation fee: <span className="font-semibold text-foreground dark:text-[#101921]">{EXPERT_CONSULTATION_FEE_LABEL}</span> — same for every expert.
             </p>
           </div>
 

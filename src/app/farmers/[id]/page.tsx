@@ -85,7 +85,7 @@ export default async function FarmGuidePage({
         {guide.summary && (
           <div className="va-glass relative overflow-hidden rounded-[1.5rem] border border-primary/10 shadow-sm p-5 mb-6">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-[#0284c7] opacity-60" />
-            <p className="text-lg text-muted-foreground leading-relaxed"><FarmText text={String(guide.summary)} lang={lang} /></p>
+            <p className="text-lg text-muted-foreground leading-relaxed dark:text-[#101921]"><FarmText text={String(guide.summary)} lang={lang} /></p>
           </div>
         )}
 

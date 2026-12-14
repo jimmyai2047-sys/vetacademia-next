@@ -135,7 +135,7 @@ export default function VetContraDrugs() {
           <Fragment key={key}>
             <tr
               onClick={() => setExpanded(isExpanded ? null : key)}
-              className={`border-t hover:bg-red-50/50 cursor-pointer ${isExpanded ? "bg-amber-50" : ""}`}
+              className={`border-t hover:bg-red-50/50 cursor-pointer ${isExpanded ? "bg-amber-50 dark:text-[#101921]" : ""}`}
             >
               <td className="p-2.5 font-medium bg-muted/20 align-top">
                 <span className="flex items-center gap-1.5">
@@ -231,7 +231,7 @@ export default function VetContraDrugs() {
             <div key={hi} className="overflow-x-auto rounded-xl border self-start">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-red-50">
+                  <tr className="bg-red-50 dark:text-[#101921]">
                     <th className="text-left p-2.5 font-semibold">Species</th>
                     <th className="text-left p-2.5 font-semibold">Contraindicated Drugs</th>
                     <th className="text-left p-2.5 font-semibold">Why contradictory?</th>

@@ -192,8 +192,8 @@ export default async function ExamSubjectPage({
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0c4a6e] via-[#d4a843] to-primary opacity-70" />
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#0c4a6e]/5 border border-[#0c4a6e]/10 flex items-center justify-center shadow-sm">
-                  <Brain className="h-5 w-5 text-[#0c4a6e]" />
+                <div className="w-10 h-10 rounded-xl bg-[#0c4a6e]/5 border border-[#0c4a6e]/10 dark:border-white/10 flex items-center justify-center shadow-sm">
+                  <Brain className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
                 </div>
                 <div>
                   <CardTitle className="tracking-tight">Mock Tests</CardTitle>
@@ -262,7 +262,7 @@ export default async function ExamSubjectPage({
                         <Link
                           key={c.id}
                           href={`/syllabus/${discipline.programmeSlug}/${sec.subjectId}/${c.id}`}
-                          className="px-3 py-2 rounded-xl border border-primary/10 bg-white text-sm hover:border-primary/20 hover:shadow-sm hover:bg-primary/5 transition-all"
+                          className="px-3 py-2 rounded-xl border border-primary/10 bg-white text-sm hover:border-primary/20 hover:shadow-sm hover:bg-primary/5 transition-all dark:text-[#101921]"
                         >
                           {c.title}
                         </Link>

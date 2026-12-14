@@ -151,7 +151,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
           <button
             key={r.value}
             onClick={() => pickRole(r)}
-            className={`text-left rounded-2xl border-2 p-4 transition ${role === r.value ? "border-[#0c4a6e] bg-[#0c4a6e]/[0.06]" : "border-border bg-white hover:border-[#0c4a6e]/40"}`}
+            className={`text-left rounded-2xl border-2 p-4 transition ${role === r.value ? "border-[#0c4a6e] bg-[#0c4a6e]/[0.06]" : "border-border bg-white hover:border-[#0c4a6e]/40 dark:text-[#101921]"}`}
           >
             <div className="flex items-center gap-2">
               <r.icon className="h-5 w-5 text-[#0c4a6e]" />
@@ -170,7 +170,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
             key={s.value}
             variant={section === s.value ? "default" : "outline"}
             onClick={() => setSection(s.value)}
-            className={`gap-1.5 rounded-full ${section === s.value ? "bg-[#0c4a6e] hover:bg-[#082f49]" : ""}`}
+            className={`gap-1.5 rounded-full ${section === s.value ? "bg-[#0c4a6e] hover:bg-[#082f49] dark:text-white" : ""}`}
           >
             <s.icon className="h-4 w-4" /> {s.label}
             {s.value === "banned" && banned.length > 0 && <Badge className="ml-1 bg-red-600 px-1.5 text-[10px]">{banned.length}</Badge>}
@@ -222,14 +222,14 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
                 <div key={category}>
                   {grouped.length > 1 && (
                     <div className="mb-2 flex items-center gap-2">
-                      <Badge className="rounded-full bg-[#0c4a6e]">{category}</Badge>
+                      <Badge className="rounded-full bg-[#0c4a6e] dark:text-white">{category}</Badge>
                       <span className="text-xs text-muted-foreground">{drugs.length} drug{drugs.length > 1 ? "s" : ""}</span>
                       <span className="h-px flex-1 bg-border" />
                     </div>
                   )}
                   <div className="grid gap-3">
                     {drugs.map((d) => (
-                      <div key={d.id} className={`rounded-xl border p-4 ${d.banned ? "border-red-300 bg-red-50/60" : "bg-white"}`}>
+                      <div key={d.id} className={`rounded-xl border p-4 ${d.banned ? "border-red-300 bg-red-50/60 dark:bg-white/5" : "bg-white"}`}>
                         <button className="w-full text-left" onClick={() => setOpenId(openId === d.id ? null : d.id)}>
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="font-bold text-[15px]">{d.name}</p>
@@ -281,7 +281,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
         <Card className="mt-4 rounded-[1.25rem]">
           <CardContent className="p-5">
             <div id="dose-calc" className="flex items-center gap-2">
-              <Calculator className="h-4 w-4 text-[#0c4a6e]" />
+              <Calculator className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" />
               <h2 className="font-bold">Dose Calculator</h2>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">Weight-based for mg/kg doses; label doses shown as-is. <Syringe className="inline h-3 w-3" /> Always confirm concentration on the vial.</p>
@@ -310,7 +310,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
                 <Input inputMode="decimal" value={dConc} onChange={(e) => setDConc(e.target.value)} placeholder="e.g. 100" className="text-[15px]" />
               </div>
             </div>
-            <Button className="mt-3 bg-[#0c4a6e] hover:bg-[#082f49]" onClick={calcDose}>Calculate</Button>
+            <Button className="mt-3 bg-[#0c4a6e] hover:bg-[#082f49] dark:text-white" onClick={calcDose}>Calculate</Button>
             {dOut && (
               <div className="mt-3 rounded-xl border bg-[#0c4a6e]/[0.05] p-4 text-sm">
                 {dOut.error ? <p className="font-semibold text-red-700">{dOut.error}</p> : (
@@ -322,7 +322,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
                       <p className="mt-1 text-lg">Dose: <b>{dOut.lowMg ?? "?"} – {dOut.highMg ?? "?"} {dOut.unit}</b> {dOut.freq ? `(${dOut.freq})` : ""}</p>
                     )}
                     {dOut.lowMl != null && (
-                      <p className="mt-1 text-lg text-[#082f49]">Volume: <b>{dOut.lowMl} – {dOut.highMl ?? dOut.lowMl} ml</b></p>
+                      <p className="mt-1 text-lg text-[#082f49] dark:text-[#cbd5e1]">Volume: <b>{dOut.lowMl} – {dOut.highMl ?? dOut.lowMl} ml</b></p>
                     )}
                     <Row k="Routes" v={dOut.routes.join(", ")} />
                     {dOut.warnings.map((w: string, i: number) => (
@@ -342,13 +342,13 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
         <Card className="mt-4 rounded-[1.25rem]">
           <CardContent className="p-5">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-[#0c4a6e]" />
+              <AlertTriangle className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" />
               <h2 className="font-bold">Contradictory Drugs & Interaction Checker</h2>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">Comma-separated names, e.g. Gentamicin, Meloxicam</p>
             <div className="mt-3 flex gap-2">
               <Input value={iDrugs} onChange={(e) => setIDrugs(e.target.value)} placeholder="Drug1, Drug2…" className="text-[15px]" />
-              <Button className="bg-[#0c4a6e] hover:bg-[#082f49]" onClick={checkIx}>Check</Button>
+              <Button className="bg-[#0c4a6e] hover:bg-[#082f49] dark:text-white" onClick={checkIx}>Check</Button>
             </div>
             {iOut && (
               <div className="mt-3 grid gap-2 text-sm">
@@ -370,7 +370,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
         <Card className="mt-4 rounded-[1.25rem]">
           <CardContent className="p-5">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#0c4a6e]" />
+              <BookOpen className="h-4 w-4 text-[#0c4a6e] dark:text-[#7dd3fc]" />
               <h2 className="font-bold">Drugs of Choice by Condition</h2>
             </div>
             <Input value={cQ} onChange={(e) => setCQ(e.target.value)} placeholder="e.g. mastitis, pneumonia…" className="mt-3 text-[15px]" />
@@ -379,7 +379,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
                 <div key={i} className="rounded-xl border p-3">
                   <p className="font-bold">{c.condition}</p>
                   <Badge variant="secondary" className="mt-1 text-xs font-normal">{c.species}</Badge>
-                  <p className="mt-1.5 font-medium text-[#082f49]">{c.drugs}</p>
+                  <p className="mt-1.5 font-medium text-[#082f49] dark:text-[#cbd5e1]">{c.drugs}</p>
                   {c.notes && <p className="text-muted-foreground">{c.notes}</p>}
                 </div>
               ))}
@@ -400,7 +400,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
             <p className="mt-1 text-xs text-muted-foreground">Academic reference only — do not use clinically. Safe alternatives given.</p>
             <div className="mt-3 grid gap-2 text-sm md:grid-cols-2">
               {banned.map((b, i) => (
-                <div key={i} className="rounded-xl border border-red-100 bg-red-50/50 p-3">
+                <div key={i} className="rounded-xl border border-red-100 bg-red-50/50 dark:bg-white/5 p-3">
                   <p className="font-bold text-red-800">{b.drug}</p>
                   <p className="text-muted-foreground">{b.status}</p>
                   {b.reason && <p className="mt-1 text-muted-foreground">{b.reason}</p>}
@@ -413,7 +413,7 @@ export default function DrugGuideClient({ initialMeta }: { initialMeta: { catego
       )}
 
       <p className="mt-6 text-center text-xs text-muted-foreground">
-        <a href="/api/resources/drug-guide/sample" target="_blank" rel="noopener" className="font-semibold text-[#0c4a6e] underline">Download print-ready sample PDF</a>
+        <a href="/api/resources/drug-guide/sample" target="_blank" rel="noopener" className="font-semibold text-[#0c4a6e] dark:text-[#7dd3fc] underline">Download print-ready sample PDF</a>
         {" "}• Full drug PDF guide (print-ready) coming soon. What else do you need as {roleInfo.label}? <Link href="/contact" className="underline">Contact</Link>
       </p>
       <div className="mt-4 flex justify-center">

@@ -158,7 +158,7 @@ export default function ApplyExpertPage() {
         }
       />
       <div className="va-divider-dots my-6"><span /></div>
-      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm">
+      <Card className="va-card-hover relative overflow-hidden rounded-[1.75rem] border-primary/5 bg-white shadow-sm dark:text-[#101921]">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-[#d4a843] to-primary" />
         <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl pointer-events-none" />
         <CardHeader className="relative">
@@ -210,7 +210,7 @@ export default function ApplyExpertPage() {
                       id="gender"
                       value={gender}
                       onChange={(e) => setGender(e.target.value)}
-                      className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                      className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="">Select (optional)</option>
                       <option value="Male">Male</option>
@@ -277,7 +277,7 @@ export default function ApplyExpertPage() {
                   {qualifications.map((q, i) => (
                     <div key={i} className="rounded-2xl border border-primary/10 bg-muted/20 p-3 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold tracking-widest uppercase text-muted-foreground">Qualification {i + 1}</span>
+                        <span className="text-xs font-bold tracking-widest uppercase text-muted-foreground dark:text-[#101921]">Qualification {i + 1}</span>
                         {qualifications.length > 1 && (
                           <Button type="button" variant="ghost" size="sm" className="h-7 rounded-lg text-red-600 hover:bg-red-50" onClick={() => setQualifications((rows) => rows.filter((_, idx) => idx !== i))}>
                             <Trash2 className="h-3.5 w-3.5" /> Remove

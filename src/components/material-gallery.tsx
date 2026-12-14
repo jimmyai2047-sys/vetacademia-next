@@ -75,7 +75,7 @@ export default function MaterialGallery({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search materials..."
-            className="pl-10 rounded-full bg-white border-primary/10"
+            className="pl-10 rounded-full bg-white border-primary/10 dark:bg-white dark:text-[#101921] dark:placeholder:text-[#64748b]"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search study materials"

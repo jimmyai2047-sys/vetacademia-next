@@ -61,7 +61,7 @@ const examinations: Array<{
     icon: Tractor,
     color: "bg-[#0c4a6e]",
     lightColor: "bg-[#0c4a6e]/10",
-    textColor: "text-[#0c4a6e]",
+    textColor: "text-[#0c4a6e] dark:text-[#7dd3fc]",
     badge: "10 States • Diploma",
     papers: 50,
     mockTests: 20,
@@ -77,7 +77,7 @@ const examinations: Array<{
     icon: Stethoscope,
     color: "bg-[#0c4a6e]",
     lightColor: "bg-[#0c4a6e]/10",
-    textColor: "text-[#0c4a6e]",
+    textColor: "text-[#0c4a6e] dark:text-[#7dd3fc]",
     badge: "V.O. / V.S. — B.V.Sc",
     papers: 70,
     mockTests: 28,
@@ -93,7 +93,7 @@ const examinations: Array<{
     icon: Tractor,
     color: "bg-[#0c4a6e]",
     lightColor: "bg-[#0c4a6e]/10",
-    textColor: "text-[#0c4a6e]",
+    textColor: "text-[#0c4a6e] dark:text-[#7dd3fc]",
     badge: "L.S.A. — Diploma",
     papers: 50,
     mockTests: 20,
@@ -109,7 +109,7 @@ const examinations: Array<{
     icon: Pill,
     color: "bg-[#0c4a6e]",
     lightColor: "bg-[#0c4a6e]/10",
-    textColor: "text-[#0c4a6e]",
+    textColor: "text-[#0c4a6e] dark:text-[#7dd3fc]",
     badge: "UPSSSC • DVP",
     papers: 0,
     mockTests: 0,
@@ -126,7 +126,7 @@ const examinations: Array<{
     icon: Beaker,
     color: "bg-[#d4a843]",
     lightColor: "bg-[#d4a843]/15",
-    textColor: "text-[#8a6d1b]",
+    textColor: "text-[#8a6d1b] dark:text-[#e6c76a]",
     badge: "ICAR-JRF",
     papers: 45,
     mockTests: 18,
@@ -142,7 +142,7 @@ const examinations: Array<{
     icon: FlaskConical,
     color: "bg-[#d4a843]",
     lightColor: "bg-[#d4a843]/15",
-    textColor: "text-[#8a6d1b]",
+    textColor: "text-[#8a6d1b] dark:text-[#e6c76a]",
     badge: "ICAR-SRF",
     papers: 40,
     mockTests: 15,
@@ -159,7 +159,7 @@ const examinations: Array<{
     icon: Award,
     color: "bg-[#0284c7]",
     lightColor: "bg-[#0284c7]/10",
-    textColor: "text-[#0284c7]",
+    textColor: "text-[#0284c7] dark:text-[#38bdf8]",
     badge: "ICAR-NET",
     papers: 45,
     mockTests: 20,
@@ -175,7 +175,7 @@ const examinations: Array<{
     icon: Atom,
     color: "bg-[#0284c7]",
     lightColor: "bg-[#0284c7]/10",
-    textColor: "text-[#0284c7]",
+    textColor: "text-[#0284c7] dark:text-[#38bdf8]",
     badge: "CSIR-NET",
     papers: 35,
     mockTests: 15,
@@ -191,7 +191,7 @@ const examinations: Array<{
     icon: Library,
     color: "bg-[#0284c7]",
     lightColor: "bg-[#0284c7]/10",
-    textColor: "text-[#0284c7]",
+    textColor: "text-[#0284c7] dark:text-[#38bdf8]",
     badge: "UGC-NET",
     papers: 30,
     mockTests: 12,
@@ -208,7 +208,7 @@ const examinations: Array<{
     icon: Microscope,
     color: "bg-[#0e7490]",
     lightColor: "bg-[#0e7490]/10",
-    textColor: "text-[#0e7490]",
+    textColor: "text-[#0e7490] dark:text-[#67e8f9]",
     badge: "ARS — ASRB",
     papers: 60,
     mockTests: 25,
@@ -225,7 +225,7 @@ const examinations: Array<{
     icon: MoreHorizontal,
     color: "bg-[#075985]",
     lightColor: "bg-[#075985]/10",
-    textColor: "text-[#075985]",
+    textColor: "text-[#075985] dark:text-[#7dd3fc]",
     badge: "Multiple",
     papers: 50,
     mockTests: 20,
@@ -274,7 +274,7 @@ export default function ExaminationsPage() {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 hover:opacity-100 transition-opacity" />
           <CardContent className="p-5 text-center">
             <div className="mx-auto h-9 w-9 rounded-xl bg-[#0c4a6e]/10 flex items-center justify-center mb-2">
-              <BookOpen className="h-5 w-5 text-[#0c4a6e]" />
+              <BookOpen className="h-5 w-5 text-[#0c4a6e] dark:text-[#7dd3fc]" />
             </div>
             <div className="text-2xl font-extrabold">410+</div>
             <div className="text-xs text-muted-foreground">Previous Year Papers</div>
@@ -285,7 +285,7 @@ export default function ExaminationsPage() {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 hover:opacity-100 transition-opacity" />
           <CardContent className="p-5 text-center">
             <div className="mx-auto h-9 w-9 rounded-xl bg-[#0e7490]/10 flex items-center justify-center mb-2">
-              <Award className="h-5 w-5 text-[#0e7490]" />
+              <Award className="h-5 w-5 text-[#0e7490] dark:text-[#67e8f9]" />
             </div>
             <div className="text-2xl font-extrabold">160+</div>
             <div className="text-xs text-muted-foreground">Mock Tests</div>
@@ -296,7 +296,7 @@ export default function ExaminationsPage() {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 hover:opacity-100 transition-opacity" />
           <CardContent className="p-5 text-center">
             <div className="mx-auto h-9 w-9 rounded-xl bg-[#d4a843]/15 flex items-center justify-center mb-2">
-              <Sparkles className="h-5 w-5 text-[#8a6d1b]" />
+              <Sparkles className="h-5 w-5 text-[#8a6d1b] dark:text-[#e6c76a]" />
             </div>
             <div className="text-2xl font-extrabold">10K+</div>
             <div className="text-xs text-muted-foreground">Questions Bank</div>
@@ -354,7 +354,7 @@ export default function ExaminationsPage() {
                           </Badge>
                         </div>
                         <div className="absolute left-3 top-3">
-                          <Badge className="rounded-full bg-white/90 text-foreground text-[10px] border-0 shadow">
+                          <Badge className="rounded-full bg-white/90 text-foreground text-[10px] border-0 shadow dark:text-[#101921]">
                             {exam.group}
                           </Badge>
                         </div>

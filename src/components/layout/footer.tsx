@@ -4,7 +4,7 @@ import Link from "next/link";
 import { GraduationCap, Mail, Phone, MapPin } from "lucide-react";
 import SocialLinks from "@/components/social-icons";
 import { useSiteLanguage } from "@/components/site-language-context";
-import { FOOTER_LINK_HI, type SiteDict } from "@/dictionaries/site-ui";
+import { FOOTER_LINK_HI } from "@/dictionaries/site-ui";
 
 // Dense, institutional link columns in the ICAR footer's style: short labels,
 // tight stacks, no ornament. Grouped the way a student actually navigates.
@@ -56,7 +56,12 @@ const footerLinks = {
   ],
 };
 
-const columns: { titleKey: keyof SiteDict; links: { name: string; href: string }[] }[] = [
+// Only the four column-title keys — keyof SiteDict would now also admit the
+// copyright function (site-ui.ts) into dict[col.titleKey] as a ReactNode.
+const columns: {
+  titleKey: "colProgrammes" | "colStudy" | "colCommunity" | "colUseful";
+  links: { name: string; href: string }[];
+}[] = [
   { titleKey: "colProgrammes", links: footerLinks.programmes },
   { titleKey: "colStudy", links: footerLinks.study },
   { titleKey: "colCommunity", links: footerLinks.community },
@@ -157,7 +162,12 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-[#061f33]">
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-col gap-3 text-[12.5px] text-white/55 md:flex-row md:items-center md:justify-between">
-            <p>{dict.copyright}</p>
+            {/* suppressHydrationWarning: prerendered pages keep the build-year
+                server-side; the client re-renders with the live year, so the
+                copyright rolls 2026 → 2027 on 1 Jan without a redeploy. */}
+            <p suppressHydrationWarning>
+              {dict.copyright(new Date().getFullYear())}
+            </p>
             <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>

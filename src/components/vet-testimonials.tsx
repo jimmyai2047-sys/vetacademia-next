@@ -10,7 +10,7 @@ export default function VetTestimonials() {
   return (
     <div className="grid md:grid-cols-2 gap-4">
       {testimonials.map((t) => (
-        <Card key={t.name} className="rounded-[1.25rem] border-primary/5 bg-amber-50/50 shadow-sm">
+        <Card key={t.name} className="rounded-[1.25rem] border-primary/5 bg-amber-50/50 dark:bg-amber-50 dark:text-[#101921] shadow-sm">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[#0284c7] text-white text-xs font-bold">

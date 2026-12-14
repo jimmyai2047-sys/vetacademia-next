@@ -93,7 +93,7 @@ export default async function BlogPage() {
 
       {/* Posts */}
       <section className="relative overflow-hidden py-5 md:py-7">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-primary/[0.02] to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white dark:from-white/5 via-primary/[0.02] to-white dark:to-white/5 pointer-events-none" />
         <div className="absolute inset-0 va-pattern-grid opacity-[0.02] pointer-events-none" />
         <div className="container relative mx-auto px-4">
           {/* Section header */}
@@ -125,7 +125,7 @@ export default async function BlogPage() {
                   .filter(Boolean);
                 return (
                   <Link key={p.id} href={`/blog/${p.slug}`} className="group">
-                    <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10 transition-all">
+                    <Card className="va-card-hover h-full overflow-hidden rounded-[1.5rem] border border-primary/5 bg-white shadow-sm hover:shadow-xl hover:border-primary/10 transition-all dark:text-[#101921]">
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#d4a843] to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div
                         className={`relative h-44 overflow-hidden bg-gradient-to-br ${

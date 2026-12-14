@@ -69,37 +69,6 @@ const programmes = [
   },
 ];
 
-const features = [
-  {
-    icon: "Brain",
-    title: "Mock Tests",
-    description: "500+ mock tests with rank analytics, timed PYQs and adaptive retests",
-    href: "/mock-tests",
-    image: "/images/features-mocktest.webp",
-  },
-  {
-    icon: "FileText",
-    title: "Study Materials",
-    description: "Syllabus-mapped notes, PDFs and video lessons — EN + हिंदी, offline-ready",
-    href: "/study-materials",
-    image: "/images/features-study.webp",
-  },
-  {
-    icon: "Users",
-    title: "Expert Consultation",
-    description: "1:1 doubt sessions with verified vets — qualifications listed up front",
-    href: "/experts",
-    image: "/images/features-experts.webp",
-  },
-  {
-    icon: "BookOpen",
-    title: "Syllabus",
-    description: "Chapter-wise AHDP, B.V.Sc, M.V.Sc & Ph.D curriculum mapped to VCI & ICAR",
-    href: "/syllabus",
-    image: "/images/bvsc.webp",
-  },
-];
-
 const FALLBACK_TESTIMONIALS = [
   {
     id: "fallback-1",
@@ -170,6 +139,29 @@ const getHomeTestimonials = unstable_cache(
   { revalidate: 120 }
 );
 
+// Real average rating from approved testimonials — the homepage previously
+// hardcoded 4.8 while /testimonials computed the true average (4.9), so the
+// two pages disagreed. Fallback matches the testimonials page's fallback.
+const getHomeRating = unstable_cache(
+  async () => {
+    try {
+      const r = await prisma.testimonial.aggregate({
+        where: { isApproved: true },
+        _avg: { rating: true },
+        _count: true,
+      });
+      return {
+        avg: r._count > 0 && r._avg.rating != null ? r._avg.rating.toFixed(1) : "4.8",
+        count: r._count,
+      };
+    } catch {
+      return { avg: "4.8", count: 0 };
+    }
+  },
+  ["home-rating"],
+  { revalidate: 3600 }
+);
+
 const getHomePosts = unstable_cache(
   async () => {
     try {
@@ -193,6 +185,80 @@ const getHomePosts = unstable_cache(
   },
   ["home-posts"],
   { revalidate: 120 }
+);
+
+// Newest timestamp across ALL content tables — powers the home "Last updated"
+// line. Deriving it from blog posts alone went stale (23 Aug 2026) while
+// courses, subjects, mocks and books kept shipping. DB-backed uploads move it
+// automatically; code-only changes (static images, labels) bump the manual
+// override via scripts/bump-last-updated.mjs (Setting.site_last_updated).
+const getHomeLastUpdated = unstable_cache(
+  async () => {
+    try {
+      const [setting, blog, subject, chapter, revision, material, mock, book, exam] =
+        await Promise.all([
+          prisma.setting.findUnique({
+            where: { key: "site_last_updated" },
+            select: { updatedAt: true },
+          }),
+          prisma.blogPost.findFirst({
+            where: { isPublished: true },
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+          prisma.subject.findFirst({
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+          prisma.chapter.findFirst({
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+          prisma.chapterRevision.findFirst({
+            orderBy: { createdAt: "desc" },
+            select: { createdAt: true },
+          }),
+          prisma.studyMaterial.findFirst({
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+          prisma.mockTest.findFirst({
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+          prisma.book.findFirst({
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+          prisma.examMaterial.findFirst({
+            orderBy: { updatedAt: "desc" },
+            select: { updatedAt: true },
+          }),
+        ]);
+      // unstable_cache hands rows back JSON-serialised, so timestamps can be
+      // strings rather than Dates — normalise either way.
+      const raw: (Date | string | null | undefined)[] = [
+        setting?.updatedAt,
+        blog?.updatedAt,
+        subject?.updatedAt,
+        chapter?.updatedAt,
+        revision?.createdAt,
+        material?.updatedAt,
+        mock?.updatedAt,
+        book?.updatedAt,
+        exam?.updatedAt,
+      ];
+      const stamps = raw
+        .filter((d): d is Date | string => d != null)
+        .map((d) => new Date(d).getTime())
+        .filter((t) => Number.isFinite(t) && t > 0);
+      return stamps.length ? Math.max(...stamps) : null;
+    } catch {
+      return null;
+    }
+  },
+  ["home-last-updated"],
+  { revalidate: 300 }
 );
 
 const getHomeEvents = unstable_cache(
@@ -374,7 +440,7 @@ const getHomeExperts = unstable_cache(
 );
 
 export default async function HomePage() {
-  const [testimonials, posts, liveStats, cheapest, experts, books, events, videoCount] =
+  const [testimonials, posts, liveStats, cheapest, experts, books, events, videoCount, rating, contentStamp] =
     await Promise.all([
       getHomeTestimonials(),
       getHomePosts(),
@@ -384,6 +450,8 @@ export default async function HomePage() {
       getHomeBooks(),
       getHomeEvents(),
       getHomeVideoCount(),
+      getHomeRating(),
+      getHomeLastUpdated(),
     ]);
 
   const featured = testimonials.length > 0 ? testimonials : FALLBACK_TESTIMONIALS;
@@ -393,10 +461,14 @@ export default async function HomePage() {
     a.status === b.status ? 0 : a.status === "live" ? -1 : 1
   );
 
-  const latestPostDate =
-    posts.length > 0
-      ? new Date(Math.max(...posts.map((p) => new Date(p.publishedAt).getTime())))
-      : null;
+  // Home "Last updated": newest of the latest published post and ANY content
+  // row (course, subject, mock, book, material…). Blog alone went stale at
+  // 23 Aug 2026 while books and subjects kept shipping.
+  const postTime = posts.length
+    ? Math.max(...posts.map((p) => new Date(p.publishedAt).getTime()))
+    : 0;
+  const lastUpdatedMs = Math.max(postTime, contentStamp ?? 0);
+  const lastUpdated = lastUpdatedMs > 0 ? new Date(lastUpdatedMs) : null;
 
   // Transform data to match client component types
   const clientExperts = experts.map((e) => ({
@@ -432,17 +504,17 @@ export default async function HomePage() {
   return (
     <HomePageClient
       programmes={programmes}
-      features={features}
       liveStats={liveStats}
       cheapest={cheapest}
       experts={clientExperts}
       featured={clientFeatured}
       sortedTracks={sortedTracks}
-      latestPostDate={latestPostDate}
+      lastUpdated={lastUpdated}
       posts={clientPosts}
       books={books}
       events={events}
       media={{ photoCount: GALLERY_PHOTO_COUNT, videoCount }}
+      rating={rating}
       EXPERT_COUNT_SOURCE_NOTE={EXPERT_COUNT_SOURCE_NOTE}
     />
   );
