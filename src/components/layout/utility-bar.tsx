@@ -7,6 +7,7 @@ import {
   InstagramIcon,
   WhatsAppIcon,
   TelegramIcon,
+  YouTubeIcon,
 } from "@/components/social-icons";
 import { SOCIAL_LINKS } from "@/lib/social";
 import { useSiteLanguage } from "@/components/site-language-context";
@@ -22,6 +23,7 @@ const socials = [
   { name: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
   { name: "WhatsApp", href: SOCIAL_LINKS.whatsapp, Icon: WhatsAppIcon },
   { name: "Telegram", href: SOCIAL_LINKS.telegram, Icon: TelegramIcon },
+  { name: "YouTube", href: SOCIAL_LINKS.youtube, Icon: YouTubeIcon },
 ];
 
 /**
