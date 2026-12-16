@@ -10,7 +10,19 @@ export async function GET(req: Request) {
 
     const like = { contains: q, mode: "insensitive" as const };
 
-    const [materials, papers, experts] = await Promise.all([
+    // Subjects first — a query like "microbiology" or "BVSC-VMI-201" should
+    // land on the subject page, ahead of materials/tests/experts.
+    const [subjects, materials, papers, experts] = await Promise.all([
+      prisma.subject.findMany({
+        where: { OR: [{ name: like }, { code: like }] },
+        take: 10,
+        select: {
+          id: true,
+          name: true,
+          code: true,
+          programme: { select: { name: true } },
+        },
+      }),
       prisma.studyMaterial.findMany({
         where: { isPublic: true, title: like },
         take: 10,
@@ -44,7 +56,15 @@ export async function GET(req: Request) {
     ]);
 
     const results = [
-      ...materials.map((m: any) => ({
+      ...subjects.map((s) => ({
+        type: "subject",
+        id: s.id,
+        title: s.name,
+        sub: s.code ? `${s.code} · ${s.programme.name}` : s.programme.name,
+        // Canonical id URL — the subject route redirects slug/code forms too.
+        url: `/syllabus/${programmeNameToSlug(s.programme.name)}/${s.id}`,
+      })),
+      ...materials.map((m) => ({
         type: "material",
         id: m.id,
         title: m.title,
@@ -57,14 +77,14 @@ export async function GET(req: Request) {
             ? `/syllabus/${programmeNameToSlug(m.subject.programme.name)}/${m.subject.id}`
             : `/study-materials/${m.id}`,
       })),
-      ...papers.map((p: any) => ({
+      ...papers.map((p) => ({
         type: "paper",
         id: p.id,
         title: p.title,
         sub: "",
         url: `/papers/${p.id}`,
       })),
-      ...experts.map((e: any) => ({
+      ...experts.map((e) => ({
         type: "expert",
         id: e.id,
         title: e.user?.name ?? "",
