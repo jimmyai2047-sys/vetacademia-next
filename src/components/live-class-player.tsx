@@ -26,6 +26,15 @@ function ytEmbedFromUrl(url: string | null): string | null {
   return null;
 }
 
+// Self-hosted recordings (R2 mp4/webm) have no embed URL. The browser's
+// native player handles them inside an iframe — CSP frame-src already allows
+// media.vetacademia.in, while a <video> tag would need media-src (falls back
+// to default-src 'self').
+function directVideoSrc(url: string | null): string | null {
+  if (!url) return null;
+  return /\.(mp4|webm|ogv|ogg)(\?|#|$)/i.test(url) ? url : null;
+}
+
 export default function LiveClassPlayer({
   liveClassId,
   youtubeUrl,
@@ -49,6 +58,7 @@ export default function LiveClassPlayer({
 
   const videoUrl = status === "ENDED" && recordingUrl ? recordingUrl : youtubeUrl;
   const embedUrl = ytEmbedFromUrl(videoUrl);
+  const directSrc = embedUrl ? null : directVideoSrc(videoUrl);
 
   const fetchMessages = useCallback(async (after?: string): Promise<number> => {
     try {
@@ -145,6 +155,16 @@ export default function LiveClassPlayer({
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               title={status === "ENDED" ? "Recording" : "Live Class"}
+            />
+          </div>
+        ) : directSrc ? (
+          <div className="relative w-full pb-[56.25%] rounded-lg overflow-hidden bg-black">
+            <iframe
+              src={directSrc}
+              className="absolute inset-0 w-full h-full"
+              allow="autoplay; fullscreen"
+              allowFullScreen
+              title="Recording"
             />
           </div>
         ) : (
