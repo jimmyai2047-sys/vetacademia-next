@@ -1403,7 +1403,12 @@ export default function HomePageClient({
               View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          {/* grid-cols-1 (minmax(0,1fr)) is required on mobile: without it the
+              implicit auto column sizes to min-content, and the nowrap
+              (truncate) card titles push it to ~693px — past the 390px
+              viewport, where the section's overflow-hidden clipped the cards
+              mid-word. sm:grid-cols-2 already used minmax(0,1fr). */}
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {events.map((e) => (
               <Link key={e.id} href={e.href} className="group va-card-hover flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-3 shadow-sm transition-all hover:border-primary/20 hover:shadow-md dark:text-[#101921]">
                 <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#0c4a6e] text-white">
