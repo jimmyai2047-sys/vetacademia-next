@@ -530,6 +530,19 @@ html.va-admin body * {
   .chapter-content td {
     min-width: 88px;
   }
+  /* Tables NOT inside a .table-wrap — raw server HTML, or the frame before
+     the wrapping effect runs — become their own scroll container: the box
+     stays inside the viewport and only its content scrolls sideways.
+     Without this they overflow the page, where html/body overflow-x:hidden
+     clips them off-screen (the reported mobile symptom).
+     min-width:0 overrides the 560px rule above for these tables; the
+     th/td min-width still keeps columns from squeezing inside the box. */
+  .chapter-content > table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0;
+  }
 }
 
 /* Horizontal rule */

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import ChapterReader from "@/components/chapter-reader";
 import CurriculumSidebar from "@/components/curriculum-sidebar";
 import type { CurriculumSidebarData } from "@/lib/curriculum-sidebar";
 import { sanitizeHtml } from "@/lib/sanitize";
+import { postProcessContent } from "@/lib/dom-utils";
 import dynamic from "next/dynamic";
 
 const ChapterContentViewer = dynamic(
@@ -108,6 +109,16 @@ export default function ReaderPage({
     isHydrated && isSingleLecture && sections[activeSectionIndex!]
       ? sanitizeHtml(sections[activeSectionIndex!].html)
       : "";
+
+  // Same post-processing as ChapterReader/ProtectedHtml: wrap images in
+  // <figure> and tables in a scrollable .table-wrap. Without it the raw
+  // tables only fit wide desktop screens — on phones they run past the
+  // viewport, where html/body overflow-x:hidden clips them off-screen.
+  const lectureRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!lectureRef.current) return;
+    postProcessContent(lectureRef.current);
+  }, [lectureHtml, activeSectionIndex]);
 
   // In lecture mode the per-section mock shows on its lecture; when the reader
   // has no per-section mapping (AHDP: one test per chapter) the chapter's own
@@ -287,6 +298,7 @@ export default function ReaderPage({
           <div className="w-full">
             {/* Lecture content — LSA copy protection + watermark */}
             <div
+              ref={lectureRef}
               className={`chapter-content ${isLSA ? "select-none watermark-lsa relative" : ""}`}
               style={isLSA ? { userSelect: "none", WebkitUserSelect: "none" } as React.CSSProperties : undefined}
               onCopy={isLSA ? (e) => e.preventDefault() : undefined}

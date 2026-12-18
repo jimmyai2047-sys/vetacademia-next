@@ -88,11 +88,14 @@ export default function ChapterReader({ title, html, onClose, isLSA }: ChapterRe
     setPage(0);
   }, [html, fontScale]);
 
-  // Post-process: wrap images+captions in <figure>, tables in scrollable div
+  // Post-process: wrap images+captions in <figure>, tables in scrollable div.
+  // `pages` must be a dep: the first content arrives via setPages from the
+  // effect above (page/fontScale unchanged), so without it the initial page
+  // was never post-processed — its tables never got .table-wrap.
   useEffect(() => {
     if (!contentRef.current) return;
     postProcessContent(contentRef.current);
-  }, [page, fontScale]);
+  }, [pages, page, fontScale]);
 
   const goNext = useCallback(() => {
     setPage((p) => Math.min(p + 1, totalPages - 1));
