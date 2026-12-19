@@ -9,7 +9,7 @@ import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Upload the B.V.Sc & A.H. IV Professional Year "Veterinary Surgery and
-// Radiology" textbook (MSVE-2016, Final Book 2026-12-13 v2) into the site —
+// Radiology" textbook (MSVE-2016, Final Book 2026-12-19 v3.3) into the site —
 // the same pipeline as the upload-bvsc-vmi / -anatomy / -lpm / -vph books.
 //
 //   Book  : 47 <h1> segments — all 47 are chapters; the front matter
@@ -64,7 +64,7 @@ const SUBJECT_CODE = "BVSC-VSR-401";
 const PROGRAMME_ID = "cmsqtq5k00001wwk5lrs3dpz5"; // B.V.Sc & A.H.
 const AUTHOR = "Dr. Ashok Baindha";
 const DOCX =
-  "D:/Preparation for Competitive Examinations/Academic Programmes/B.VSc & A.H/Veterinary Surgery and Radiology/Surgery_Radiology_Book/Final Book/VSR_Textbook_BVSc_Final_Book_2026-12-13_v2.docx";
+  "D:/Preparation for Competitive Examinations/Academic Programmes/B.VSc & A.H/Veterinary Surgery and Radiology/Surgery_Radiology_Book/Final Book/VSR_Textbook_BVSc_Final_Book_2026-12-19_v3.3.docx";
 
 const WRITE = process.argv.includes("--write");
 const DRY_RUN = !WRITE;
