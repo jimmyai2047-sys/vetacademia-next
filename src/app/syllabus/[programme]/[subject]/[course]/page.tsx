@@ -3,6 +3,10 @@
   description: "Detailed course content, theory, and practicals on VetAcademia.",
 };
 
+// ISR: rebuild at most every 15 min instead of rendering on every request
+// (keeps page views off the Neon Free compute quota — see access.ts).
+export const revalidate = 900;
+
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -18,7 +22,7 @@ import { prepareChapterHtml } from "@/lib/chapter-images";
 import { getSignedUrl } from "@/lib/blob";
 import { getSubjectImage } from "@/lib/subject-images";
 import { getCourseImage } from "@/lib/course-images";
-import { getAccess } from "@/lib/access";
+import { getAccess, getPublicAccess } from "@/lib/access";
 import { programmeNameToSlug } from "@/lib/programme";
 import { chapterTitleWithoutNumber, matchChapterMockTests } from "@/lib/chapter-mock-tests";
 import EnrollCta from "@/components/enroll-cta";
@@ -61,9 +65,15 @@ export default async function CoursePage({
 
   if (programmeNameToSlug(course.subject.programme.name) !== progSlug) notFound();
 
-  const access = await getAccess();
   // Editorial workflow: unpublished courses stay out of the student view
   // (admins keep access so they can review before publishing).
+  //
+  // Only the draft path reads the real session: a cookie read forces this
+  // route dynamic, and the published path must stay static/ISR so page views
+  // don't re-render and query Neon on every request (Free-plan compute
+  // quota — see access.ts). Draft renders are never cached by ISR.
+  const access =
+    course.status !== "PUBLISHED" ? await getAccess() : getPublicAccess();
   if (course.status !== "PUBLISHED" && !access.isAdmin) notFound();
   const programmeOwned = access.programmeSlugs.has(progSlug);
   const yearOwned =

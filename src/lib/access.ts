@@ -138,6 +138,19 @@ export const getAccess = cache(async (): Promise<AccessInfo> => {
   return fullContentAccess(userId, true, role === "ADMIN");
 });
 
+// Session-free variant of getAccess(): the same Step A match-all gates, but
+// without touching cookies()/the session, so the calling route stays eligible
+// for static / ISR rendering. userId and isAdmin are always false — use this
+// only where no per-user or admin-only behaviour is needed (the editorial
+// draft check does its own real session read, see the course page).
+//
+// Why this exists: getAccess() reads cookies, which forces the route dynamic,
+// which made every syllabus page view re-render and query Neon — the exact
+// burn that exceeded the Free plan's 100 CU-h/month compute quota.
+export function getPublicAccess(): AccessInfo {
+  return fullContentAccess(null, false, false);
+}
+
 // Token-based (mobile app / Bearer) callers have a verified userId but no
 // NextAuth session. Role is re-read from the DB on every call — never trust
 // the client — and banned users get EMPTY so a ban takes effect immediately

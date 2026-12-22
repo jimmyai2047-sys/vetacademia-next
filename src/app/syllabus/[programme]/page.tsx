@@ -70,6 +70,10 @@ export async function generateMetadata({
   };
 }
 
+// Serve this route from the ISR cache (rebuilt at most every 15 min) instead
+// of rendering on every request — see the Neon cost rationale in access.ts.
+export const revalidate = 900;
+
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -79,7 +83,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, GraduationCap, FlaskConical, Stethoscope, ArrowLeft, Sparkles, Users, BookMarked } from "lucide-react";
 import { getSubjectImage } from "@/lib/subject-images";
-import { getAccess } from "@/lib/access";
+import { getPublicAccess } from "@/lib/access";
 import { slugToProgrammeName } from "@/lib/programme";
 import { isStudyToolSubject } from "@/lib/subjects";
 import { getDiploma, type DiplomaTrack } from "@/lib/diplomas";
@@ -260,7 +264,11 @@ export default async function ProgrammePage({
   const Icon = iconMap[programme.icon || "BookOpen"] || BookOpen;
   const isDepartmentBased = programme.yearType === "department";
 
-  const access = await getAccess();
+  // Session-free access (Step A match-all, see access.ts): reading the real
+  // session here would touch cookies and force this route dynamic, so every
+  // page view would re-render and query Neon. Static + ISR keeps the render
+  // on the server cache instead of the Free-plan compute quota.
+  const access = getPublicAccess();
 
   // Granular purchase plans for this programme (year plans for BVSc/AHDP,
   // subject plans for MVSc/PhD). Ordered so the base (lifetime) plan sorts

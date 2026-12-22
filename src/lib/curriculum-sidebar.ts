@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { unstable_cache } from "next/cache";
 
 // Hierarchical sidebar data: Programme → Subjects → Units → Chapters
 // (→ Sections for the active chapter). Built server-side and passed as
@@ -37,7 +38,7 @@ export interface CurriculumSidebarData {
   subjects: CurriculumSidebarSubject[];
 }
 
-export async function getCurriculumSidebar(opts: {
+async function buildCurriculumSidebar(opts: {
   programmeId: string;
   /** Route slug for /syllabus/{slug} links (diploma tracks pass their own). */
   programmeSlug: string;
@@ -129,3 +130,16 @@ export async function getCurriculumSidebar(opts: {
     }),
   };
 }
+
+// This sidebar is built on five routes (programme / subject / course / reader
+// ×2) and used to run 2–3 Prisma queries on EVERY request — the single
+// biggest driver of Neon compute burn on the Free plan. Cache it: the
+// function's arguments (programme + active subject/chapter ids) are part of
+// the cache key, so each variant gets its own entry. 15 min matches the
+// page-level `revalidate` on the syllabus routes; content updates appear
+// within that window (there is no on-demand invalidation in this repo yet).
+export const getCurriculumSidebar = unstable_cache(
+  buildCurriculumSidebar,
+  ["curriculum-sidebar"],
+  { revalidate: 900 }
+);

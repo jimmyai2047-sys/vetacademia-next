@@ -52,6 +52,14 @@ const STATIC_CSP_PATHS = new Set([
   "/vets",
 ]);
 
+// Prefixes for static route TREES whose URLs contain dynamic segments —
+// exact paths in STATIC_CSP_PATHS can't match them. Same rule, same
+// consequence as above: /syllabus/[programme]/[subject]/[course] is served
+// from the ISR cache (export const revalidate = 900), and cached HTML has
+// no per-request nonce, so the strict nonce CSP would block its inline
+// scripts. Keep this list in sync whenever a route flips static/dynamic.
+const STATIC_CSP_PREFIXES = ["/syllabus/"];
+
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
@@ -100,7 +108,9 @@ export async function proxy(req: NextRequest) {
   // per-request nonce CSP applies. Exact paths only (query strings ignored —
   // pathname never includes them).
   const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  const isStaticCsp = STATIC_CSP_PATHS.has(cleanPath);
+  const isStaticCsp =
+    STATIC_CSP_PATHS.has(cleanPath) ||
+    STATIC_CSP_PREFIXES.some((p) => cleanPath.startsWith(p));
 
   const nonce = Array.from(crypto.getRandomValues(new Uint8Array(18)))
     .map((b) => b.toString(16).padStart(2, "0"))

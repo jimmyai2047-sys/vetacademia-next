@@ -3,6 +3,10 @@
   description: "Chapters, notes, and resources for this veterinary subject on VetAcademia.",
 };
 
+// ISR: rebuild at most every 15 min instead of rendering on every request
+// (keeps page views off the Neon Free compute quota — see access.ts).
+export const revalidate = 900;
+
 import Link from "next/link";
 import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -23,7 +27,7 @@ import ChapterResources from "@/components/chapter-resources";
 import { getSignedUrl } from "@/lib/blob";
 import { getSubjectImage } from "@/lib/subject-images";
 import { getCourseImage } from "@/lib/course-images";
-import { getAccess } from "@/lib/access";
+import { getPublicAccess } from "@/lib/access";
 import { programmeNameToSlug } from "@/lib/programme";
 import EnrollCta from "@/components/enroll-cta";
 import CurriculumSidebar from "@/components/curriculum-sidebar";
@@ -124,7 +128,10 @@ export default async function SubjectPage({
     p.url ? [{ id: p.id, title: p.title, year: p.year, url: p.url }] : []
   );
 
-  const access = await getAccess();
+  // Session-free access (Step A match-all, see access.ts) — a real session
+  // read would touch cookies, force this route dynamic, and put every page
+  // view back on the Neon compute quota.
+  const access = getPublicAccess();
   const programmeOwned = access.programmeSlugs.has(progSlug);
   const yearOwned =
     (progSlug === "bvsc" || progSlug === "ahdp") && subject.year
