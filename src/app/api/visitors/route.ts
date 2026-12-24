@@ -5,6 +5,14 @@ import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 const LIVE_WINDOW_MS = 5 * 60 * 1000;
 
+// A dead database must never masquerade as "0 visitors": fail loudly with a
+// 5xx so the widget can show a placeholder instead of fake numbers, and so the
+// error reaches the server log.
+function unavailable(error: unknown, route: string) {
+  console.error(`Visitors API ${route} error:`, error);
+  return NextResponse.json({ error: "unavailable" }, { status: 503 });
+}
+
 export async function GET() {
   try {
     const fiveMinAgo = new Date(Date.now() - LIVE_WINDOW_MS);
@@ -13,8 +21,8 @@ export async function GET() {
       prisma.siteCounter.findUnique({ where: { id: "total" } }),
     ]);
     return NextResponse.json({ total: counter?.total ?? 0, live });
-  } catch {
-    return NextResponse.json({ total: 0, live: 0 });
+  } catch (error) {
+    return unavailable(error, "GET");
   }
 }
 
@@ -23,12 +31,14 @@ export async function POST(req: Request) {
     const origin = req.headers.get("origin");
     const host = req.headers.get("host");
     if (origin && host && new URL(origin).host !== host) {
-      return NextResponse.json({ total: 0, live: 0 });
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
 
     const rl = await rateLimit(`visitors:${clientIp(req)}`, 20, 60_000);
     if (!rl.allowed) {
-      return NextResponse.json({ total: 0, live: 0 });
+      // Throttled, not broken: the client should keep its last known numbers
+      // (or fall back to a GET) rather than rendering zeros.
+      return NextResponse.json({ error: "throttled" }, { status: 429 });
     }
 
     const cookieStore = await cookies();
@@ -78,7 +88,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ total, live });
-  } catch {
-    return NextResponse.json({ total: 0, live: 0 });
+  } catch (error) {
+    return unavailable(error, "POST");
   }
 }
