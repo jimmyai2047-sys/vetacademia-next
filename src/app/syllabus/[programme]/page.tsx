@@ -74,6 +74,15 @@ export async function generateMetadata({
 // of rendering on every request — see the Neon cost rationale in access.ts.
 export const revalidate = 900;
 
+// Without generateStaticParams Next ignores `revalidate` for dynamic-param
+// routes and renders them on every request. An empty array = "prerender
+// nothing at build; generate each path on first visit, then cache it" —
+// zero build-time cost, ISR from the first hit (next docs: "All paths at
+// runtime").
+export async function generateStaticParams() {
+  return [];
+}
+
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";

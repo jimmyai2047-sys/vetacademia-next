@@ -7,6 +7,16 @@
 // (keeps page views off the Neon Free compute quota — see access.ts).
 export const revalidate = 900;
 
+// Without generateStaticParams Next ignores `revalidate` for dynamic-param
+// routes — empty array = generate each path on first visit, then cache it
+// (next docs: "All paths at runtime"). No build-time prerendering cost.
+// Note: a draft (non-PUBLISHED) render reads the session and therefore
+// bails out of the cache — admin previews stay dynamic, published pages
+// are ISR-cached.
+export async function generateStaticParams() {
+  return [];
+}
+
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
